@@ -1,0 +1,150 @@
+# SPDX-FileCopyrightText: 2026 The TotalDrop Contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Hardened CI workflow for totaldrop-app/totaldrop-ios:
+# governance validation, REUSE 3.3 licensing, secret scanning, and required CI gate.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  governance:
+    name: Governance & Metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate governance files, CODEOWNERS, and YAML workflows
+        run: |
+          python3 -c "import yaml" 2>/dev/null || python3 -m pip install --quiet --break-system-packages pyyaml
+          python3 - <<'PY'
+          from pathlib import Path
+          import yaml
+
+          required = [
+              "AGENTS.md",
+              "README.md",
+              "REUSE.toml",
+              ".github/CODEOWNERS",
+              "subplatforms/README.md",
+              "tools/check-spdx.sh",
+          ]
+          for rel in required:
+              p = Path(rel)
+              assert p.is_file() and p.stat().st_size > 0, f"Missing required file: {rel}"
+
+          codeowners = [
+              line.strip()
+              for line in Path(".github/CODEOWNERS").read_text(encoding="utf-8").splitlines()
+              if line.strip() and not line.lstrip().startswith("#")
+          ]
+          assert any(
+              line.startswith("*") and "@sadikkuzu" in line and "@ozdil" in line
+              for line in codeowners
+          ), "CODEOWNERS must enforce '* @sadikkuzu @ozdil'"
+
+          for wf in sorted(Path(".github/workflows").glob("*.yml")):
+              data = yaml.safe_load(wf.read_text(encoding="utf-8"))
+              assert isinstance(data, dict) and data, f"Invalid YAML workflow: {wf}"
+
+          print("Governance and workflow checks passed for totaldrop-ios.")
+          PY
+
+  reuse:
+    name: Licenses (REUSE)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Source files carry SPDX lines
+        run: ./tools/check-spdx.sh
+      - name: reuse lint
+        run: >-
+          docker run --rm --volume "$PWD:/data"
+          fsfe/reuse:6.2.0@sha256:85462a75c0f8efda09ddd190b92816b70e7662577c8427429e11e1b9f25a992e
+          lint
+
+  secrets:
+    name: Secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Commits to scan
+        id: range
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          MERGE_GROUP_BASE: ${{ github.event.merge_group.base_sha }}
+        run: |
+          case $EVENT in
+            pull_request) base=HEAD^1 ;;
+            push) base=$BEFORE ;;
+            merge_group) base=$MERGE_GROUP_BASE ;;
+            *) base= ;;
+          esac
+          if [ -n "$base" ] && git cat-file -e "$base^{commit}" 2>/dev/null; then
+            range=$base..HEAD
+          else
+            base=HEAD range=HEAD
+          fi
+          echo "Scanning $range"
+          { echo "BASE=$base"; echo "RANGE=$range"; } >>"$GITHUB_ENV"
+      - name: No signing keys, key.properties or .gitleaksignore
+        run: |
+          found=$(
+            { git ls-files -z
+              git -c core.quotePath=false log --format= --name-only -z --no-renames --diff-filter=d "$RANGE"
+            } | grep -ziE '(^|/)(key\.properties|\.gitleaksignore)$|\.(jks|keystore|p12|pfx|pepk)$' | tr '\0' '\n' | sort -u
+          )
+          if [ -n "$found" ]; then
+            printf '%s\n' "$found"
+            echo "::error::Signing keys, key.properties, and .gitleaksignore must never be committed."
+            exit 1
+          fi
+      - name: gitleaks
+        if: ${{ !cancelled() && steps.range.outcome == 'success' }}
+        run: |
+          cfg=$RUNNER_TEMP/gitleaks
+          mkdir -p "$cfg"
+          if ! git show "$BASE:.gitleaks.toml" >"$cfg/gitleaks.toml" 2>/dev/null; then
+            printf '[extend]\nuseDefault = true\n' >"$cfg/gitleaks.toml"
+          fi
+          docker run --rm --volume "$PWD/.git:/repo/.git:ro" --volume "$cfg:/cfg:ro" \
+            ghcr.io/gitleaks/gitleaks:v8.30.0@sha256:691af3c7c5a48b16f187ce3446d5f194838f91238f27270ed36eef6359a574d9 \
+            git --no-banner --redact --verbose --config /cfg/gitleaks.toml \
+            --gitleaks-ignore-path /cfg --ignore-gitleaks-allow \
+            --log-opts="--text $RANGE" /repo
+
+  gate:
+    name: CI
+    if: always()
+    needs: [governance, reuse, secrets]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<<"$NEEDS"
+          jq -e 'all(.[]; .result == "success")' <<<"$NEEDS" >/dev/null

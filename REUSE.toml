@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 The TotalDrop Contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Copyright and license annotations for files that do not carry inline SPDX
+# headers (manifests, lockfiles, translations, images, and metadata).
+# Hand-written source and script files carry inline SPDX headers verified by
+# tools/check-spdx.sh and `reuse lint`.
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 The TotalDrop Contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"

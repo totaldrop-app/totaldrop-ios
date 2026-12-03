@@ -1,0 +1,14 @@
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Platform artifacts
+.build/
+DerivedData/
+*.xcarchive/
+*.ipa
+*.dSYM/
+target/
