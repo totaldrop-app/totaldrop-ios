@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Hardened CI workflow for totaldrop-app/totaldrop-ios:
-# governance validation, REUSE 3.3 licensing, secret scanning, and required CI gate.
+# governance validation, Rust bridge checks on Linux and macOS, iOS static
+# library builds, dependency auditing, REUSE 3.3 licensing, secret scanning,
+# and the required CI gate.
 
 name: CI
 
@@ -19,6 +21,10 @@ permissions:
 concurrency:
   group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
 
 jobs:
   governance:
@@ -43,6 +49,12 @@ jobs:
               ".github/CODEOWNERS",
               "subplatforms/README.md",
               "tools/check-spdx.sh",
+              "tools/verify-subplatforms.py",
+              "Cargo.toml",
+              "Cargo.lock",
+              "deny.toml",
+              "rust-toolchain.toml",
+              "ui-swiftui-ios/Package.swift",
           ]
           for rel in required:
               p = Path(rel)
@@ -64,6 +76,67 @@ jobs:
 
           print("Governance and workflow checks passed for totaldrop-ios.")
           PY
+
+  rust-bridge:
+    name: Rust Bridge (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, ubuntu-24.04-arm]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Test
+        env:
+          TOTALDROP_REQUIRE_IPV6: "1"
+        run: cargo test --workspace --locked
+
+  ios-targets:
+    name: iOS Targets (device arm64 + Simulator arm64/x86_64)
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain and iOS targets
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
+      - name: Build Rust bridge (aarch64-apple-ios)
+        run: cargo build --release --locked -p totaldrop-apple-mobile-bridge --target aarch64-apple-ios
+      - name: Build Rust bridge (aarch64-apple-ios-sim)
+        run: cargo build --release --locked -p totaldrop-apple-mobile-bridge --target aarch64-apple-ios-sim
+      - name: Build Rust bridge (x86_64-apple-ios)
+        run: cargo build --release --locked -p totaldrop-apple-mobile-bridge --target x86_64-apple-ios
+      - name: Validate iOS packaging scripts, 35-locale xcstrings & subplatform units
+        run: |
+          for script in target-ios-*/*.sh; do
+            bash -n "$script"
+          done
+          python3 -c 'import json; assert len(json.load(open("ui-swiftui-ios/Resources/Localizable.xcstrings"))["strings"]["verificationTitle"]["localizations"]) == 35'
+          python3 tools/verify-subplatforms.py
+
+  deny:
+    name: Dependencies (cargo-deny)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2.1.1
+        with:
+          rust-version: "1.99.1"
 
   reuse:
     name: Licenses (REUSE)
@@ -139,7 +212,7 @@ jobs:
   gate:
     name: CI
     if: always()
-    needs: [governance, reuse, secrets]
+    needs: [governance, rust-bridge, ios-targets, deny, reuse, secrets]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
