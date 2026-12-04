@@ -12,3 +12,18 @@ path = "**"
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 The TotalDrop Contributors"
 SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Vendored totaldrop-core crates, 35-language catalogs, and Apple string
+# catalogs keep the permissive dual license they carry upstream.
+[[annotations]]
+path = [
+  "crates/totaldrop-crypto/**",
+  "crates/totaldrop-proto/**",
+  "crates/totaldrop-core/**",
+  "crates/totaldrop-l10n/**",
+  "l10n/**",
+  "ui-swiftui-ios/Resources/**",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 The TotalDrop Contributors"
+SPDX-License-Identifier = "MIT OR Apache-2.0"

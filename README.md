@@ -22,7 +22,7 @@
 
 ---
 
-> **Status: Standalone Split Bootstrap** — This repository isolates **TotalDrop for iOS** out of [`totaldrop-app/totaldrop-ios-tvos`](https://github.com/totaldrop-app/totaldrop-ios-tvos) so ownership, CI, packaging, and contributor assignment stay cleanly separated. While open PRs in `totaldrop-app/totaldrop-ios-tvos` complete co-maintainer review, code migration is tracked via Issues and the [TotalDrop Organization Kanban Board](https://github.com/orgs/totaldrop-app/projects/1).
+> **Status: Migrated from `totaldrop-ios-tvos`** — This repository holds **TotalDrop for iOS**, split out of [`totaldrop-app/totaldrop-ios-tvos`](https://github.com/totaldrop-app/totaldrop-ios-tvos) at commit [`1e5672d`](https://github.com/totaldrop-app/totaldrop-ios-tvos/commit/1e5672d8513dc3383bd02701593cefa53cb908ff) with its git history preserved ([totaldrop-ios-tvos#19](https://github.com/totaldrop-app/totaldrop-ios-tvos/issues/19)). Work is tracked via Issues and the [TotalDrop Organization Kanban Board](https://github.com/orgs/totaldrop-app/projects/1).
 
 ## Scope & Architecture
 
@@ -30,7 +30,38 @@
 - **Technology Stack:** Swift 6, SwiftUI, Share Extension, BGContinuedProcessingTask, Rust C ABI XCFramework (`totaldrop-core`)
 - **Cryptographic Boundary:** All cryptography (`CPace`, `Noise XXpsk3` + `ML-KEM-768`, `ChaCha20-Poly1305 STREAM`, `BLAKE3`, Ghost Ring `Ed25519 + ML-DSA-65`) and wire parsing reside strictly in [`totaldrop-core`](https://github.com/totaldrop-app/totaldrop-core) with `unsafe_code = "forbid"`.
 - **35-Language Parity:** User-facing text derives from [`totaldrop-core/l10n/`](https://github.com/totaldrop-app/totaldrop-core/tree/main/l10n) (including 4 RTL languages: `ar`, `fa`, `he`, `ur`).
-- **License:** `GPL-3.0-or-later` (verified automatically via REUSE 3.3 and `./tools/check-spdx.sh`).
+- **License:** `GPL-3.0-or-later` for the app, SwiftUI package, bridge, and build scripts; `MIT OR Apache-2.0` for the vendored `crates/totaldrop-{core,crypto,proto,l10n}` and localization catalogs (verified automatically via REUSE 3.3 and `./tools/check-spdx.sh`).
+
+## Architecture
+
+| Component | Path | Responsibility |
+| --- | --- | --- |
+| Protocol, Crypto & Core (vendored) | `crates/totaldrop-{proto,crypto,core,l10n}` | CPace PAKE, QUIC + Noise `XXpsk3` + ML-KEM-768 hybrid handshake, STREAM AEAD chunk framing, BLAKE3 verification, and 35-language ICU localization (`MIT OR Apache-2.0`) |
+| Safe Apple Mobile Bridge | `crates/totaldrop-apple-mobile-bridge` | `#![forbid(unsafe_code)]` Rust bridge: Universal Links `/r#<code>` routing, Share Extension App Group manifests (`group.app.totaldrop.ios`), `BGContinuedProcessingTask` checkpoints, and Dynamic Type `accessibility5` strings |
+| iOS SwiftUI | `ui-swiftui-ios/` | Swift 6 `TotalDropIOS` (`SendView`, `ReceiveView`, background lifecycle, VoiceOver code cues) and `ShareExtension` |
+| Physical iOS Target | `target-ios-arm64/` | `aarch64-apple-ios` build script, `Info.plist`, Associated Domains / App Group `entitlements.plist`, and `build-xcframework.sh` |
+| ARM64 iOS Simulator | `target-ios-sim-arm64/` | `aarch64-apple-ios-sim` build unit for GitHub `macos-15` Apple Silicon runners |
+| x86_64 iOS Simulator | `target-ios-sim-x86_64/` | `x86_64-apple-ios` simulator slice for Intel Macs and universal simulator binaries |
+| Packaging Units | `subplatforms/ios-ipa/{arm64,sim-arm64,sim-x86_64}` | Isolated `ADR 0020` recipes with `SHA256SUMS` and Sigstore provenance |
+
+The shared protocol crates are vendored from [`totaldrop-core`](https://github.com/totaldrop-app/totaldrop-core) exactly as in the former `totaldrop-ios-tvos` workspace, so this repository builds and passes CI on its own.
+
+## Verification
+
+```bash
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo test --workspace --locked
+cargo deny check
+python3 tools/verify-subplatforms.py
+./tools/check-spdx.sh
+```
+
+Assemble `TotalDropAppleMobileBridge.xcframework` on macOS 15+:
+
+```bash
+./target-ios-arm64/build-xcframework.sh
+```
 
 ## Isolated Targets & Sub-Platforms
 
@@ -42,7 +73,7 @@ See [`subplatforms/README.md`](subplatforms/README.md) for isolation rules (`SOU
 
 ## Roadmap & Active Milestones
 
-1. Migrate iOS SwiftUI app, Share Extension, XCFramework bridge, and 35-language `Localizable.xcstrings` from `totaldrop-ios-tvos` once pending PRs land.
+1. ~~Migrate iOS SwiftUI app, Share Extension, XCFramework bridge, and 35-language `Localizable.xcstrings` from `totaldrop-ios-tvos`.~~ Done; pending `totaldrop-ios-tvos` PRs are re-targeted here.
 2. Pin immutable `core-vX.Y.Z` tag and verify 100% GREEN macOS-15 Simulator & XCFramework CI.
 3. Complete App Store Connect signing, TestFlight beta, and PrivacyInfo.xcprivacy verification.
 
