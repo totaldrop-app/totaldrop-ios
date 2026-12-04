@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 The TotalDrop Contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Physical iPhone & iPad (aarch64-apple-ios) build unit for TotalDrop on iOS/iPadOS.
+# Physical iPhone (aarch64-apple-ios) build unit for TotalDrop on iOS.
 # Produces libtotaldrop_apple_mobile_bridge.a and validates Swift 6 device slice.
 
 set -euo pipefail

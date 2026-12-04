@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 The TotalDrop Contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-"""CI verifier for isolated `subplatforms/<format>/<arch>/` units in `totaldrop-ios-tvos` (ADR 0020)."""
+"""CI verifier for isolated `subplatforms/<format>/<arch>/` units in `totaldrop-ios` (ADR 0020)."""
 
 from __future__ import annotations
 
@@ -14,9 +14,9 @@ import tomllib
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_REPO = "totaldrop-ios-tvos"
+EXPECTED_REPO = "totaldrop-ios"
 EXPECTED_PLATFORM = "apple-mobile"
-EXPECTED_UNITS = 6
+EXPECTED_UNITS = 3
 
 
 def main() -> int:
