@@ -12,6 +12,6 @@ Every packaging or verification target in **`totaldrop-app/totaldrop-ios`** foll
 
 | Target / Unit | Status | Verification Contract |
 | :--- | :--- | :--- |
-| `subplatforms/ios-ipa/arm64` | Planned / Bootstrap | Isolated build, `SHA256SUMS`, Sigstore provenance |
-| `subplatforms/ios-ipa/sim-arm64` | Planned / Bootstrap | Isolated build, `SHA256SUMS`, Sigstore provenance |
-| `subplatforms/ios-ipa/sim-x86_64` | Planned / Bootstrap | Isolated build, `SHA256SUMS`, Sigstore provenance |
+| `subplatforms/ios-ipa/arm64` | Active (migrated from `totaldrop-ios-tvos`) | Isolated build, `SHA256SUMS`, Sigstore provenance |
+| `subplatforms/ios-ipa/sim-arm64` | Active (migrated from `totaldrop-ios-tvos`) | Isolated build, `SHA256SUMS`, Sigstore provenance |
+| `subplatforms/ios-ipa/sim-x86_64` | Active (migrated from `totaldrop-ios-tvos`) | Isolated build, `SHA256SUMS`, Sigstore provenance |

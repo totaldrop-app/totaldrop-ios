@@ -56,7 +56,13 @@ these rules without exception:
      `SPDX-FileCopyrightText` and `SPDX-License-Identifier` in its top 6 lines).
    - `reuse lint` (REUSE 3.3 compliance).
    - Platform build, lint, formatting, and test suites (`cargo fmt/clippy/test`,
-     Swift/Xcode, Gradle/Kotlin, Tamarin, or port linters as applicable).
+     Swift/Xcode, Gradle/Kotlin, Tamarin, or port linters as applicable). For this
+     repository's Rust workspace that means:
+     - `cargo fmt --all -- --check`
+     - `cargo clippy --workspace --all-targets --locked -- -D warnings`
+     - `cargo test --workspace --locked`
+     - `cargo deny check`
+     - `python3 tools/verify-subplatforms.py`
    - Never commit signing keys, tokens, `key.properties`, or `.gitleaksignore`,
      and never probe or load-test live production endpoints (`totaldrop.app`,
      `rendezvous.totaldrop.app`, `relay.totaldrop.app`).
