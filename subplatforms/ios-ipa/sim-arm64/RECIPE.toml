@@ -4,7 +4,7 @@
 # Isolated sub-platform x CPU architecture recipe manifest (ADR 0020).
 
 unit_id = "apple-mobile-ios-ipa-sim-arm64"
-repository = "totaldrop-ios-tvos"
+repository = "totaldrop-ios"
 platform = "apple-mobile"
 format = "ios-ipa"
 arch = "sim-arm64"

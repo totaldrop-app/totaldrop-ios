@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Dedicated sub-platform x CPU cloud packaging & Sigstore provenance workflow
-# for `apple-mobile-ios-ipa-arm64` (`totaldrop-ios-tvos`, ADR 0020).
+# for `apple-mobile-ios-ipa-arm64` (`totaldrop-ios`, ADR 0020).
 name: Package (ios-ipa / arm64)
 
 on:
