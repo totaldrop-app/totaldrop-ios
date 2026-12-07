@@ -137,7 +137,7 @@ jobs:
 
   gate:
     name: CI
-    if: ${{ !cancelled() }}
+    if: always()
     needs: [governance, reuse, secrets]
     runs-on: ubuntu-latest
     timeout-minutes: 5
