@@ -7,7 +7,7 @@
 # comments, so `reuse lint` alone would not catch a source file missing headers.
 set -eu
 cd "$(dirname "$0")/.."
-missing=$(git ls-files '*.rs' '*.swift' '*.kt' '*.kts' '*.sh' '*.py' '*.rb' '*.ts' '*.js' '*.mjs' '*.yml' '*.yaml' |
+missing=$(git ls-files '*.rs' '*.swift' '*.kt' '*.kts' '*.sh' '*.py' '*.rb' '*.ts' '*.js' '*.mjs' '*.css' '*.yml' '*.yaml' |
   # REUSE-IgnoreStart (the patterns below are not this file's tags)
   while IFS= read -r f; do
     head -n 6 "$f" | grep -q 'SPDX-FileCopyrightText:' &&
