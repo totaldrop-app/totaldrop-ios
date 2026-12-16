@@ -501,9 +501,9 @@ public final class IOSAppModel {
             bannerMessage = "Finish or stop what is on the screen, then open the link again."
             return
         }
+        bannerMessage = nil
         selectedTab = .receive
         receiveCodeInput = code
-        connectToSender()
     }
 
     public static func parseLinkCode(_ url: URL) -> String? {
