@@ -28,6 +28,18 @@ struct MobileBridgeTests {
         #expect(model.selectedURLs.isEmpty)
     }
 
+    @Test("Universal Link fills receiveCodeInput without auto-connecting (T19)")
+    @MainActor
+    func universalLinkFillsCodeWithoutAutoConnecting() throws {
+        let model = IOSAppModel()
+        let url = try #require(URL(string: "https://totaldrop.app/r#7-harbor-rocket"))
+        model.handleUniversalLink(url)
+        #expect(model.selectedTab == .receive)
+        #expect(model.receiveCodeInput == "7-harbor-rocket")
+        #expect(model.phase == .idle)
+        #expect(model.bannerMessage == nil)
+    }
+
     @Test("Reveals Bidi overrides and C0 controls while preserving ZWNJ")
     func sanitizesUntrustedText() {
         #expect(IOSAppModel.sanitizeUntrustedText("invoice\u{202E}fdp.exe") == "invoice<U+202E>fdp.exe")
