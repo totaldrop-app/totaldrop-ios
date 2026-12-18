@@ -133,6 +133,10 @@ public final class BackgroundTransferLifecycle {
         }
     }
 
+    public func setSystemExpirationHandler(_ onSystemExpiration: @escaping @MainActor () -> Void) {
+        Self.currentHandler = onSystemExpiration
+    }
+
     public func register(onSystemExpiration: @escaping @MainActor () -> Void) {
         Self.currentHandler = onSystemExpiration
         #if os(iOS)
@@ -179,7 +183,7 @@ public final class BackgroundTransferLifecycle {
 @Observable
 @MainActor
 public final class IOSAppModel {
-    public static let appGroupID = "group.app.totaldrop.ios"
+    public nonisolated static let appGroupID = "group.app.totaldrop.ios"
 
     public var selectedTab: IOSTab = .send
     public var selectedURLs: [URL] = []
@@ -194,12 +198,20 @@ public final class IOSAppModel {
 
     private let bgLifecycle = BackgroundTransferLifecycle()
 
-    public init() {
+    public init(registerBackgroundTasks: Bool = false) {
         let lang = Locale.current.language.languageCode?.identifier ?? "en"
         if ["ar", "fa", "he", "ur"].contains(lang) {
             self.layoutDirection = .rightToLeft
         }
-        bgLifecycle.register { [weak self] in
+        if registerBackgroundTasks {
+            bgLifecycle.register { [weak self] in
+                self?.stopTransfer(expiredBySystem: true)
+            }
+        }
+    }
+
+    func attachBackgroundExpirationHandler() {
+        bgLifecycle.setSystemExpirationHandler { [weak self] in
             self?.stopTransfer(expiredBySystem: true)
         }
     }
@@ -506,7 +518,7 @@ public final class IOSAppModel {
         receiveCodeInput = code
     }
 
-    public static func parseLinkCode(_ url: URL) -> String? {
+    public nonisolated static func parseLinkCode(_ url: URL) -> String? {
         let raw = url.absoluteString.trimmingCharacters(in: .whitespacesAndNewlines)
         guard raw.utf8.count <= 1024 else { return nil }
 
@@ -539,7 +551,7 @@ public final class IOSAppModel {
         return ([String(nameplate)] + words).joined(separator: "-")
     }
 
-    public static func spokenVoiceOverCode(_ code: String) -> String {
+    public nonisolated static func spokenVoiceOverCode(_ code: String) -> String {
         code.split(separator: "-").joined(separator: ", ")
     }
 
@@ -607,9 +619,11 @@ private extension String {
     }
 }
 
+#if TOTALDROP_APP_ENTRY
 @main
+#endif
 public struct TotalDropIOSApp: App {
-    @State private var model = IOSAppModel()
+    @State private var model = IOSAppModel(registerBackgroundTasks: true)
 
     public init() {}
 
