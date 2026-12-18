@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Dedicated sub-platform x CPU cloud packaging & Sigstore provenance workflow
-# for `apple-mobile-ios-ipa-sim-arm64` (`totaldrop-ios-tvos`, ADR 0020).
+# for `apple-mobile-ios-ipa-sim-arm64` (`totaldrop-ios`, ADR 0020).
 name: Package (ios-ipa / sim-arm64)
 
 on:
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   package:
     name: Build & Verify (ios-ipa / sim-arm64)
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 15
     permissions:
       contents: read

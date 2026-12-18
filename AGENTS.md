@@ -32,14 +32,15 @@ these rules without exception:
 3. **Security & Architecture Invariants:**
    - All cryptography, PAKE (`CPace`), post-quantum hybrid handshakes
      (`Noise XXpsk3` + `ML-KEM-768`), Ghost Ring primitives (`Ed25519 + ML-DSA-65`,
-     `X-Wing`), and wire parsers live strictly in Rust (`totaldrop-core`) with
-     `unsafe_code = "forbid"`.
+     `X-Wing`), and wire parsers live strictly in Rust (`totaldrop-crypto`,
+     `totaldrop-proto`, `totaldrop-core`) with `unsafe_code = "forbid"`.
    - Native UI layers (`Qt 6`, `Flutter`, `WinUI 3`, `SwiftUI`, `Jetpack Compose`)
      NEVER implement cryptography or bypass path-confinement / sanitization helpers.
    - Untrusted strings (filenames, peer labels, errors) must be sanitized against
      control and Bidi characters before terminal or UI rendering.
    - Every new wire/manifest/IPC parser requires unit tests for specific error
-     variants and a `cargo-fuzz` harness in `totaldrop-app/totaldrop-fuzz`.
+     variants and a `cargo-fuzz` harness in
+     [`totaldrop-app/totaldrop-fuzz`](https://github.com/totaldrop-app/totaldrop-fuzz).
 
 4. **Sub-Platform × CPU Isolation (`ADR 0020`):**
    - Keep every `subplatforms/<format>/<arch>/` recipe reproducible
