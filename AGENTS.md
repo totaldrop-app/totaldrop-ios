@@ -32,14 +32,15 @@ these rules without exception:
 3. **Security & Architecture Invariants:**
    - All cryptography, PAKE (`CPace`), post-quantum hybrid handshakes
      (`Noise XXpsk3` + `ML-KEM-768`), Ghost Ring primitives (`Ed25519 + ML-DSA-65`,
-     `X-Wing`), and wire parsers live strictly in Rust (`totaldrop-core`) with
-     `unsafe_code = "forbid"`.
+     `X-Wing`), and wire parsers live strictly in Rust (`totaldrop-crypto`,
+     `totaldrop-proto`, `totaldrop-core`) with `unsafe_code = "forbid"`.
    - Native UI layers (`Qt 6`, `Flutter`, `WinUI 3`, `SwiftUI`, `Jetpack Compose`)
      NEVER implement cryptography or bypass path-confinement / sanitization helpers.
    - Untrusted strings (filenames, peer labels, errors) must be sanitized against
      control and Bidi characters before terminal or UI rendering.
    - Every new wire/manifest/IPC parser requires unit tests for specific error
-     variants and a `cargo-fuzz` harness in `totaldrop-app/totaldrop-fuzz`.
+     variants and a `cargo-fuzz` harness in
+     [`totaldrop-app/totaldrop-fuzz`](https://github.com/totaldrop-app/totaldrop-fuzz).
 
 4. **Sub-Platform × CPU Isolation (`ADR 0020`):**
    - Keep every `subplatforms/<format>/<arch>/` recipe reproducible
@@ -56,7 +57,13 @@ these rules without exception:
      `SPDX-FileCopyrightText` and `SPDX-License-Identifier` in its top 6 lines).
    - `reuse lint` (REUSE 3.3 compliance).
    - Platform build, lint, formatting, and test suites (`cargo fmt/clippy/test`,
-     Swift/Xcode, Gradle/Kotlin, Tamarin, or port linters as applicable).
+     Swift/Xcode, Gradle/Kotlin, Tamarin, or port linters as applicable). For this
+     repository's Rust workspace that means:
+     - `cargo fmt --all -- --check`
+     - `cargo clippy --workspace --all-targets --locked -- -D warnings`
+     - `cargo test --workspace --locked`
+     - `cargo deny check`
+     - `python3 tools/verify-subplatforms.py`
    - Never commit signing keys, tokens, `key.properties`, or `.gitleaksignore`,
      and never probe or load-test live production endpoints (`totaldrop.app`,
      `rendezvous.totaldrop.app`, `relay.totaldrop.app`).

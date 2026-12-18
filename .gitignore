@@ -12,3 +12,18 @@ DerivedData/
 *.ipa
 *.dSYM/
 target/
+
+# Swift Package Manager & Xcode user state
+.swiftpm/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# Built Apple frameworks and bundles
+dist/
+*.xcframework/
+*.app/
+*.appex/
+
+# Python bytecode
+__pycache__/
+*.pyc

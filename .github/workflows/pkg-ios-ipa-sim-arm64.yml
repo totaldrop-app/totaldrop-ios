@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2026 The TotalDrop Contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Dedicated sub-platform x CPU cloud packaging & Sigstore provenance workflow
+# for `apple-mobile-ios-ipa-sim-arm64` (`totaldrop-ios`, ADR 0020).
+name: Package (ios-ipa / sim-arm64)
+
+on:
+  # Release-tag triggers and separated Sigstore OIDC attestation jobs remain
+  # disabled until real compiled bundles replace metadata-only staging archives.
+  pull_request:
+    paths:
+      - "subplatforms/ios-ipa/sim-arm64/**"
+      - ".github/workflows/pkg-ios-ipa-sim-arm64.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pkg-ios-ipa-sim-arm64-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Build & Verify (ios-ipa / sim-arm64)
+    runs-on: macos-15
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate isolated sub-platform recipe (apple-mobile-ios-ipa-sim-arm64)
+        shell: bash
+        run: |
+          sh subplatforms/ios-ipa/sim-arm64/build.sh --check-recipe
+          sh subplatforms/ios-ipa/sim-arm64/verify.sh --check-recipe
+      - name: Stage deterministic sub-platform artifact & SHA256SUMS
+        shell: bash
+        env:
+          SOURCE_DATE_EPOCH: "1760000000"
+        run: |
+          stage_dir="$RUNNER_TEMP/stage-ios-ipa-sim-arm64"
+          out_dir="$RUNNER_TEMP/dist-ios-ipa-sim-arm64"
+          mkdir -p "$stage_dir" "$out_dir"
+          printf 'unit=%s\nsha=%s\n' "apple-mobile-ios-ipa-sim-arm64" "$GITHUB_SHA" >"$stage_dir/SOURCE_COMMIT.txt"
+          sh subplatforms/ios-ipa/sim-arm64/build.sh --package-staged "$stage_dir" "$out_dir"
+          sh subplatforms/ios-ipa/sim-arm64/verify.sh "$out_dir"
+      - name: Upload sub-platform artifact & SHA256SUMS
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: apple-mobile-ios-ipa-sim-arm64
+          path: |
+            ${{ runner.temp }}/dist-ios-ipa-sim-arm64/TotalDrop-iOS-Sim-0.3.0-beta.6-arm64.tar.gz
+            ${{ runner.temp }}/dist-ios-ipa-sim-arm64/SHA256SUMS
+          if-no-files-found: error
+      # Sigstore OIDC build provenance attestation is intentionally disabled here:
+      # PR-triggered jobs must never receive id-token/attestations write permissions,
+      # and metadata-only staging archives must not be attested as signed releases.
