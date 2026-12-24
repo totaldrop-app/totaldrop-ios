@@ -6,8 +6,7 @@
 
 use std::collections::BTreeSet;
 use std::path::{Component, Path, PathBuf};
-use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::{Arc, Mutex};
 
 use serde_json::Value;
 use totaldrop_proto::{chunk_count, limits, validate_path};
@@ -253,9 +252,14 @@ fn parse_skip_reason_slug(slug: &str) -> Result<ShareExtensionSkipReason, Handof
     }
 }
 
-fn validate_app_group_root(app_group_root: &Path) -> Result<(), HandoffError> {
+fn has_literal_dot_segment(raw: &str) -> bool {
+    raw.split(['/', '\\']).any(|seg| seg == "." || seg == "..")
+}
+
+pub(crate) fn validate_app_group_root(app_group_root: &Path) -> Result<(), HandoffError> {
     if !app_group_root.is_absolute()
         || app_group_root.as_os_str().is_empty()
+        || app_group_root.to_str().is_none_or(has_literal_dot_segment)
         || app_group_root
             .components()
             .any(|c| matches!(c, Component::ParentDir | Component::CurDir))
@@ -265,12 +269,17 @@ fn validate_app_group_root(app_group_root: &Path) -> Result<(), HandoffError> {
     Ok(())
 }
 
-fn validate_confined_staged_path(
+pub(crate) fn validate_confined_staged_path(
     raw_path: &str,
     app_group_root: &Path,
 ) -> Result<PathBuf, HandoffError> {
     if raw_path.is_empty() || raw_path.contains('\0') {
         return Err(HandoffError::UnsafeStagedPath {
+            path: raw_path.to_owned(),
+        });
+    }
+    if has_literal_dot_segment(raw_path) {
+        return Err(HandoffError::PathTraversal {
             path: raw_path.to_owned(),
         });
     }
@@ -571,7 +580,11 @@ pub fn parse_ios_share_manifest_json(
             if s.len() > MAX_NOTICE_BYTES {
                 return Err(HandoffError::InvalidFieldType { field: "notice" });
             }
-            Some(totaldrop_l10n::reveal_controls(s))
+            let sanitized = totaldrop_l10n::reveal_controls(s);
+            if sanitized.len() > MAX_NOTICE_BYTES {
+                return Err(HandoffError::InvalidFieldType { field: "notice" });
+            }
+            Some(sanitized)
         }
     };
 
@@ -649,24 +662,6 @@ pub fn parse_background_checkpoint_json(
         .ok_or(HandoffError::InvalidFieldType {
             field: "totalBytes",
         })?;
-    let completed_chunks = obj
-        .get("completedChunks")
-        .ok_or(HandoffError::MissingField {
-            field: "completedChunks",
-        })?
-        .as_u64()
-        .ok_or(HandoffError::InvalidFieldType {
-            field: "completedChunks",
-        })?;
-    let total_chunks = obj
-        .get("totalChunks")
-        .ok_or(HandoffError::MissingField {
-            field: "totalChunks",
-        })?
-        .as_u64()
-        .ok_or(HandoffError::InvalidFieldType {
-            field: "totalChunks",
-        })?;
 
     let percent_u64 = obj
         .get("percent")
@@ -677,6 +672,14 @@ pub fn parse_background_checkpoint_json(
         .ok()
         .filter(|p| *p <= 100)
         .ok_or(HandoffError::InvalidFieldType { field: "percent" })?;
+    if total_bytes > 0 && done_bytes > total_bytes {
+        return Err(HandoffError::InvalidFieldType { field: "doneBytes" });
+    }
+    let normalized_done = crate::normalize_progress_bytes(done_bytes, total_bytes);
+    let expected_percent = crate::compute_percent(normalized_done, total_bytes);
+    if percent != expected_percent {
+        return Err(HandoffError::InvalidFieldType { field: "percent" });
+    }
 
     let notification_title = obj
         .get("notificationTitle")
@@ -687,6 +690,18 @@ pub fn parse_background_checkpoint_json(
         .ok_or(HandoffError::InvalidFieldType {
             field: "notificationTitle",
         })?;
+    if notification_title.len() > MAX_NOTICE_BYTES {
+        return Err(HandoffError::InvalidFieldType {
+            field: "notificationTitle",
+        });
+    }
+    let notification_title = totaldrop_l10n::reveal_controls(notification_title);
+    if notification_title.len() > MAX_NOTICE_BYTES {
+        return Err(HandoffError::InvalidFieldType {
+            field: "notificationTitle",
+        });
+    }
+
     let notification_subtitle = obj
         .get("notificationSubtitle")
         .ok_or(HandoffError::MissingField {
@@ -696,6 +711,18 @@ pub fn parse_background_checkpoint_json(
         .ok_or(HandoffError::InvalidFieldType {
             field: "notificationSubtitle",
         })?;
+    if notification_subtitle.len() > MAX_NOTICE_BYTES {
+        return Err(HandoffError::InvalidFieldType {
+            field: "notificationSubtitle",
+        });
+    }
+    let notification_subtitle = totaldrop_l10n::reveal_controls(notification_subtitle);
+    if notification_subtitle.len() > MAX_NOTICE_BYTES {
+        return Err(HandoffError::InvalidFieldType {
+            field: "notificationSubtitle",
+        });
+    }
+
     let progress_summary = obj
         .get("progressSummary")
         .ok_or(HandoffError::MissingField {
@@ -705,6 +732,18 @@ pub fn parse_background_checkpoint_json(
         .ok_or(HandoffError::InvalidFieldType {
             field: "progressSummary",
         })?;
+    if progress_summary.len() > MAX_NOTICE_BYTES {
+        return Err(HandoffError::InvalidFieldType {
+            field: "progressSummary",
+        });
+    }
+    let progress_summary = totaldrop_l10n::reveal_controls(progress_summary);
+    if progress_summary.len() > MAX_NOTICE_BYTES {
+        return Err(HandoffError::InvalidFieldType {
+            field: "progressSummary",
+        });
+    }
+
     let expired_by_system = obj
         .get("expiredBySystem")
         .ok_or(HandoffError::MissingField {
@@ -718,18 +757,12 @@ pub fn parse_background_checkpoint_json(
     Ok(BackgroundTransferCheckpoint {
         task_identifier: task_identifier.to_owned(),
         direction,
-        done_bytes: if total_bytes > 0 {
-            done_bytes.min(total_bytes)
-        } else {
-            done_bytes
-        },
+        done_bytes: normalized_done,
         total_bytes,
-        completed_chunks,
-        total_chunks,
         percent,
-        notification_title: totaldrop_l10n::reveal_controls(notification_title),
-        notification_subtitle: totaldrop_l10n::reveal_controls(notification_subtitle),
-        progress_summary: totaldrop_l10n::reveal_controls(progress_summary),
+        notification_title,
+        notification_subtitle,
+        progress_summary,
         expired_by_system,
     })
 }
@@ -744,11 +777,16 @@ pub struct SystemExpirationReport {
     pub checkpoint_json: String,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct ProgressSnapshot {
+    done_bytes: u64,
+    total_bytes: u64,
+    expired_by_system: bool,
+}
+
 #[derive(Debug)]
 struct GuardState {
-    done_bytes: AtomicU64,
-    total_bytes: AtomicU64,
-    expired_by_system: AtomicBool,
+    progress: Mutex<ProgressSnapshot>,
 }
 
 /// Thread-safe guard linking a [`MobileStopToken`] with live progress counters
@@ -779,9 +817,11 @@ impl BackgroundTaskGuard {
             direction,
             token,
             state: Arc::new(GuardState {
-                done_bytes: AtomicU64::new(0),
-                total_bytes: AtomicU64::new(total_bytes),
-                expired_by_system: AtomicBool::new(false),
+                progress: Mutex::new(ProgressSnapshot {
+                    done_bytes: 0,
+                    total_bytes,
+                    expired_by_system: false,
+                }),
             }),
         }
     }
@@ -798,21 +838,27 @@ impl BackgroundTaskGuard {
         &self.token
     }
 
-    /// Updates transferred and total byte counters from `totaldrop_core::Event::Progress`.
+    /// Updates transferred and total byte counters from `totaldrop_core::Event::Progress`
+    /// under a single synchronization boundary so readers never observe a torn pair.
     pub fn record_progress(&self, done_bytes: u64, total_bytes: u64) {
-        let clamped = if total_bytes > 0 {
-            done_bytes.min(total_bytes)
-        } else {
-            done_bytes
-        };
-        self.state.total_bytes.store(total_bytes, Ordering::SeqCst);
-        self.state.done_bytes.store(clamped, Ordering::SeqCst);
+        let clamped = crate::normalize_progress_bytes(done_bytes, total_bytes);
+        let mut guard = self
+            .state
+            .progress
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        guard.done_bytes = clamped;
+        guard.total_bytes = total_bytes;
     }
 
     /// Whether `BGTask.expirationHandler` has fired for this session.
     #[must_use]
     pub fn is_expired_by_system(&self) -> bool {
-        self.state.expired_by_system.load(Ordering::SeqCst)
+        self.state
+            .progress
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .expired_by_system
     }
 
     /// Whether the underlying [`MobileStopToken`] has been cancelled.
@@ -824,10 +870,18 @@ impl BackgroundTaskGuard {
     /// Captures a point-in-time [`BackgroundTransferCheckpoint`] without cancelling the transfer.
     #[must_use]
     pub fn checkpoint(&self, l10n: &AppleMobileL10n) -> BackgroundTransferCheckpoint {
-        let done = self.state.done_bytes.load(Ordering::SeqCst);
-        let total = self.state.total_bytes.load(Ordering::SeqCst);
-        let expired = self.state.expired_by_system.load(Ordering::SeqCst);
-        BackgroundTransferCheckpoint::capture(self.direction, done, total, expired, l10n)
+        let snapshot = *self
+            .state
+            .progress
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        BackgroundTransferCheckpoint::capture(
+            self.direction,
+            snapshot.done_bytes,
+            snapshot.total_bytes,
+            snapshot.expired_by_system,
+            l10n,
+        )
     }
 
     /// Invoked from iOS `BGContinuedProcessingTask` / `BGProcessingTask` `expirationHandler`:
@@ -835,12 +889,25 @@ impl BackgroundTaskGuard {
     /// `expired_by_system: true` checkpoint + JSON for App Group persistence.
     #[must_use]
     pub fn on_system_expiration(&self, l10n: &AppleMobileL10n) -> SystemExpirationReport {
-        self.state.expired_by_system.store(true, Ordering::SeqCst);
-        self.token.cancel();
-        let done = self.state.done_bytes.load(Ordering::SeqCst);
-        let total = self.state.total_bytes.load(Ordering::SeqCst);
-        let checkpoint =
-            BackgroundTransferCheckpoint::capture(self.direction, done, total, true, l10n);
+        let snapshot = {
+            let mut guard = self
+                .state
+                .progress
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            guard.expired_by_system = true;
+            // Cancel before releasing the lock so no reader can observe
+            // `is_expired_by_system() == true` while `is_cancelled() == false`.
+            self.token.cancel();
+            *guard
+        };
+        let checkpoint = BackgroundTransferCheckpoint::capture(
+            self.direction,
+            snapshot.done_bytes,
+            snapshot.total_bytes,
+            true,
+            l10n,
+        );
         let checkpoint_json = checkpoint.to_json();
         SystemExpirationReport {
             checkpoint,
@@ -891,7 +958,7 @@ mod tests {
             },
             SecurityScopedCandidate {
                 staged_path: group_root.join("2/locked.mov"),
-                original_name: "locked.mov".to_owned(),
+                original_name: "locked\t.mov".to_owned(),
                 byte_size: 8_192,
                 security_scope_granted: false,
             },
@@ -899,7 +966,7 @@ mod tests {
 
         let original =
             build_ios_share_manifest(group_root, &candidates, MobileActivityState::Idle, &l10n);
-        let json_payload = original.to_app_group_json();
+        let json_payload = original.to_app_group_json().unwrap();
         let restored = parse_ios_share_manifest_json(&json_payload, group_root).unwrap();
         assert_eq!(restored, original);
         assert_eq!(restored.entries.len(), 2);
@@ -907,6 +974,7 @@ mod tests {
         assert_eq!(restored.entries[0].chunks, 3);
         assert_eq!(restored.entries[1].chunks, 1);
         assert_eq!(restored.skipped.len(), 1);
+        assert_eq!(restored.skipped[0].0, "locked<U+0009>.mov");
 
         // Minimal Swift ShareExtension JSON (without `chunks`, `totalBytes`, or `skipped` array)
         // also parses cleanly and recomputes chunk counts and total bytes.
@@ -1082,6 +1150,120 @@ mod tests {
         );
     }
 
+    #[test]
+    fn rejects_invalid_background_checkpoint_fields_and_round_trips_valid_control() {
+        let l10n = en_l10n();
+        let valid = BackgroundTransferCheckpoint::capture(
+            BackgroundDirection::Sending,
+            10,
+            10,
+            false,
+            &l10n,
+        );
+        assert_eq!(valid.done_bytes, 10);
+        assert_eq!(valid.total_bytes, 10);
+        assert_eq!(valid.percent, 100);
+        assert_eq!(
+            parse_background_checkpoint_json(&valid.to_json()),
+            Ok(valid)
+        );
+
+        let wrong_task = json!({
+            "taskIdentifier": "com.untrusted.bg.task",
+            "direction": "sending",
+            "doneBytes": 10,
+            "totalBytes": 10,
+            "percent": 100,
+            "notificationTitle": "Sending",
+            "notificationSubtitle": "Keep app nearby",
+            "progressSummary": "10 B / 10 B",
+            "expiredBySystem": false,
+        })
+        .to_string();
+        assert_eq!(
+            parse_background_checkpoint_json(&wrong_task),
+            Err(HandoffError::InvalidCheckpointTaskId {
+                found: "com.untrusted.bg.task".to_owned(),
+            })
+        );
+
+        let out_of_range_percent = json!({
+            "taskIdentifier": BG_TRANSFER_TASK_ID,
+            "direction": "receiving",
+            "doneBytes": 10,
+            "totalBytes": 10,
+            "percent": 101,
+            "notificationTitle": "Receiving",
+            "notificationSubtitle": "Keep app nearby",
+            "progressSummary": "10 B / 10 B",
+            "expiredBySystem": false,
+        })
+        .to_string();
+        assert_eq!(
+            parse_background_checkpoint_json(&out_of_range_percent),
+            Err(HandoffError::InvalidFieldType { field: "percent" })
+        );
+
+        // `doneBytes > totalBytes` on a persisted checkpoint must be rejected rather than clamped.
+        let over_total_done = json!({
+            "taskIdentifier": BG_TRANSFER_TASK_ID,
+            "direction": "receiving",
+            "doneBytes": 20,
+            "totalBytes": 10,
+            "percent": 100,
+            "notificationTitle": "Receiving",
+            "notificationSubtitle": "Keep app nearby",
+            "progressSummary": "10 B / 10 B",
+            "expiredBySystem": false,
+        })
+        .to_string();
+        assert_eq!(
+            parse_background_checkpoint_json(&over_total_done),
+            Err(HandoffError::InvalidFieldType { field: "doneBytes" })
+        );
+
+        // `5 / 10` bytes corresponds to 50%, so an inconsistent percent 25 must be rejected.
+        let inconsistent_percent = json!({
+            "taskIdentifier": BG_TRANSFER_TASK_ID,
+            "direction": "receiving",
+            "doneBytes": 5,
+            "totalBytes": 10,
+            "percent": 25,
+            "notificationTitle": "Receiving",
+            "notificationSubtitle": "Keep app nearby",
+            "progressSummary": "5 B / 10 B",
+            "expiredBySystem": false,
+        })
+        .to_string();
+        assert_eq!(
+            parse_background_checkpoint_json(&inconsistent_percent),
+            Err(HandoffError::InvalidFieldType { field: "percent" })
+        );
+
+        // Raw notice is 1,800 bytes (<= 4,096), but each U+202E expands to `<U+202E>` (8 bytes -> 4,800 > 4,096).
+        let expanded_notice = "\u{202E}".repeat(600);
+        assert!(expanded_notice.len() <= MAX_NOTICE_BYTES);
+        assert!(totaldrop_l10n::reveal_controls(&expanded_notice).len() > MAX_NOTICE_BYTES);
+        let oversized_after_sanitization = json!({
+            "taskIdentifier": BG_TRANSFER_TASK_ID,
+            "direction": "sending",
+            "doneBytes": 5,
+            "totalBytes": 10,
+            "percent": 50,
+            "notificationTitle": expanded_notice,
+            "notificationSubtitle": "Keep app nearby",
+            "progressSummary": "5 B / 10 B",
+            "expiredBySystem": false,
+        })
+        .to_string();
+        assert_eq!(
+            parse_background_checkpoint_json(&oversized_after_sanitization),
+            Err(HandoffError::InvalidFieldType {
+                field: "notificationTitle",
+            })
+        );
+    }
+
     #[tokio::test]
     async fn background_task_guard_expiration_cancels_token_and_aborts_mobile_receive_and_send() {
         let l10n = AppleMobileL10n::from_apple_preferences(&["tr-TR".to_owned()], Some("tr_TR"));
@@ -1095,9 +1277,9 @@ mod tests {
 
         let live_cp = guard.checkpoint(&l10n);
         assert!(!live_cp.expired_by_system);
+        assert_eq!(live_cp.done_bytes, done);
+        assert_eq!(live_cp.total_bytes, total);
         assert_eq!(live_cp.percent, 40);
-        assert_eq!(live_cp.completed_chunks, 4);
-        assert_eq!(live_cp.total_chunks, 10);
 
         // Simulate iOS `BGContinuedProcessingTask.expirationHandler` firing.
         let report = guard.on_system_expiration(&l10n);
@@ -1137,5 +1319,101 @@ mod tests {
             matches!(send_err, CoreError::Stopped),
             "expected CoreError::Stopped, got {send_err:?}"
         );
+    }
+
+    #[test]
+    fn literal_dot_segments_in_paths_and_roots_are_rejected() {
+        let root = Path::new("/var/mobile/Containers/Shared/AppGroup/SharedInbox");
+        assert!(matches!(
+            validate_app_group_root(Path::new(
+                "/var/mobile/Containers/Shared/AppGroup/./SharedInbox"
+            )),
+            Err(HandoffError::InvalidAppGroupRoot)
+        ));
+        assert!(matches!(
+            validate_confined_staged_path(
+                "/var/mobile/Containers/Shared/AppGroup/SharedInbox/report.pdf/.",
+                root
+            ),
+            Err(HandoffError::PathTraversal { .. })
+        ));
+        assert!(matches!(
+            validate_confined_staged_path(
+                "/var/mobile/Containers/Shared/AppGroup/SharedInbox/./report.pdf",
+                root
+            ),
+            Err(HandoffError::PathTraversal { .. })
+        ));
+        assert_eq!(
+            validate_confined_staged_path(
+                "/var/mobile/Containers/Shared/AppGroup/SharedInbox/report.pdf",
+                root
+            )
+            .unwrap(),
+            PathBuf::from("/var/mobile/Containers/Shared/AppGroup/SharedInbox/report.pdf")
+        );
+    }
+
+    #[test]
+    fn over_total_persisted_checkpoint_is_rejected_while_exact_total_round_trips() {
+        let l10n = en_l10n();
+        let exact = BackgroundTransferCheckpoint::capture(
+            BackgroundDirection::Sending,
+            10,
+            10,
+            false,
+            &l10n,
+        );
+        assert_eq!(
+            parse_background_checkpoint_json(&exact.to_json()),
+            Ok(exact)
+        );
+
+        let over_total = format!(
+            r#"{{"version":1,"taskIdentifier":"{}","direction":"sending","doneBytes":20,"totalBytes":10,"percent":100,"notificationTitle":"Sending","notificationSubtitle":"Almost done","progressSummary":"20 B / 10 B","expiredBySystem":false}}"#,
+            crate::BG_TRANSFER_TASK_ID
+        );
+        assert_eq!(
+            parse_background_checkpoint_json(&over_total),
+            Err(HandoffError::InvalidFieldType { field: "doneBytes" })
+        );
+    }
+
+    #[tokio::test]
+    async fn connect_mobile_receive_preserves_specific_code_errors_and_generic_link_error() {
+        let cfg = MobileTransferConfig::default();
+        let token = MobileStopToken::new();
+
+        let err = connect_mobile_receive(&cfg, "7-harbor", &token)
+            .await
+            .expect_err("short code must fail with WrongWordCount");
+        assert!(
+            matches!(
+                err,
+                CoreError::Code(totaldrop_proto::CodeError::WrongWordCount)
+            ),
+            "expected WrongWordCount, got {err:?}"
+        );
+
+        let link_err =
+            connect_mobile_receive(&cfg, "https://evil.example/r#7-harbor-rocket", &token)
+                .await
+                .expect_err("malformed link must fail with generic invalid-link error");
+        assert!(
+            matches!(link_err, CoreError::InvalidOffer(_)),
+            "expected generic InvalidOffer for malformed link, got {link_err:?}"
+        );
+    }
+
+    #[test]
+    fn scan_with_stop_aborts_immediately_when_stop_is_already_triggered() {
+        let stop = totaldrop_core::Stop::new();
+        stop.stop();
+        let err = totaldrop_core::transfer::scan_with_stop(
+            &[PathBuf::from("/nonexistent/large.bin")],
+            Some(&stop),
+        )
+        .expect_err("stopped scan must return Stopped before touching disk");
+        assert!(matches!(err, CoreError::Stopped));
     }
 }
