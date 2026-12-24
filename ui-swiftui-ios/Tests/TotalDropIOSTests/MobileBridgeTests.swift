@@ -162,6 +162,7 @@ struct MobileBridgeTests {
         )
         #expect(progress.ok)
         #expect(progress.percentValue == 99)
+        #expect(progress.percentText == "99\u{00A0}%")
         #expect(progress.doneBytesText.contains(","))
     }
 
@@ -403,6 +404,19 @@ struct MobileBridgeTests {
         let bidi = try #require(bridge.validateServerURL("wss://rendezvous.example/\u{202E}bad"))
         #expect(bidi.ok)
         #expect(!bidi.valid)
+
+        let rvQuery = try #require(bridge.validateServerURL("wss://rendezvous.example/v0?region=us"))
+        #expect(rvQuery.ok)
+        #expect(!rvQuery.valid)
+
+        let relayQuery = try #require(bridge.validateRelayURL("  wss://relay.example/v0/relay?region=us  "))
+        #expect(relayQuery.ok)
+        #expect(relayQuery.valid)
+        #expect(relayQuery.normalized == "wss://relay.example/v0/relay?region=us")
+
+        let relayFragment = try #require(bridge.validateRelayURL("wss://relay.example/v0/relay#frag"))
+        #expect(relayFragment.ok)
+        #expect(!relayFragment.valid)
     }
 
     @Test("Provides English BIP-39 word completions after numeric nameplate")
@@ -538,6 +552,19 @@ struct MobileBridgeTests {
         #expect(bad == .invalidRendezvousURL)
         #expect(model.rendezvousServer == "wss://custom-rv.example/v0")
 
+        let badRvQuery = model.saveSettings(rendezvous: "wss://custom-rv.example/v0?region=us")
+        #expect(badRvQuery == .invalidRendezvousURL)
+
+        let badRelayFrag = model.saveSettings(relay: "wss://custom-relay.example/v0/relay#frag")
+        #expect(badRelayFrag == .invalidRelayURL)
+
+        let relayQuerySaved = model.saveSettings(relay: "wss://custom-relay.example/v0/relay?region=us")
+        if case .saved(let normalized) = relayQuerySaved {
+            #expect(normalized.relayServer == "wss://custom-relay.example/v0/relay?region=us")
+        } else {
+            Issue.record("Expected relay URL with query parameter to save")
+        }
+
         let reloaded = IOSAppModel(
             bridge: bridge,
             preferredLanguages: ["en-US"],
@@ -546,7 +573,7 @@ struct MobileBridgeTests {
             settingsSuiteName: suite
         )
         #expect(reloaded.rendezvousServer == "wss://custom-rv.example/v0")
-        #expect(reloaded.relayServer == "wss://custom-relay.example/v0/relay")
+        #expect(reloaded.relayServer == "wss://custom-relay.example/v0/relay?region=us")
         #expect(reloaded.privacyMode)
         #expect(reloaded.strongerCode)
 
@@ -582,6 +609,15 @@ struct MobileBridgeTests {
 
         #expect(!model.applyScannedQRPayload("https://unrelated.example/not-a-code"))
         #expect(model.bannerMessage == model.l10n("receiveQrNotFound"))
+        #expect(!model.applyScannedQRPayload("7-harbor-rocket"))
+        #expect(!model.applyScannedQRPayload("http://totaldrop.app/r#7-harbor-rocket"))
+        #expect(!model.applyScannedQRPayload("totaldrop:7-harbor-rocket"))
+        model.receiveCodeInput = ""
+        #expect(model.applyScannedQRPayload("https://totaldrop.app/r/#7-harbor-rocket"))
+        #expect(model.receiveCodeInput == "7-harbor-rocket")
+        model.receiveCodeInput = ""
+        #expect(model.applyScannedQRPayload("totaldrop://r/7-harbor-rocket"))
+        #expect(model.receiveCodeInput == "7-harbor-rocket")
     }
 
     @Test("BeamDropMarkSpec matches ADR 0030 geometry and 2.4s Beam Pulse cycle")
@@ -979,6 +1015,10 @@ private final class RecordingReceiveBridge: MobileBridgeProtocol, @unchecked Sen
         inner.extractClipboardCode(rawText)
     }
 
+    func parseQRCode(_ rawText: String) -> RustMobileExtractedCode? {
+        inner.parseQRCode(rawText)
+    }
+
     func voiceoverCode(_ displayCode: String) -> RustMobileVoiceOverCode? {
         inner.voiceoverCode(displayCode)
     }
@@ -1033,6 +1073,10 @@ private final class RecordingReceiveBridge: MobileBridgeProtocol, @unchecked Sen
 
     func validateServerURL(_ rawURL: String) -> RustMobileServerURLValidation? {
         inner.validateServerURL(rawURL)
+    }
+
+    func validateRelayURL(_ rawURL: String) -> RustMobileServerURLValidation? {
+        inner.validateRelayURL(rawURL)
     }
 
     func codeSuggestions(partialInput: String, maxResults: UInt32) -> RustMobileCodeSuggestions? {
@@ -1331,6 +1375,7 @@ private final class MockSessionBridge: MobileBridgeProtocol, @unchecked Sendable
         live.handleURL(rawURL: rawURL, activity: activity, preferredLanguages: preferredLanguages, numericLocale: numericLocale)
     }
     func extractClipboardCode(_ rawText: String) -> RustMobileExtractedCode? { live.extractClipboardCode(rawText) }
+    func parseQRCode(_ rawText: String) -> RustMobileExtractedCode? { live.parseQRCode(rawText) }
     func voiceoverCode(_ displayCode: String) -> RustMobileVoiceOverCode? { live.voiceoverCode(displayCode) }
     func parseShareManifest(manifestJSON: String, appGroupRoot: String) -> RustMobileShareManifest? {
         live.parseShareManifest(manifestJSON: manifestJSON, appGroupRoot: appGroupRoot)
@@ -1360,6 +1405,9 @@ private final class MockSessionBridge: MobileBridgeProtocol, @unchecked Sendable
     }
     func validateServerURL(_ rawURL: String) -> RustMobileServerURLValidation? {
         live.validateServerURL(rawURL)
+    }
+    func validateRelayURL(_ rawURL: String) -> RustMobileServerURLValidation? {
+        live.validateRelayURL(rawURL)
     }
     func codeSuggestions(partialInput: String, maxResults: UInt32) -> RustMobileCodeSuggestions? {
         live.codeSuggestions(partialInput: partialInput, maxResults: maxResults)

@@ -1145,12 +1145,13 @@ fn validate_explicit_port(url: &str) -> Result<(), &'static str> {
 impl MobileTransferConfig {
     /// Validates and normalizes a relay WebSocket URL through
     /// [`totaldrop_core::relay::check_url`] (`wss://`, or loopback `ws://` for
-    /// tests), rejecting non-printable ASCII and control characters.
+    /// tests), rejecting non-printable ASCII, control characters, and URI
+    /// fragments (`#`).
     ///
     /// # Errors
     ///
     /// Returns a static error reason when `raw` is empty, contains disallowed
-    /// characters, or fails `totaldrop_core::relay::check_url`.
+    /// characters or a fragment (`#`), or fails `totaldrop_core::relay::check_url`.
     pub fn validate_relay_url(raw: &str) -> Result<String, &'static str> {
         let trimmed = raw.trim();
         if trimmed.is_empty() {
@@ -1158,6 +1159,9 @@ impl MobileTransferConfig {
         }
         if !trimmed.bytes().all(|b| (0x21..=0x7E).contains(&b)) {
             return Err("server URL must contain only printable ASCII characters");
+        }
+        if trimmed.contains('#') {
+            return Err("server URL must not contain a fragment");
         }
         totaldrop_core::relay::check_url(trimmed)
             .map_err(|_| "server URL must start with wss://")?;
@@ -1711,9 +1715,13 @@ mod tests {
         assert!(!MobileTransferConfig::is_valid_rendezvous_url(
             "wss://example.com/base#frag"
         ));
-        // Relay URLs do not append mailbox path segments, so query strings remain permitted.
+        // Relay URLs do not append mailbox path segments, so query strings remain permitted,
+        // while fragments (`#`) remain forbidden by RFC 6455.
         assert!(MobileTransferConfig::is_valid_relay_url(
             "wss://relay.example/v0/relay?region=us"
+        ));
+        assert!(!MobileTransferConfig::is_valid_relay_url(
+            "wss://relay.example/v0/relay#frag"
         ));
         assert!(!MobileTransferConfig::is_valid_server_url(""));
         assert!(!MobileTransferConfig::is_valid_server_url(
