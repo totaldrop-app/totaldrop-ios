@@ -35,7 +35,7 @@ char *totaldrop_mobile_ui_bundle_json(
 );
 
 /**
- * Routes an incoming iOS/tvOS Universal Link (`https://totaldrop.app/r#...`)
+ * Routes an incoming iOS Universal Link (`https://totaldrop.app/r#...`)
  * or custom `totaldrop://r/...` URL through `parse_universal_link`.
  * `activity` accepts `"idle"`, `"active_send"`, `"active_receive"`, or
  * `"awaiting_user_decision"`.
@@ -49,11 +49,19 @@ char *totaldrop_mobile_handle_url_json(
 );
 
 /**
- * Extracts a normalized transfer code from clipboard or QR text
+ * Extracts a normalized transfer code from clipboard or pasted text
  * (`display_code`, `canonical_code`, `universal_link`, `voiceover_spoken_code`).
  * Caller must free the returned pointer with `totaldrop_mobile_string_free`.
  */
 char *totaldrop_mobile_extract_clipboard_code_json(const char *raw_text);
+
+/**
+ * Parses a scanned QR code payload strictly via `TransferCode::from_qr`
+ * (`https://totaldrop.app/r#...`, `https://totaldrop.app/r/#...`, or
+ * `totaldrop://r/...`). Rejects bare codes, `http://`, and unrelated QR text.
+ * Caller must free the returned pointer with `totaldrop_mobile_string_free`.
+ */
+char *totaldrop_mobile_parse_qr_code_json(const char *raw_text);
 
 /**
  * Formats a hyphenated transfer code into a comma-paused VoiceOver string.
@@ -122,11 +130,18 @@ char *totaldrop_mobile_format_progress_json(
 );
 
 /**
- * Validates and normalizes a rendezvous or relay server URL (`wss://` or
- * loopback `ws://`).
+ * Validates and normalizes a rendezvous server URL (`wss://` or loopback
+ * `ws://`, without query string or fragment).
  * Caller must free the returned pointer with `totaldrop_mobile_string_free`.
  */
 char *totaldrop_mobile_validate_server_url_json(const char *raw_url);
+
+/**
+ * Validates and normalizes a relay server URL (`wss://` or loopback `ws://`;
+ * query parameters are permitted, fragments are rejected).
+ * Caller must free the returned pointer with `totaldrop_mobile_string_free`.
+ */
+char *totaldrop_mobile_validate_relay_url_json(const char *raw_url);
 
 /**
  * Suggests English BIP-39 words for the active word slot of a partially typed
@@ -222,8 +237,8 @@ int32_t totaldrop_mobile_session_accept_offer(
 int32_t totaldrop_mobile_session_decline_offer(uint64_t handle);
 
 /**
- * Signals cancellation for an active transfer session `handle` (e.g. user Stop,
- * iOS `BGTask.expirationHandler`, or tvOS Siri Remote Menu/Exit).
+ * Signals cancellation for an active transfer session `handle` (e.g. user Stop
+ * or iOS `BGTask.expirationHandler`).
  * Returns `0` on success, or a negative `FFI_ERR_*` status code.
  */
 int32_t totaldrop_mobile_session_stop(uint64_t handle);

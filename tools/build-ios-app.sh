@@ -100,6 +100,17 @@ resolve_pinned_xcodegen() {
 
 XCODEGEN_BIN="$(resolve_pinned_xcodegen)"
 
+GENERATED_XCODEPROJ=0
+if [ ! -e "${IOS_DIR}/TotalDropIOS.xcodeproj" ] && [ ! -L "${IOS_DIR}/TotalDropIOS.xcodeproj" ]; then
+  GENERATED_XCODEPROJ=1
+fi
+cleanup_generated_xcodeproj() {
+  if [ "${GENERATED_XCODEPROJ}" -eq 1 ]; then
+    rm -rf "${IOS_DIR}/TotalDropIOS.xcodeproj"
+  fi
+}
+trap cleanup_generated_xcodeproj EXIT
+
 echo "==> Generating TotalDropIOS.xcodeproj from ui-swiftui-ios/project.yml"
 (
   cd "${IOS_DIR}"

@@ -64,7 +64,7 @@ public final class IOSSettingsStore {
         } else {
             decoded.rendezvousServer = PersistedIOSSettings.defaultRendezvousServer
         }
-        if let relayCheck = bridge.validateServerURL(decoded.relayServer),
+        if let relayCheck = bridge.validateRelayURL(decoded.relayServer),
            relayCheck.ok, relayCheck.valid, let norm = relayCheck.normalized
         {
             decoded.relayServer = norm
@@ -85,7 +85,7 @@ public final class IOSSettingsStore {
         else {
             return .invalidRendezvousURL
         }
-        guard let relayCheck = bridge.validateServerURL(candidate.relayServer),
+        guard let relayCheck = bridge.validateRelayURL(candidate.relayServer),
               relayCheck.ok, relayCheck.valid, let normRelay = relayCheck.normalized
         else {
             return .invalidRelayURL

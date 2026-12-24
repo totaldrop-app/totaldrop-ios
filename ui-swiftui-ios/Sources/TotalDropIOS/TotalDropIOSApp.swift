@@ -596,9 +596,14 @@ public final class IOSAppModel {
         return docs.appendingPathComponent("TotalDrop", isDirectory: true)
     }
 
-    /// Validates a rendezvous or relay URL strictly through Rust (`wss://` or loopback `ws://`).
+    /// Validates a rendezvous server URL strictly through Rust (`wss://` or loopback `ws://`, no query/fragment).
     public func validateServerURL(_ rawURL: String) -> RustMobileServerURLValidation? {
         bridge.validateServerURL(rawURL)
+    }
+
+    /// Validates a relay server URL strictly through Rust (`wss://` or loopback `ws://`, query permitted).
+    public func validateRelayURL(_ rawURL: String) -> RustMobileServerURLValidation? {
+        bridge.validateRelayURL(rawURL)
     }
 
     /// Validates and persists the current settings via `IOSSettingsStore`.
@@ -877,7 +882,7 @@ public final class IOSAppModel {
     /// applies the extracted transfer code to `receiveCodeInput`.
     @discardableResult
     public func applyScannedQRPayload(_ rawPayload: String) -> Bool {
-        if let res = bridge.extractClipboardCode(rawPayload),
+        if let res = bridge.parseQRCode(rawPayload),
            res.ok,
            let display = res.displayCode,
            !display.isEmpty
@@ -1230,7 +1235,12 @@ public final class IOSAppModel {
         let status = bridge.acceptOffer(handle: activeSessionHandle, destDir: destPath)
         if status == 0 {
             offerDecisionSubmitted = true
-            let zeroPercent = formatMessage("progressPercent", args: ["percent": .count(0)])
+            let zeroPercent = bridge.formatProgress(
+                doneBytes: 0,
+                totalBytes: 0,
+                preferredLanguages: preferredLanguages,
+                numericLocale: numericLocale
+            )?.percentText ?? "0%"
             phase = .transferring(
                 isSending: false,
                 percent: 0,
@@ -1371,7 +1381,12 @@ public final class IOSAppModel {
             break
         case .connected(let words, _):
             activeVerificationWords = words
-            let zeroPercent = formatMessage("progressPercent", args: ["percent": .count(0)])
+            let zeroPercent = bridge.formatProgress(
+                doneBytes: 0,
+                totalBytes: 0,
+                preferredLanguages: preferredLanguages,
+                numericLocale: numericLocale
+            )?.percentText ?? "0%"
             phase = .transferring(
                 isSending: activeSessionIsSending,
                 percent: 0,
