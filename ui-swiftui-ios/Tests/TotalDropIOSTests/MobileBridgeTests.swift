@@ -16,7 +16,7 @@ struct MobileBridgeTests {
         let info = try #require(bridge.versionInfo())
         #expect(info.ok)
         #expect(info.appVersion == "0.3.0-beta.6")
-        #expect(info.coreVersion == "0.2.0-beta.5")
+        #expect(info.coreVersion == "0.2.0-beta.6")
         #expect(info.bundleVersion == "6")
         let isNumericBuild = info.bundleVersion.allSatisfy(\.isNumber)
         #expect(isNumericBuild)

@@ -32,7 +32,7 @@ use crate::sessions::FfiMobileConfig;
 pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// Version of the synced pure-Rust TotalDrop core workspace crates.
-pub const CORE_VERSION: &str = "0.2.0-beta.5";
+pub const CORE_VERSION: &str = "0.2.0-beta.6";
 
 /// Monotonic numeric Apple bundle build version (`CFBundleVersion`).
 pub const BUNDLE_VERSION: &str = "6";
