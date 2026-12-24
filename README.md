@@ -38,7 +38,7 @@
 | --- | --- | --- |
 | Protocol, Crypto & Core (vendored) | `crates/totaldrop-{proto,crypto,core,l10n}` | CPace PAKE, QUIC + Noise `XXpsk3` + ML-KEM-768 hybrid handshake, STREAM AEAD chunk framing, BLAKE3 verification, and 35-language ICU localization (`MIT OR Apache-2.0`) |
 | Safe Apple Mobile Bridge | `crates/totaldrop-apple-mobile-bridge` | `#![forbid(unsafe_code)]` Rust bridge: Universal Links `/r#<code>` routing, Share Extension App Group manifests (`group.app.totaldrop.ios`), `BGContinuedProcessingTask` checkpoints, and Dynamic Type `accessibility5` strings |
-| Audited C ABI FFI | `crates/totaldrop-apple-mobile-ffi` | Thin C11 FFI staticlib boundary (24 `totaldrop_mobile_*` exports), async session runtime, and opaque-box E2E loopback & fault-injection suite (`e2e_loopback.rs`) |
+| Audited C ABI FFI | `crates/totaldrop-apple-mobile-ffi` | Thin C11 FFI staticlib boundary (26 `totaldrop_mobile_*` exports), async session runtime, and opaque-box E2E loopback & fault-injection suite (`e2e_loopback.rs`) |
 | iOS SwiftUI & XcodeGen | `ui-swiftui-ios/` | Swift 6 `TotalDropIOS` (`SendView`, `ReceiveView`, QR scanner, `SettingsStore`, `BackgroundTransferLifecycle`, `TransferNotificationService`, Beam Drop mark), `ShareExtension`, opaque RGB `Assets.xcassets`, and XcodeGen `project.yml` |
 | Physical iOS Target | `target-ios-arm64/` | `aarch64-apple-ios` build script, `Info.plist`, `ShareExtension-Info.plist`, `PrivacyInfo.xcprivacy`, entitlements, and `build-xcframework.sh` |
 | ARM64 iOS Simulator | `target-ios-sim-arm64/` | `aarch64-apple-ios-sim` build unit for GitHub `macos-15` Apple Silicon runners |
