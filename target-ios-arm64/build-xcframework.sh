@@ -2,9 +2,15 @@
 # SPDX-FileCopyrightText: 2026 The TotalDrop Contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Assembles `TotalDropAppleMobileBridge.xcframework` for iOS:
-# - iOS physical devices (`aarch64-apple-ios`)
-# - iOS universal simulator (`aarch64-apple-ios-sim` + `x86_64-apple-ios` via `lipo`)
+# Assembles `TotalDropAppleMobileFFI.xcframework` with the canonical C11 ABI
+# header (`crates/totaldrop-apple-mobile-ffi/include/totaldrop_apple_mobile_ffi.h`),
+# `module.modulemap`, and reproducible `SHA256SUMS`:
+#   - iOS physical devices (`aarch64-apple-ios`)
+#   - iOS universal simulator (`aarch64-apple-ios-sim` + `x86_64-apple-ios` via `lipo`)
+#
+# Usage:
+#   ./target-ios-arm64/build-xcframework.sh
+#   ./target-ios-arm64/build-xcframework.sh --skip-build
 
 set -euo pipefail
 
@@ -12,12 +18,38 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 DIST_DIR="${ROOT_DIR}/dist"
 HEADERS_DIR="${DIST_DIR}/include"
-XCFRAMEWORK_OUT="${DIST_DIR}/TotalDropAppleMobileBridge.xcframework"
-LIB_NAME="libtotaldrop_apple_mobile_bridge.a"
+XCFRAMEWORK_OUT="${DIST_DIR}/TotalDropAppleMobileFFI.xcframework"
+LIB_NAME="libtotaldrop_apple_mobile_ffi.a"
+HEADER_SRC="${ROOT_DIR}/crates/totaldrop-apple-mobile-ffi/include/totaldrop_apple_mobile_ffi.h"
 
-"${ROOT_DIR}/target-ios-arm64/build.sh"
-"${ROOT_DIR}/target-ios-sim-arm64/build.sh"
-"${ROOT_DIR}/target-ios-sim-x86_64/build.sh"
+SKIP_BUILD=0
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --ios-only)
+      # Accepted for compatibility with legacy invocations; this repo is iOS-only.
+      ;;
+    --skip-build)
+      SKIP_BUILD=1
+      ;;
+    *)
+      echo "usage: $0 [--skip-build]" >&2
+      exit 2
+      ;;
+  esac
+  shift
+done
+
+if [ ! -f "${HEADER_SRC}" ]; then
+  echo "error: missing canonical C header ${HEADER_SRC}" >&2
+  exit 1
+fi
+
+if [ "${SKIP_BUILD}" -eq 0 ]; then
+  SKIP_SWIFT_BUILD=1 "${ROOT_DIR}/target-ios-arm64/build.sh"
+  SKIP_SWIFT_BUILD=1 "${ROOT_DIR}/target-ios-sim-arm64/build.sh"
+  SKIP_SWIFT_BUILD=1 "${ROOT_DIR}/target-ios-sim-x86_64/build.sh"
+fi
 
 mkdir -p "${DIST_DIR}/ios-sim-universal" "${HEADERS_DIR}"
 
@@ -27,23 +59,19 @@ lipo -create \
   "${ROOT_DIR}/target/aarch64-apple-ios-sim/release/${LIB_NAME}" \
   "${ROOT_DIR}/target/x86_64-apple-ios/release/${LIB_NAME}"
 
+cp "${HEADER_SRC}" "${HEADERS_DIR}/totaldrop_apple_mobile_ffi.h"
+
 # REUSE-IgnoreStart
-cat > "${HEADERS_DIR}/TotalDropAppleMobileBridge.h" <<'EOF'
+cat > "${HEADERS_DIR}/module.modulemap" <<'EOF'
 // SPDX-FileCopyrightText: 2026 The TotalDrop Contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
-#ifndef TOTALDROP_APPLE_MOBILE_BRIDGE_H
-#define TOTALDROP_APPLE_MOBILE_BRIDGE_H
-#include <stdint.h>
-#endif
-EOF
-# REUSE-IgnoreEnd
 
-cat > "${HEADERS_DIR}/module.modulemap" <<'EOF'
-module TotalDropAppleMobileBridge {
-    header "TotalDropAppleMobileBridge.h"
+module CTotalDropAppleMobileFFI {
+    header "totaldrop_apple_mobile_ffi.h"
     export *
 }
 EOF
+# REUSE-IgnoreEnd
 
 rm -rf "${XCFRAMEWORK_OUT}"
 xcodebuild -create-xcframework \
@@ -53,4 +81,9 @@ xcodebuild -create-xcframework \
   -headers "${HEADERS_DIR}" \
   -output "${XCFRAMEWORK_OUT}"
 
-echo "==> Created ${XCFRAMEWORK_OUT}"
+(
+  cd "${DIST_DIR}"
+  find TotalDropAppleMobileFFI.xcframework -type f | LC_ALL=C sort | xargs shasum -a 256 > SHA256SUMS
+)
+
+echo "==> Created ${XCFRAMEWORK_OUT} and ${DIST_DIR}/SHA256SUMS"
