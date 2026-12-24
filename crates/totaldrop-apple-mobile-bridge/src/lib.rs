@@ -201,6 +201,16 @@ impl IosShareManifest {
     /// Returns [`HandoffError::PayloadTooLarge`] if the serialized JSON (including
     /// entries, skipped metadata, and notice) exceeds [`MAX_HANDOFF_JSON_BYTES`].
     pub fn to_app_group_json(&self) -> Result<String, HandoffError> {
+        if self.entries.len() > limits::MAX_ENTRIES {
+            return Err(HandoffError::TooManyEntries {
+                count: self.entries.len(),
+            });
+        }
+        if self.skipped.len() > limits::MAX_ENTRIES {
+            return Err(HandoffError::TooManyEntries {
+                count: self.skipped.len(),
+            });
+        }
         let items: Vec<Value> = self
             .entries
             .iter()
@@ -792,16 +802,52 @@ impl AppleMobileL10n {
     /// Sanitizes peer-supplied text and caps inline length to [`MAX_INLINE_TEXT_CHARS`].
     #[must_use]
     pub fn sanitize_received_text(&self, raw: &str) -> (String, bool, bool) {
-        let revealed = totaldrop_l10n::reveal_text(raw);
-        let had_hidden = revealed != raw.replace("\r\n", "\n");
-        match revealed.char_indices().nth(MAX_INLINE_TEXT_CHARS) {
-            Some((idx, _)) => (
-                revealed.get(..idx).unwrap_or_default().to_owned(),
-                true,
-                had_hidden,
-            ),
-            None => (revealed, false, had_hidden),
+        use std::fmt::Write as _;
+
+        let mut preview = String::with_capacity(raw.len().min(MAX_INLINE_TEXT_CHARS));
+        let mut emitted_chars = 0usize;
+        let mut shortened = false;
+        let mut had_hidden = false;
+        let mut escape_buf = String::with_capacity(12);
+        let mut chars = raw.chars().peekable();
+
+        while let Some(c) = chars.next() {
+            if c == '\r' && chars.peek() == Some(&'\n') {
+                // Normalize CRLF to LF without treating it as a hidden control.
+                continue;
+            }
+            let hidden = !matches!(c, '\n' | '\t') && totaldrop_l10n::is_hidden(c);
+            if hidden {
+                had_hidden = true;
+            }
+            if shortened {
+                if had_hidden {
+                    break;
+                }
+                continue;
+            }
+            if hidden {
+                escape_buf.clear();
+                let _ = write!(escape_buf, "<U+{:04X}>", u32::from(c));
+                for ec in escape_buf.chars() {
+                    if emitted_chars >= MAX_INLINE_TEXT_CHARS {
+                        shortened = true;
+                        break;
+                    }
+                    preview.push(ec);
+                    emitted_chars = emitted_chars.saturating_add(1);
+                }
+            } else if emitted_chars >= MAX_INLINE_TEXT_CHARS {
+                shortened = true;
+            } else {
+                preview.push(c);
+                emitted_chars = emitted_chars.saturating_add(1);
+            }
+            if shortened && had_hidden {
+                break;
+            }
         }
+        (preview, shortened, had_hidden)
     }
 }
 
@@ -1058,6 +1104,44 @@ impl Default for MobileTransferConfig {
     }
 }
 
+fn validate_explicit_port(url: &str) -> Result<(), &'static str> {
+    let Some((_, after_scheme)) = url.split_once("://") else {
+        return Err("server URL must start with wss://");
+    };
+    let authority_end = after_scheme
+        .find(['/', '?', '#'])
+        .unwrap_or(after_scheme.len());
+    let authority = after_scheme.get(..authority_end).unwrap_or(after_scheme);
+    let port_str = if let Some(rest) = authority.strip_prefix('[') {
+        let Some((_, after_bracket)) = rest.split_once(']') else {
+            return Err("server URL contains an invalid host");
+        };
+        if after_bracket.is_empty() {
+            return Ok(());
+        }
+        match after_bracket.strip_prefix(':') {
+            Some(port) => port,
+            None => return Err("server URL contains an invalid host"),
+        }
+    } else if let Some((_host, after_colon)) = authority.split_once(':') {
+        // Unbracketed IPv6 literal (`ws://::1`) has no explicit port separator here;
+        // check_url already validated whether the host is allowed.
+        if after_colon.contains(':') {
+            return Ok(());
+        }
+        after_colon
+    } else {
+        return Ok(());
+    };
+    if port_str.is_empty() || !port_str.bytes().all(|b| b.is_ascii_digit()) {
+        return Err("server URL contains an invalid port");
+    }
+    match port_str.parse::<u16>() {
+        Ok(port) if port > 0 => Ok(()),
+        _ => Err("server URL contains an invalid port"),
+    }
+}
+
 impl MobileTransferConfig {
     /// Validates and normalizes a relay WebSocket URL through
     /// [`totaldrop_core::relay::check_url`] (`wss://`, or loopback `ws://` for
@@ -1077,6 +1161,7 @@ impl MobileTransferConfig {
         }
         totaldrop_core::relay::check_url(trimmed)
             .map_err(|_| "server URL must start with wss://")?;
+        validate_explicit_port(trimmed)?;
         Ok(trimmed.to_owned())
     }
 
@@ -1715,5 +1800,108 @@ mod tests {
         let (ar_accept, ar_needs_en) = ar.format_message("receiveAccept", &[]);
         assert!(ar_needs_en);
         assert_eq!(ar_accept, "Accept");
+    }
+
+    #[test]
+    fn to_app_group_json_rejects_excess_skipped_entries() {
+        let l10n = en_l10n();
+        let skipped = (0..=limits::MAX_ENTRIES)
+            .map(|i| {
+                (
+                    format!("f{i}"),
+                    ShareExtensionSkipReason::SecurityScopeDenied,
+                )
+            })
+            .collect();
+        let manifest = IosShareManifest {
+            app_group: IOS_APP_GROUP_ID.to_owned(),
+            entries: Vec::new(),
+            total_bytes: 0,
+            skipped,
+            localized_notice: Some(l10n.text("shareQueued")),
+            rejected_busy: false,
+        };
+        assert_eq!(
+            manifest.to_app_group_json(),
+            Err(HandoffError::TooManyEntries {
+                count: limits::MAX_ENTRIES.saturating_add(1),
+            })
+        );
+    }
+
+    #[test]
+    fn sanitize_received_text_handles_large_newline_input_and_late_hidden_control() {
+        let l10n = en_l10n();
+        let mut big = "\n".repeat(MAX_INLINE_TEXT_CHARS.saturating_add(10_000));
+        let (preview, shortened, had_hidden) = l10n.sanitize_received_text(&big);
+        assert!(shortened);
+        assert!(!had_hidden);
+        assert_eq!(preview.chars().count(), MAX_INLINE_TEXT_CHARS);
+
+        big.push('\u{202E}');
+        let (preview2, shortened2, had_hidden2) = l10n.sanitize_received_text(&big);
+        assert!(shortened2);
+        assert!(had_hidden2);
+        assert_eq!(preview2.chars().count(), MAX_INLINE_TEXT_CHARS);
+
+        // CRLF normalization must not trigger `had_hidden`.
+        let (crlf_preview, crlf_shortened, crlf_hidden) =
+            l10n.sanitize_received_text("line1\r\nline2");
+        assert_eq!(crlf_preview, "line1\nline2");
+        assert!(!crlf_shortened);
+        assert!(!crlf_hidden);
+
+        // Escaped token straddling MAX_INLINE_TEXT_CHARS truncates cleanly.
+        let boundary = format!(
+            "{}\u{202E}",
+            "a".repeat(MAX_INLINE_TEXT_CHARS.saturating_sub(2))
+        );
+        let (b_preview, b_shortened, b_hidden) = l10n.sanitize_received_text(&boundary);
+        assert!(b_shortened);
+        assert!(b_hidden);
+        assert_eq!(b_preview.chars().count(), MAX_INLINE_TEXT_CHARS);
+        assert!(b_preview.ends_with("<U"));
+    }
+
+    #[test]
+    fn url_validators_reject_invalid_explicit_ports_and_keep_valid_forms() {
+        for bad in [
+            "wss://example.com:65536",
+            "wss://example.com:0",
+            "wss://example.com:",
+            "wss://example.com:abc",
+            "ws://[::1]:65536",
+            "ws://[::1]:",
+            "ws://127.0.0.1:99999",
+        ] {
+            assert!(
+                MobileTransferConfig::validate_relay_url(bad).is_err(),
+                "relay validator must reject {bad}"
+            );
+            assert!(
+                MobileTransferConfig::validate_rendezvous_url(bad).is_err(),
+                "rendezvous validator must reject {bad}"
+            );
+            assert!(
+                MobileTransferConfig::validate_server_url(bad).is_err(),
+                "server validator must reject {bad}"
+            );
+        }
+        for good in [
+            "wss://example.com",
+            "wss://example.com:443/v0",
+            "ws://127.0.0.1:8080",
+            "ws://[::1]:8080",
+            "ws://[::1]",
+        ] {
+            assert!(
+                MobileTransferConfig::validate_relay_url(good).is_ok(),
+                "relay validator must accept {good}"
+            );
+            assert!(
+                MobileTransferConfig::validate_rendezvous_url(good).is_ok(),
+                "rendezvous validator must accept {good}"
+            );
+        }
     }
 }

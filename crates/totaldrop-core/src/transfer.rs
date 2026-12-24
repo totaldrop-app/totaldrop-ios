@@ -277,7 +277,11 @@ fn hash_file(path: &Path, stop: Option<&crate::Stop>) -> Result<[u8; 32]> {
         if stop.is_some_and(crate::Stop::is_stopped) {
             return Err(Error::Stopped);
         }
-        let n = file.read(&mut buf)?;
+        let n = match file.read(&mut buf) {
+            Ok(n) => n,
+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
+            Err(e) => return Err(e.into()),
+        };
         if n == 0 {
             break;
         }
@@ -333,9 +337,16 @@ fn walk(
             },
             source: None,
         });
-        let mut children: Vec<PathBuf> = std::fs::read_dir(path)?
-            .map(|e| e.map(|e| e.path()))
-            .collect::<std::io::Result<_>>()?;
+        let mut children = Vec::new();
+        for entry in std::fs::read_dir(path)? {
+            if stop.is_some_and(crate::Stop::is_stopped) {
+                return Err(Error::Stopped);
+            }
+            children.push(entry?.path());
+        }
+        if stop.is_some_and(crate::Stop::is_stopped) {
+            return Err(Error::Stopped);
+        }
         children.sort();
         for child in children {
             walk(&child, &segs, out, skipped, stop)?;
@@ -2052,6 +2063,23 @@ mod tests {
         assert!(matches!(file, Error::Io(ref e) if e.kind() == std::io::ErrorKind::NotADirectory));
         // The probe leaves nothing behind.
         assert_eq!(std::fs::read_dir(&real).unwrap().count(), 0);
+        std::fs::remove_dir_all(&base).unwrap();
+    }
+
+    #[test]
+    fn scan_with_stop_returns_stopped_on_cancelled_directory() {
+        let mut tag = [0u8; 8];
+        getrandom::fill(&mut tag).unwrap();
+        let base = std::env::temp_dir().join(format!(
+            "totaldrop-scan-stop-{}",
+            tag.iter().map(|b| format!("{b:02x}")).collect::<String>()
+        ));
+        std::fs::create_dir_all(&base).unwrap();
+        std::fs::write(base.join("a.txt"), b"hello").unwrap();
+        let stop = crate::Stop::new();
+        stop.stop();
+        let err = scan_with_stop(std::slice::from_ref(&base), Some(&stop)).unwrap_err();
+        assert!(matches!(err, Error::Stopped));
         std::fs::remove_dir_all(&base).unwrap();
     }
 }
