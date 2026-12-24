@@ -8628,6 +8628,222 @@
         }
       }
     },
+    "errorRateLimited": {
+      "comment": "The rendezvous server refused because this address sent too many requests. Same text as cliErrRateLimited",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "محاولات متكررة جدًا؛ انتظر لحظة ثم حاول مجددًا."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "খুব ঘন ঘন চেষ্টা করা হচ্ছে; একটু অপেক্ষা করে আবার চেষ্টা করুন।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Příliš mnoho pokusů za sebou; chvíli počkejte a zkuste to znovu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "For mange forsøg på kort tid; vent et øjeblik, og prøv igen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zu viele Versuche kurz hintereinander; warten Sie einen Moment und versuchen Sie es erneut."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Πάρα πολλές προσπάθειες σε σύντομο χρόνο· περιμένετε λίγο και δοκιμάστε ξανά."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trying too often; wait a moment and try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Demasiados intentos seguidos; espera un momento y vuelve a intentarlo."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تلاش‌ها بیش از حد پیاپی است؛ لحظه‌ای صبر کنید و دوباره امتحان کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Liian monta yritystä peräkkäin; odota hetki ja yritä uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trop de tentatives rapprochées ; patientez un instant puis réessayez."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ניסיונות תכופים מדי; יש להמתין רגע ולנסות שוב."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "बहुत जल्दी-जल्दी प्रयास किए जा रहे हैं; थोड़ा रुकें और फिर कोशिश करें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Túl sűrű próbálkozás; várj egy kicsit, majd próbáld újra."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Terlalu sering mencoba; tunggu sebentar lalu coba lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Troppi tentativi ravvicinati; attendi un momento e riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "試行の間隔が短すぎます。少し待ってからやり直してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "너무 자주 시도했습니다. 잠시 기다렸다가 다시 시도하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Terlalu kerap mencuba; tunggu sebentar dan cuba lagi."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "For mange forsøk på kort tid; vent litt og prøv igjen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Te vaak achter elkaar geprobeerd; wacht even en probeer het opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zbyt wiele prób w krótkim czasie; odczekaj chwilę i spróbuj ponownie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Muitas tentativas seguidas; aguarde um instante e tente novamente."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Demasiadas tentativas seguidas; aguarde um momento e tente novamente."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Prea multe încercări într-un timp scurt; așteptați puțin și încercați din nou."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Слишком частые попытки; подождите немного и попробуйте снова."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "För många försök tätt inpå varandra; vänta ett ögonblick och försök igen."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Umejaribu mara nyingi mno kwa haraka; subiri kidogo kisha ujaribu tena."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ลองบ่อยเกินไป รอสักครู่แล้วลองใหม่อีกครั้ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çok sık denendi; biraz bekleyip yeniden deneyin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Занадто часті спроби; зачекайте трохи й спробуйте знову."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "بہت تیزی سے بار بار کوشش کی جا رہی ہے؛ تھوڑا انتظار کریں اور دوبارہ کوشش کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Thử quá nhiều lần liên tiếp; hãy đợi một lát rồi thử lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "尝试过于频繁，请稍等片刻再试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "嘗試過於頻繁，請稍候片刻再試。"
+          }
+        }
+      }
+    },
     "errorServer": {
       "extractionState": "manual",
       "localizations": {
@@ -13367,6 +13583,1086 @@
         }
       }
     },
+    "openLink": {
+      "comment": "Receive result: button shown when the received text is a single web link (#53)",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "فتح الرابط"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "লিঙ্ক খুলুন"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Otevřít odkaz"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Åbn link"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Link öffnen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Άνοιγμα συνδέσμου"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open link"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir enlace"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "باز کردن پیوند"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Avaa linkki"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ouvrir le lien"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "פתיחת קישור"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "लिंक खोलें"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hivatkozás megnyitása"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buka tautan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apri link"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "リンクを開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "링크 열기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buka pautan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Åpne lenke"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Link openen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Otwórz link"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir link"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir ligação"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Deschide linkul"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Открыть ссылку"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Öppna länk"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fungua kiungo"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "เปิดลิงก์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantıyı aç"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Відкрити посилання"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لنک کھولیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mở liên kết"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "打开链接"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "開啟連結"
+          }
+        }
+      }
+    },
+    "openLinkBody": {
+      "comment": "Confirmation dialog explanation above the full URL before opening a received link (#53)",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "سيُفتح العنوان أدناه في المتصفح."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "নিচের ঠিকানাটি আপনার ব্রাউজারে খুলবে।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Adresa níže se otevře v prohlížeči."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Adressen nedenfor åbnes i din browser."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die Adresse unten wird in Ihrem Browser geöffnet."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Η παρακάτω διεύθυνση θα ανοίξει στο πρόγραμμα περιήγησής σας."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This opens the address below in your browser."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La dirección de abajo se abrirá en el navegador."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "نشانی زیر در مرورگر شما باز می‌شود."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alla oleva osoite avautuu selaimessasi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L'adresse ci-dessous s'ouvrira dans votre navigateur."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "הכתובת שלהלן תיפתח בדפדפן שלך."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "नीचे दिया गया पता आपके ब्राउज़र में खुलेगा।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Az alábbi cím a böngészőben nyílik meg."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alamat di bawah ini akan dibuka di peramban Anda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L'indirizzo qui sotto si aprirà nel browser."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "下のアドレスがブラウザーで開きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "아래 주소가 브라우저에서 열립니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alamat di bawah akan dibuka dalam pelayar anda."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Adressen nedenfor åpnes i nettleseren din."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Het onderstaande adres wordt geopend in uw browser."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Poniższy adres zostanie otwarty w przeglądarce."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O endereço abaixo será aberto no navegador."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O endereço abaixo será aberto no navegador."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Adresa de mai jos se va deschide în browser."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Адрес ниже откроется в вашем браузере."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Adressen nedan öppnas i din webbläsare."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Anwani iliyo hapa chini itafunguliwa kwenye kivinjari chako."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ที่อยู่ด้านล่างจะเปิดในเบราว์เซอร์ของคุณ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aşağıdaki adres tarayıcınızda açılır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Адреса нижче відкриється у вашому браузері."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "نیچے دیا گیا پتہ آپ کے براؤزر میں کھلے گا۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Địa chỉ bên dưới sẽ được mở trong trình duyệt của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "下方地址将在浏览器中打开。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "下方網址將在瀏覽器中開啟。"
+          }
+        }
+      }
+    },
+    "openLinkConfirm": {
+      "comment": "Confirmation dialog button that opens the shown URL in the browser (#53)",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "فتح"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "খুলুন"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Otevřít"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Åbn"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Öffnen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Άνοιγμα"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "باز کردن"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Avaa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ouvrir"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "פתיחה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "खोलें"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Megnyitás"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buka"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apri"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "열기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buka"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Åpne"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Openen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Otwórz"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Deschide"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Открыть"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Öppna"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fungua"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "เปิด"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aç"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Відкрити"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "کھولیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mở"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "打开"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "開啟"
+          }
+        }
+      }
+    },
+    "openLinkFailed": {
+      "comment": "Shown when no browser or app handles opening the received web link (#53)",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لم يتمكن أي تطبيق على هذا الجهاز من فتح الرابط."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "এই ডিভাইসের কোনো অ্যাপ লিঙ্কটি খুলতে পারেনি।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Žádná aplikace v tomto zařízení nedokázala odkaz otevřít."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ingen app på denne enhed kunne åbne linket."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Keine App auf diesem Gerät konnte den Link öffnen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Καμία εφαρμογή σε αυτήν τη συσκευή δεν μπόρεσε να ανοίξει τον σύνδεσμο."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No app on this device could open the link."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ninguna aplicación de este dispositivo pudo abrir el enlace."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "هیچ برنامه‌ای در این دستگاه نتوانست پیوند را باز کند."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mikään tämän laitteen sovellus ei voinut avata linkkiä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aucune application sur cet appareil n'a pu ouvrir le lien."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "אף יישום במכשיר זה לא הצליח לפתוח את הקישור."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "इस डिवाइस का कोई भी ऐप लिंक नहीं खोल सका।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Egyetlen alkalmazás sem tudta megnyitni a hivatkozást ezen az eszközön."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tidak ada aplikasi di perangkat ini yang dapat membuka tautan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nessuna app su questo dispositivo ha potuto aprire il link."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この端末にはリンクを開けるアプリがありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 기기에서 링크를 열 수 있는 앱이 없습니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tiada aplikasi pada peranti ini dapat membuka pautan tersebut."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ingen app på denne enheten kunne åpne lenken."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Geen enkele app op dit apparaat kon de link openen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Żadna aplikacja na tym urządzeniu nie mogła otworzyć linku."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nenhum aplicativo neste dispositivo pôde abrir o link."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nenhuma aplicação neste dispositivo conseguiu abrir a ligação."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nicio aplicație de pe acest dispozitiv nu a putut deschide linkul."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ни одно приложение на этом устройстве не смогло открыть ссылку."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ingen app på den här enheten kunde öppna länken."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hakuna programu kwenye kifaa hiki iliyoweza kufungua kiungo."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ไม่มีแอปใดในอุปกรณ์นี้ที่เปิดลิงก์ได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu cihazda bağlantıyı açabilecek bir uygulama bulunamadı."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Жодна програма на цьому пристрої не змогла відкрити посилання."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اس آلے پر کوئی ایپ لنک نہیں کھول سکی۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Không có ứng dụng nào trên thiết bị này mở được liên kết."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "此设备上没有应用可以打开该链接。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "此裝置上沒有應用程式可開啟該連結。"
+          }
+        }
+      }
+    },
+    "openLinkTitle": {
+      "comment": "Confirmation dialog heading shown with the full URL before opening a received link (#53)",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "فتح هذا الرابط؟"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "এই লিঙ্কটি খুলবেন?"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Otevřít tento odkaz?"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Åbn dette link?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diesen Link öffnen?"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Άνοιγμα αυτού του συνδέσμου;"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open this link?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Abrir este enlace?"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "این پیوند باز شود؟"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Avataanko tämä linkki?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ouvrir ce lien ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "לפתוח את הקישור הזה?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "यह लिंक खोलें?"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Megnyitja ezt a hivatkozást?"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buka tautan ini?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aprire questo link?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このリンクを開きますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 링크를 여시겠습니까?"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buka pautan ini?"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Åpne denne lenken?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Deze link openen?"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Otworzyć ten link?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir este link?"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir esta ligação?"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Deschideți acest link?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Открыть эту ссылку?"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Öppna den här länken?"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fungua kiungo hiki?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "เปิดลิงก์นี้หรือไม่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bağlantı açılsın mı?"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Відкрити це посилання?"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "یہ لنک کھولیں؟"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mở liên kết này?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "打开此链接？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "要開啟此連結嗎？"
+          }
+        }
+      }
+    },
     "otherPackageFlatpak": {
       "comment": "Linux desktop notification when TotalDrop is started from the distribution package while the Flatpak window is already open; that window comes forward instead (#351)",
       "extractionState": "manual",
@@ -15305,7 +16601,7 @@
       }
     },
     "progressPercent": {
-      "comment": "Transfer progress; use your language's percent style",
+      "comment": "Unused since #483 and #491; apps format percents from the region",
       "extractionState": "manual",
       "localizations": {
         "ar": {
@@ -15946,6 +17242,438 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "以及另外 {count} 項"
+          }
+        }
+      }
+    },
+    "receiveCameraDenied": {
+      "comment": "Shown on the Receive screen when camera permission is denied (#29)",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لم يُسمح بالوصول إلى الكاميرا. ما زال بإمكانك كتابة الرمز أو لصقه."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ক্যামেরার অনুমতি দেওয়া হয়নি। আপনি এখনও কোডটি টাইপ বা পেস্ট করতে পারেন।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Přístup k fotoaparátu nebyl povolen. Kód můžete dál napsat nebo vložit."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kameraadgang blev ikke tilladt. Du kan stadig skrive eller indsætte koden."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Kamerazugriff wurde nicht erlaubt. Sie können den Code weiterhin eingeben oder einfügen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Δεν επιτράπηκε η πρόσβαση στην κάμερα. Μπορείτε ακόμη να πληκτρολογήσετε ή να επικολλήσετε τον κωδικό."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera access was not allowed. You can still type or paste the code."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se permitió el acceso a la cámara. Aún puedes escribir o pegar el código."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "دسترسی به دوربین مجاز نشد. همچنان می‌توانید کد را بنویسید یا جای‌گذاری کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kameran käyttöä ei sallittu. Voit silti kirjoittaa tai liittää koodin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L'accès à l'appareil photo n'a pas été autorisé. Vous pouvez toujours saisir ou coller le code."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "הגישה למצלמה לא אושרה. עדיין אפשר להקליד או להדביק את הקוד."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "कैमरे की अनुमति नहीं दी गई। आप अब भी कोड लिख या पेस्ट कर सकते हैं।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A kamerához való hozzáférés nem lett engedélyezve. A kódot továbbra is beírhatja vagy beillesztheti."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Akses kamera tidak diizinkan. Anda tetap dapat mengetik atau menempelkan kode."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L'accesso alla fotocamera non è stato consentito. Puoi comunque digitare o incollare il codice."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "カメラへのアクセスが許可されませんでした。コードの入力や貼り付けは引き続き使えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "카메라 접근이 허용되지 않았습니다. 코드를 직접 입력하거나 붙여넣을 수 있습니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Akses kamera tidak dibenarkan. Anda masih boleh menaip atau menampal kod."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kameratilgang ble ikke tillatt. Du kan fortsatt skrive eller lime inn koden."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cameratoegang is niet toegestaan. U kunt de code nog steeds typen of plakken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nie przyznano dostępu do aparatu. Nadal możesz wpisać lub wkleić kod."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O acesso à câmera não foi permitido. Você ainda pode digitar ou colar o código."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O acesso à câmara não foi permitido. Ainda pode escrever ou colar o código."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Accesul la cameră nu a fost permis. Puteți în continuare să tastați sau să lipiți codul."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Доступ к камере не разрешён. Вы по-прежнему можете ввести или вставить код."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kameraåtkomst tilläts inte. Du kan fortfarande skriva eller klistra in koden."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ruhusa ya kamera haikutolewa. Bado unaweza kuandika au kubandika msimbo."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ไม่ได้รับอนุญาตให้ใช้กล้อง คุณยังพิมพ์หรือวางรหัสได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera izni verilmedi. Kodu yine yazabilir ya da yapıştırabilirsiniz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Доступ до камери не надано. Ви все одно можете ввести або вставити код."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "کیمرے تک رسائی کی اجازت نہیں ملی۔ آپ پھر بھی کوڈ لکھ یا پیسٹ کر سکتے ہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Chưa cho phép truy cập camera. Bạn vẫn có thể nhập hoặc dán mã."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "未允许访问相机。您仍可输入或粘贴代码。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "未允許存取相機。您仍可輸入或貼上代碼。"
+          }
+        }
+      }
+    },
+    "receiveCameraUnavailable": {
+      "comment": "Shown on the Receive screen when the device has no usable camera (#29)",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا تتوفر كاميرا على هذا الجهاز. اكتب الرمز أو الصقه بدلاً من ذلك."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "এই ডিভাইসে কোনো ক্যামেরা পাওয়া যায়নি। বদলে কোডটি টাইপ বা পেস্ট করুন।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Na tomto zařízení není dostupný fotoaparát. Kód napište nebo vložte."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der er intet kamera tilgængeligt på denne enhed. Skriv eller indsæt koden i stedet."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Auf diesem Gerät ist keine Kamera verfügbar. Geben Sie den Code ein oder fügen Sie ihn ein."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Δεν υπάρχει διαθέσιμη κάμερα σε αυτήν τη συσκευή. Πληκτρολογήστε ή επικολλήστε τον κωδικό."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No camera is available on this device. Type or paste the code instead."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No hay cámara disponible en este dispositivo. Escribe o pega el código."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "دوربینی در این دستگاه در دسترس نیست. به جای آن کد را بنویسید یا جای‌گذاری کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tässä laitteessa ei ole käytettävää kameraa. Kirjoita tai liitä koodi sen sijaan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aucun appareil photo n'est disponible sur cet appareil. Saisissez ou collez le code."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "אין מצלמה זמינה במכשיר זה. הקלד או הדבק את הקוד במקום זאת."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "इस डिवाइस पर कोई कैमरा उपलब्ध नहीं है। इसके बजाय कोड लिखें या पेस्ट करें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ezen az eszközön nem érhető el kamera. Írja be vagy illessze be a kódot."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tidak ada kamera yang tersedia di perangkat ini. Ketik atau tempelkan kode sebagai gantinya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nessuna fotocamera disponibile su questo dispositivo. Digita o incolla il codice."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この端末ではカメラを利用できません。コードを入力するか貼り付けてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 기기에서 사용할 수 있는 카메라가 없습니다. 대신 코드를 입력하거나 붙여넣으세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tiada kamera tersedia pada peranti ini. Taip atau tampal kod sebaliknya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ingen kamera er tilgjengelig på denne enheten. Skriv eller lim inn koden i stedet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Er is geen camera beschikbaar op dit apparaat. Typ of plak in plaats daarvan de code."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Na tym urządzeniu nie ma dostępnego aparatu. Zamiast tego wpisz lub wklej kod."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nenhuma câmera está disponível neste dispositivo. Digite ou cole o código."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não existe câmara disponível neste dispositivo. Escreva ou cole o código."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nu este disponibilă nicio cameră pe acest dispozitiv. Tastați sau lipiți codul în schimb."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "На этом устройстве нет доступной камеры. Введите или вставьте код вручную."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ingen kamera är tillgänglig på den här enheten. Skriv eller klistra in koden i stället."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hakuna kamera inayopatikana kwenye kifaa hiki. Andika au bandika msimbo badala yake."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ไม่มีกล้องที่ใช้งานได้ในอุปกรณ์นี้ โปรดพิมพ์หรือวางรหัสแทน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu cihazda kullanılabilir kamera yok. Bunun yerine kodu yazın ya da yapıştırın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "На цьому пристрої немає доступної камери. Введіть або вставте код вручну."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اس آلے پر کوئی کیمرہ دستیاب نہیں ہے۔ اس کے بجائے کوڈ لکھیں یا پیسٹ کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Thiết bị này không có camera khả dụng. Hãy nhập hoặc dán mã thay thế."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "此设备没有可用相机。请改为输入或粘贴代码。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "此裝置沒有可用的相機。請改為輸入或貼上代碼。"
           }
         }
       }
@@ -19822,6 +21550,438 @@
         }
       }
     },
+    "receiveScanQr": {
+      "comment": "Receive screen button and camera screen heading for scanning the transfer QR code (#29)",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مسح رمز QR"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "QR কোড স্ক্যান করুন"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Naskenovat QR kód"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scan QR-kode"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "QR-Code scannen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Σάρωση κωδικού QR"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan QR code"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escanear código QR"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اسکن کد QR"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lue QR-koodi"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scanner le code QR"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "סריקת קוד QR"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "QR कोड स्कैन करें"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "QR-kód beolvasása"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pindai kode QR"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scansiona codice QR"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "QRコードを読み取る"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "QR 코드 스캔"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Imbas kod QR"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Skann QR-kode"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "QR-code scannen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zeskanuj kod QR"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ler código QR"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ler código QR"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scanează codul QR"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Сканировать QR-код"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Skanna QR-kod"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Changanua msimbo wa QR"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "สแกนคิวอาร์โค้ด"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR kodu tara"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Сканувати QR-код"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "QR کوڈ اسکین کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quét mã QR"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "扫描二维码"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "掃描 QR 碼"
+          }
+        }
+      }
+    },
+    "receiveScanQrHint": {
+      "comment": "Instruction shown on the camera QR scanner screen (#29)",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "وجّه الكاميرا إلى رمز QR على شاشة المرسِل."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "প্রেরকের স্ক্রিনে থাকা QR কোডের দিকে ক্যামেরা ধরুন।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Namiřte fotoaparát na QR kód na obrazovce odesílatele."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ret kameraet mod QR-koden på afsenderens skærm."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Richten Sie die Kamera auf den QR-Code auf dem Bildschirm des Senders."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Στρέψτε την κάμερα στον κωδικό QR στην οθόνη του αποστολέα."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Point the camera at the QR code on the sender's screen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apunta la cámara al código QR en la pantalla del emisor."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "دوربین را به سمت کد QR روی صفحهٔ فرستنده بگیرید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Osoita kameralla lähettäjän näytöllä näkyvää QR-koodia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pointez l'appareil photo vers le code QR sur l'écran de l'expéditeur."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "כוון את המצלמה אל קוד ה-QR שעל מסך השולח."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "भेजने वाले की स्क्रीन पर दिख रहे QR कोड की ओर कैमरा करें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Irányítsa a kamerát a küldő képernyőjén látható QR-kódra."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Arahkan kamera ke kode QR di layar pengirim."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Inquadra il codice QR sullo schermo del mittente."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "送信側の画面にあるQRコードにカメラを向けてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "보내는 사람의 화면에 있는 QR 코드에 카메라를 비추세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Halakan kamera ke kod QR pada skrin penghantar."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rett kameraet mot QR-koden på avsenderens skjerm."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Richt de camera op de QR-code op het scherm van de verzender."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Skieruj aparat na kod QR na ekranie nadawcy."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aponte a câmera para o código QR na tela do remetente."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aponte a câmara para o código QR no ecrã do remetente."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Îndreptați camera spre codul QR de pe ecranul expeditorului."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Наведите камеру на QR-код на экране отправителя."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rikta kameran mot QR-koden på avsändarens skärm."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Elekeza kamera kwenye msimbo wa QR kwenye skrini ya mtumaji."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "หันกล้องไปที่คิวอาร์โค้ดบนหน้าจอของผู้ส่ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamerayı gönderenin ekranındaki QR koda tutun."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Наведіть камеру на QR-код на екрані відправника."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "بھیجنے والے کی اسکرین پر موجود QR کوڈ کی طرف کیمرہ کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hướng camera vào mã QR trên màn hình người gửi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "将相机对准发送方屏幕上的二维码。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "將相機對準傳送者畫面上的 QR 碼。"
+          }
+        }
+      }
+    },
     "receiveTextDeclined": {
       "comment": "Receive result: the person declined an incoming text",
       "extractionState": "manual",
@@ -20897,6 +23057,222 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "接收檔案"
+          }
+        }
+      }
+    },
+    "receiveWith": {
+      "comment": "Android Quick Settings tile that opens the Receive screen directly (#53)",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الاستلام عبر TotalDrop"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "TotalDrop দিয়ে গ্রহণ করুন"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Přijmout přes TotalDrop"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Modtag med TotalDrop"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mit TotalDrop empfangen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Λήψη με το TotalDrop"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Receive with TotalDrop"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Recibir con TotalDrop"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "دریافت با TotalDrop"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vastaanota TotalDropilla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Recevoir avec TotalDrop"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "קבלה עם TotalDrop"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "TotalDrop से प्राप्त करें"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fogadás a TotalDroppal"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Terima dengan TotalDrop"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ricevi con TotalDrop"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "TotalDropで受信"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "TotalDrop으로 받기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Terima dengan TotalDrop"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Motta med TotalDrop"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ontvangen met TotalDrop"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Odbierz przez TotalDrop"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Receber com o TotalDrop"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Receber com o TotalDrop"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Primește cu TotalDrop"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Принять через TotalDrop"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ta emot med TotalDrop"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pokea kwa TotalDrop"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "รับด้วย TotalDrop"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TotalDrop ile al"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Отримати через TotalDrop"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "TotalDrop سے وصول کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nhận bằng TotalDrop"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "用 TotalDrop 接收"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "以 TotalDrop 接收"
           }
         }
       }
@@ -29949,211 +32325,211 @@
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "يرى خادم الالتقاء وخادم الترحيل وخادم STUN التابع لـ Cloudflare عنوان IP الخاص بك، وكذلك الجهاز الآخر عند الاتصال المباشر (ما لم يكن وضع الخصوصية مفعّلًا). لا يرى أي منها أسماء الملفات أو محتواها أو المفاتيح، ولا تحتفظ خوادمنا بأي سجلات. تنتقل الملفات مباشرة بين الجهازين متى أمكن، وإلا فعبر خادم الترحيل؛ وهي مشفّرة بين الطرفين في الحالتين."
+            "value": "يرى خادم الالتقاء وخادم الترحيل وخادم STUN التابع لـ Cloudflare عنوان IP الخاص بك، وكذلك الجهاز الآخر عند الاتصال المباشر (ما لم يكن وضع الخصوصية مفعّلًا). لا يرى أي منها أسماء الملفات أو محتواها أو المفاتيح. لا تحتفظ خوادمنا بأي سجلات خاصة بها، لكن Cloudflare، التي تشغّلها، تحتفظ بعيّنة من الطلبات مع عناوين IP مدة لا تقل عن 31 يومًا. تنتقل الملفات مباشرة بين الجهازين متى أمكن، وإلا فعبر خادم الترحيل؛ وهي مشفّرة بين الطرفين في الحالتين."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "সংযোগকারী সার্ভার, রিলে সার্ভার ও Cloudflare-এর STUN সার্ভার আপনার IP ঠিকানা দেখে, আর সরাসরি সংযোগ হলে অন্য ডিভাইসও দেখে (গোপনীয়তা মোড চালু না থাকলে)। এদের কেউই ফাইলের নাম, বিষয়বস্তু বা কী দেখে না, আর আমাদের সার্ভার কোনো লগ রাখে না। সম্ভব হলে ফাইল সরাসরি ডিভাইসগুলোর মধ্যে যায়, না হলে রিলে সার্ভারের মধ্য দিয়ে; দুই ক্ষেত্রেই সেগুলো এন্ড-টু-এন্ড এনক্রিপ্টেড থাকে।"
+            "value": "সংযোগকারী সার্ভার, রিলে সার্ভার ও Cloudflare-এর STUN সার্ভার আপনার IP ঠিকানা দেখে, আর সরাসরি সংযোগ হলে অন্য ডিভাইসও দেখে (গোপনীয়তা মোড চালু না থাকলে)। এদের কেউই ফাইলের নাম, বিষয়বস্তু বা কী দেখে না। আমাদের সার্ভার নিজে কোনো লগ রাখে না, তবে যে Cloudflare সেগুলো চালায়, সেটি IP ঠিকানাসহ অনুরোধের একটি নমুনা অন্তত 31 দিন রাখে। সম্ভব হলে ফাইল সরাসরি ডিভাইসগুলোর মধ্যে যায়, না হলে রিলে সার্ভারের মধ্য দিয়ে; দুই ক্ষেত্রেই সেগুলো এন্ড-টু-এন্ড এনক্রিপ্টেড থাকে।"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Server pro navázání spojení, zprostředkující server a STUN server Cloudflare vidí vaši IP adresu, stejně jako druhé zařízení při přímém spojení (pokud není zapnutý režim soukromí). Žádný z nich nevidí názvy souborů, jejich obsah ani klíče a naše servery nevedou záznamy. Soubory jdou přímo mezi zařízeními, když to jde, jinak přes zprostředkující server; v obou případech jsou koncově šifrované."
+            "value": "Server pro navázání spojení, zprostředkující server a STUN server Cloudflare vidí vaši IP adresu, stejně jako druhé zařízení při přímém spojení (pokud není zapnutý režim soukromí). Žádný z nich nevidí názvy souborů, jejich obsah ani klíče. Naše servery samy nevedou záznamy, ale Cloudflare, který je provozuje, uchovává vzorek požadavků s IP adresami nejméně 31 dní. Soubory jdou přímo mezi zařízeními, když to jde, jinak přes zprostředkující server; v obou případech jsou koncově šifrované."
           }
         },
         "da": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Mødeserveren, relæserveren og Cloudflares STUN-server ser din IP-adresse, og det gør den anden enhed også, når I forbinder direkte (medmindre privatlivstilstand er slået til). Ingen af dem ser filnavne, indhold eller nøgler, og vores servere gemmer ingen logs. Filerne går direkte mellem enhederne, når det er muligt, ellers gennem relæserveren; de er end-to-end-krypterede i begge tilfælde."
+            "value": "Mødeserveren, relæserveren og Cloudflares STUN-server ser din IP-adresse, og det gør den anden enhed også, når I forbinder direkte (medmindre privatlivstilstand er slået til). Ingen af dem ser filnavne, indhold eller nøgler. Vores servere gemmer ingen logs selv, men Cloudflare, som driver dem, gemmer et udsnit af anmodningerne med IP-adresser i mindst 31 dage. Filerne går direkte mellem enhederne, når det er muligt, ellers gennem relæserveren; de er end-to-end-krypterede i begge tilfælde."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Der Vermittlungsserver, der Relay-Server und der STUN-Server von Cloudflare sehen Ihre IP-Adresse, bei einer direkten Verbindung auch das andere Gerät (außer im Privatsphäre-Modus). Keiner von ihnen sieht Dateinamen, Inhalte oder Schlüssel, und unsere Server speichern keine Protokolle. Dateien gehen nach Möglichkeit direkt zwischen den Geräten, sonst über den Relay-Server; in beiden Fällen sind sie Ende-zu-Ende-verschlüsselt."
+            "value": "Der Vermittlungsserver, der Relay-Server und der STUN-Server von Cloudflare sehen Ihre IP-Adresse, bei einer direkten Verbindung auch das andere Gerät (außer im Privatsphäre-Modus). Keiner von ihnen sieht Dateinamen, Inhalte oder Schlüssel. Unsere Server speichern selbst keine Protokolle, aber Cloudflare, das sie betreibt, speichert mindestens 31 Tage lang eine Stichprobe der Anfragen mit IP-Adressen. Dateien gehen nach Möglichkeit direkt zwischen den Geräten, sonst über den Relay-Server; in beiden Fällen sind sie Ende-zu-Ende-verschlüsselt."
           }
         },
         "el": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ο διακομιστής συνάντησης, ο διακομιστής αναμετάδοσης και ο διακομιστής STUN της Cloudflare βλέπουν τη διεύθυνση IP σας, όπως και η άλλη συσκευή όταν συνδέεστε απευθείας (εκτός αν η λειτουργία απορρήτου είναι ενεργή). Κανένας τους δεν βλέπει ονόματα αρχείων, περιεχόμενο ή κλειδιά, και οι διακομιστές μας δεν κρατούν αρχεία καταγραφής. Τα αρχεία πηγαίνουν απευθείας μεταξύ των συσκευών όταν είναι δυνατό, αλλιώς μέσω του διακομιστή αναμετάδοσης· σε κάθε περίπτωση είναι κρυπτογραφημένα από άκρο σε άκρο."
+            "value": "Ο διακομιστής συνάντησης, ο διακομιστής αναμετάδοσης και ο διακομιστής STUN της Cloudflare βλέπουν τη διεύθυνση IP σας, όπως και η άλλη συσκευή όταν συνδέεστε απευθείας (εκτός αν η λειτουργία απορρήτου είναι ενεργή). Κανένας τους δεν βλέπει ονόματα αρχείων, περιεχόμενο ή κλειδιά. Οι διακομιστές μας δεν κρατούν δικά τους αρχεία καταγραφής, αλλά η Cloudflare, που τους λειτουργεί, κρατά ένα δείγμα των αιτημάτων με διευθύνσεις IP για τουλάχιστον 31 ημέρες. Τα αρχεία πηγαίνουν απευθείας μεταξύ των συσκευών όταν είναι δυνατό, αλλιώς μέσω του διακομιστή αναμετάδοσης· σε κάθε περίπτωση είναι κρυπτογραφημένα από άκρο σε άκρο."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The rendezvous server, the relay and Cloudflare's STUN server see your IP address, and so does the other device when you connect directly (unless privacy mode is on). None of them sees file names, contents or keys, and our servers keep no logs. Files go directly between the devices when they can, otherwise through the relay; they are encrypted end to end either way."
+            "value": "The rendezvous server, the relay and Cloudflare's STUN server see your IP address, and so does the other device when you connect directly (unless privacy mode is on). None of them sees file names, contents or keys. Our servers keep no logs of their own, but Cloudflare, which runs them, keeps a sample of requests with IP addresses for at least 31 days. Files go directly between the devices when they can, otherwise through the relay; they are encrypted end to end either way."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "El servidor de encuentro, el servidor de retransmisión y el servidor STUN de Cloudflare ven tu dirección IP, y también el otro dispositivo cuando la conexión es directa (salvo que el modo privacidad esté activado). Ninguno ve los nombres de los archivos, su contenido ni las claves, y nuestros servidores no guardan registros. Los archivos van directamente entre los dispositivos cuando es posible y, si no, a través del servidor de retransmisión; en ambos casos están cifrados de extremo a extremo."
+            "value": "El servidor de encuentro, el servidor de retransmisión y el servidor STUN de Cloudflare ven tu dirección IP, y también el otro dispositivo cuando la conexión es directa (salvo que el modo privacidad esté activado). Ninguno ve los nombres de los archivos, su contenido ni las claves. Nuestros servidores no guardan registros propios, pero Cloudflare, que los opera, conserva una muestra de las solicitudes con direcciones IP durante al menos 31 días. Los archivos van directamente entre los dispositivos cuando es posible y, si no, a través del servidor de retransmisión; en ambos casos están cifrados de extremo a extremo."
           }
         },
         "fa": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "سرور هماهنگی، سرور رله و سرور STUN شرکت Cloudflare نشانی IP شما را می‌بینند، و وقتی مستقیم وصل می‌شوید دستگاه دیگر هم آن را می‌بیند (مگر اینکه حالت حریم خصوصی روشن باشد). هیچ‌کدام نام فایلها، محتوا یا کلیدها را نمی‌بینند و سرورهای ما هیچ گزارشی نگه نمی‌دارند. فایل‌ها هر وقت ممکن باشد مستقیما بین دستگاه‌ها جابجا می‌شوند و در غیر این صورت از سرور رله می‌گذرند؛ در هر دو حالت رمزگذاری سرتاسری دارند."
+            "value": "سرور هماهنگی، سرور رله و سرور STUN شرکت Cloudflare نشانی IP شما را می‌بینند، و وقتی مستقیم وصل می‌شوید دستگاه دیگر هم آن را می‌بیند (مگر اینکه حالت حریم خصوصی روشن باشد). هیچ‌کدام نام فایلها، محتوا یا کلیدها را نمی‌بینند. سرورهای ما خودشان هیچ گزارشی نگه نمی‌دارند، اما Cloudflare که آن‌ها را اجرا می‌کند، نمونه‌ای از درخواست‌ها را همراه با نشانی‌های IP به مدت دست‌کم 31 روز نگه می‌دارد. فایل‌ها هر وقت ممکن باشد مستقیما بین دستگاه‌ها جابجا می‌شوند و در غیر این صورت از سرور رله می‌گذرند؛ در هر دو حالت رمزگذاری سرتاسری دارند."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kohtauspalvelin, välityspalvelin ja Cloudflaren STUN-palvelin näkevät IP-osoitteesi, ja niin näkee myös toinen laite, kun yhdistätte suoraan (ellei yksityisyystila ole käytössä). Mikään niistä ei näe tiedostojen nimiä, sisältöä tai avaimia, eivätkä palvelimemme tallenna lokeja. Tiedostot kulkevat suoraan laitteiden välillä aina kun mahdollista, muuten välityspalvelimen kautta; ne ovat päästä päähän salattuja kummassakin tapauksessa."
+            "value": "Kohtauspalvelin, välityspalvelin ja Cloudflaren STUN-palvelin näkevät IP-osoitteesi, ja niin näkee myös toinen laite, kun yhdistätte suoraan (ellei yksityisyystila ole käytössä). Mikään niistä ei näe tiedostojen nimiä, sisältöä tai avaimia. Palvelimemme eivät itse tallenna lokeja, mutta niitä ylläpitävä Cloudflare säilyttää otoksen pyynnöistä IP-osoitteineen vähintään 31 päivää. Tiedostot kulkevat suoraan laitteiden välillä aina kun mahdollista, muuten välityspalvelimen kautta; ne ovat päästä päähän salattuja kummassakin tapauksessa."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Le serveur de rendez-vous, le serveur relais et le serveur STUN de Cloudflare voient votre adresse IP, tout comme l'autre appareil lors d'une connexion directe (sauf si le mode confidentialité est activé). Aucun d'eux ne voit les noms de fichiers, leur contenu ni les clés, et nos serveurs ne conservent aucun journal. Les fichiers passent directement d'un appareil à l'autre quand c'est possible, sinon par le serveur relais ; ils sont chiffrés de bout en bout dans les deux cas."
+            "value": "Le serveur de rendez-vous, le serveur relais et le serveur STUN de Cloudflare voient votre adresse IP, tout comme l'autre appareil lors d'une connexion directe (sauf si le mode confidentialité est activé). Aucun d'eux ne voit les noms de fichiers, leur contenu ni les clés. Nos serveurs ne conservent eux-mêmes aucun journal, mais Cloudflare, qui les fait fonctionner, conserve un échantillon des requêtes avec les adresses IP pendant au moins 31 jours. Les fichiers passent directement d'un appareil à l'autre quand c'est possible, sinon par le serveur relais ; ils sont chiffrés de bout en bout dans les deux cas."
           }
         },
         "he": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "שרת המפגש, שרת הממסר ושרת ה־STUN של Cloudflare רואים את כתובת ה־IP שלך, וכך גם המכשיר השני כשמתחברים ישירות (אלא אם מצב פרטיות פועל). אף אחד מהם לא רואה שמות קבצים, תוכן או מפתחות, והשרתים שלנו לא שומרים יומנים. הקבצים עוברים ישירות בין המכשירים כשאפשר, ואחרת דרך שרת הממסר; בכל מקרה הם מוצפנים מקצה לקצה."
+            "value": "שרת המפגש, שרת הממסר ושרת ה־STUN של Cloudflare רואים את כתובת ה־IP שלך, וכך גם המכשיר השני כשמתחברים ישירות (אלא אם מצב פרטיות פועל). אף אחד מהם לא רואה שמות קבצים, תוכן או מפתחות. השרתים שלנו לא שומרים יומנים משלהם, אבל Cloudflare, שמפעילה אותם, שומרת מדגם של הבקשות עם כתובות ה־IP למשך 31 ימים לפחות. הקבצים עוברים ישירות בין המכשירים כשאפשר, ואחרת דרך שרת הממסר; בכל מקרה הם מוצפנים מקצה לקצה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "संपर्क सर्वर, रिले सर्वर और Cloudflare का STUN सर्वर आपका IP पता देखते हैं, और सीधे कनेक्ट होने पर दूसरा डिवाइस भी देखता है (जब तक निजता मोड चालू न हो)। इनमें से कोई भी फ़ाइलों के नाम, सामग्री या कुंजियाँ नहीं देखता, और हमारे सर्वर कोई लॉग नहीं रखते। जब संभव हो, फ़ाइलें सीधे डिवाइस के बीच जाती हैं, नहीं तो रिले सर्वर से होकर; दोनों ही तरह वे एंड-टू-एंड एन्क्रिप्टेड रहती हैं।"
+            "value": "संपर्क सर्वर, रिले सर्वर और Cloudflare का STUN सर्वर आपका IP पता देखते हैं, और सीधे कनेक्ट होने पर दूसरा डिवाइस भी देखता है (जब तक निजता मोड चालू न हो)। इनमें से कोई भी फ़ाइलों के नाम, सामग्री या कुंजियाँ नहीं देखता। हमारे सर्वर अपना कोई लॉग नहीं रखते, लेकिन उन्हें चलाने वाला Cloudflare IP पतों के साथ अनुरोधों का एक नमूना कम से कम 31 दिन रखता है। जब संभव हो, फ़ाइलें सीधे डिवाइस के बीच जाती हैं, नहीं तो रिले सर्वर से होकर; दोनों ही तरह वे एंड-टू-एंड एन्क्रिप्टेड रहती हैं।"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "A találkozási szerver, a továbbító szerver és a Cloudflare STUN-szervere látja az IP-címedet, és közvetlen kapcsolatnál a másik eszköz is (hacsak nincs bekapcsolva az adatvédelmi mód). Egyikük sem látja a fájlneveket, a tartalmat vagy a kulcsokat, és a szervereink nem naplóznak. A fájlok, ha lehet, közvetlenül mennek az eszközök között, ha nem, a továbbító szerveren át; végpontok közötti titkosítással mindkét esetben."
+            "value": "A találkozási szerver, a továbbító szerver és a Cloudflare STUN-szervere látja az IP-címedet, és közvetlen kapcsolatnál a másik eszköz is (hacsak nincs bekapcsolva az adatvédelmi mód). Egyikük sem látja a fájlneveket, a tartalmat vagy a kulcsokat. A szervereink maguk nem naplóznak, de az őket üzemeltető Cloudflare legalább 31 napig megőrzi a kérések egy mintáját az IP-címekkel együtt. A fájlok, ha lehet, közvetlenül mennek az eszközök között, ha nem, a továbbító szerveren át; végpontok közötti titkosítással mindkét esetben."
           }
         },
         "id": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Server pertemuan, server relai, dan server STUN Cloudflare melihat alamat IP Anda, begitu pula perangkat lain saat Anda terhubung langsung (kecuali mode privasi aktif). Tidak satu pun dari mereka melihat nama file, isi, atau kunci, dan server kami tidak menyimpan log. File dikirim langsung antarperangkat jika memungkinkan, jika tidak melalui server relai; keduanya tetap terenkripsi end-to-end."
+            "value": "Server pertemuan, server relai, dan server STUN Cloudflare melihat alamat IP Anda, begitu pula perangkat lain saat Anda terhubung langsung (kecuali mode privasi aktif). Tidak satu pun dari mereka melihat nama file, isi, atau kunci. Server kami tidak menyimpan log sendiri, tetapi Cloudflare, yang menjalankannya, menyimpan sampel permintaan beserta alamat IP selama sedikitnya 31 hari. File dikirim langsung antarperangkat jika memungkinkan, jika tidak melalui server relai; keduanya tetap terenkripsi end-to-end."
           }
         },
         "it": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Il server di incontro, il server di inoltro e il server STUN di Cloudflare vedono il tuo indirizzo IP, e così anche l'altro dispositivo quando vi connettete direttamente (a meno che la modalità privacy sia attiva). Nessuno di loro vede i nomi dei file, i contenuti o le chiavi, e i nostri server non conservano log. I file passano direttamente tra i dispositivi quando possibile, altrimenti tramite il server di inoltro; in entrambi i casi sono crittografati end-to-end."
+            "value": "Il server di incontro, il server di inoltro e il server STUN di Cloudflare vedono il tuo indirizzo IP, e così anche l'altro dispositivo quando vi connettete direttamente (a meno che la modalità privacy sia attiva). Nessuno di loro vede i nomi dei file, i contenuti o le chiavi. I nostri server non conservano log propri, ma Cloudflare, che li gestisce, conserva un campione delle richieste con gli indirizzi IP per almeno 31 giorni. I file passano direttamente tra i dispositivi quando possibile, altrimenti tramite il server di inoltro; in entrambi i casi sono crittografati end-to-end."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "仲介サーバー、リレー、Cloudflare の STUN サーバーにはあなたの IP アドレスが見えます。直接接続した場合は相手のデバイスにも見えます（プライバシーモードがオンの場合を除く）。いずれもファイル名、内容、鍵は見えず、私たちのサーバーはログを残しません。ファイルは可能であればデバイス間で直接、そうでなければリレーを経由して送られます。どちらの場合もエンドツーエンドで暗号化されます。"
+            "value": "仲介サーバー、リレー、Cloudflare の STUN サーバーにはあなたの IP アドレスが見えます。直接接続した場合は相手のデバイスにも見えます（プライバシーモードがオンの場合を除く）。いずれもファイル名、内容、鍵は見えません。私たちのサーバー自身はログを残しませんが、サーバーを運用する Cloudflare は IP アドレスを含むリクエストのサンプルを少なくとも 31 日間保持します。ファイルは可能であればデバイス間で直接、そうでなければリレーを経由して送られます。どちらの場合もエンドツーエンドで暗号化されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "중개 서버, 릴레이, Cloudflare의 STUN 서버는 내 IP 주소를 볼 수 있으며, 직접 연결할 때는 상대 기기도 볼 수 있습니다(개인정보 보호 모드가 켜져 있지 않은 경우). 이들 중 어느 것도 파일 이름, 내용, 키를 볼 수 없으며, 저희 서버는 로그를 남기지 않습니다. 파일은 가능하면 기기 간에 직접 전송되고, 그렇지 않으면 릴레이를 거칩니다. 어느 경우든 종단간 암호화됩니다."
+            "value": "중개 서버, 릴레이, Cloudflare의 STUN 서버는 내 IP 주소를 볼 수 있으며, 직접 연결할 때는 상대 기기도 볼 수 있습니다(개인정보 보호 모드가 켜져 있지 않은 경우). 이들 중 어느 것도 파일 이름, 내용, 키를 볼 수 없습니다. 저희 서버는 자체 로그를 남기지 않지만, 서버를 운영하는 Cloudflare는 IP 주소가 포함된 요청 표본을 최소 31일 동안 보관합니다. 파일은 가능하면 기기 간에 직접 전송되고, 그렇지 않으면 릴레이를 거칩니다. 어느 경우든 종단간 암호화됩니다."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Pelayan pertemuan, pelayan geganti dan pelayan STUN Cloudflare melihat alamat IP anda, begitu juga peranti lain apabila anda bersambung secara terus (kecuali mod privasi dihidupkan). Tiada satu pun daripadanya melihat nama fail, kandungan atau kunci, dan pelayan kami tidak menyimpan log. Fail bergerak terus antara peranti apabila boleh, jika tidak melalui pelayan geganti; kedua-duanya tetap disulitkan hujung ke hujung."
+            "value": "Pelayan pertemuan, pelayan geganti dan pelayan STUN Cloudflare melihat alamat IP anda, begitu juga peranti lain apabila anda bersambung secara terus (kecuali mod privasi dihidupkan). Tiada satu pun daripadanya melihat nama fail, kandungan atau kunci. Pelayan kami tidak menyimpan log sendiri, tetapi Cloudflare, yang mengendalikannya, menyimpan sampel permintaan bersama alamat IP selama sekurang-kurangnya 31 hari. Fail bergerak terus antara peranti apabila boleh, jika tidak melalui pelayan geganti; kedua-duanya tetap disulitkan hujung ke hujung."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Møteserveren, reléserveren og Cloudflares STUN-server ser IP-adressen din, og det gjør også den andre enheten når dere kobler direkte (med mindre personvernmodus er på). Ingen av dem ser filnavn, innhold eller nøkler, og serverne våre lagrer ingen logger. Filene går direkte mellom enhetene når det er mulig, ellers gjennom reléserveren; de er ende-til-ende-kryptert uansett."
+            "value": "Møteserveren, reléserveren og Cloudflares STUN-server ser IP-adressen din, og det gjør også den andre enheten når dere kobler direkte (med mindre personvernmodus er på). Ingen av dem ser filnavn, innhold eller nøkler. Serverne våre lagrer ingen egne logger, men Cloudflare, som driver dem, lagrer et utvalg av forespørslene med IP-adresser i minst 31 dager. Filene går direkte mellom enhetene når det er mulig, ellers gjennom reléserveren; de er ende-til-ende-kryptert uansett."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "De ontmoetingsserver, de relayserver en de STUN-server van Cloudflare zien je IP-adres, en het andere apparaat ook bij een rechtstreekse verbinding (tenzij de privacymodus aan staat). Geen van hen ziet bestandsnamen, inhoud of sleutels, en onze servers houden geen logboeken bij. Bestanden gaan waar mogelijk rechtstreeks tussen de apparaten, anders via de relayserver; in beide gevallen zijn ze end-to-end versleuteld."
+            "value": "De ontmoetingsserver, de relayserver en de STUN-server van Cloudflare zien je IP-adres, en het andere apparaat ook bij een rechtstreekse verbinding (tenzij de privacymodus aan staat). Geen van hen ziet bestandsnamen, inhoud of sleutels. Onze servers houden zelf geen logboeken bij, maar Cloudflare, dat ze draait, bewaart minstens 31 dagen een steekproef van de verzoeken met IP-adressen. Bestanden gaan waar mogelijk rechtstreeks tussen de apparaten, anders via de relayserver; in beide gevallen zijn ze end-to-end versleuteld."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Serwer spotkań, serwer pośredniczący i serwer STUN Cloudflare widzą twój adres IP, podobnie jak drugie urządzenie przy połączeniu bezpośrednim (chyba że włączony jest tryb prywatności). Żaden z nich nie widzi nazw plików, ich zawartości ani kluczy, a nasze serwery nie prowadzą logów. Pliki trafiają bezpośrednio między urządzeniami, gdy to możliwe, a w przeciwnym razie przez serwer pośredniczący; w obu przypadkach są szyfrowane end-to-end."
+            "value": "Serwer spotkań, serwer pośredniczący i serwer STUN Cloudflare widzą twój adres IP, podobnie jak drugie urządzenie przy połączeniu bezpośrednim (chyba że włączony jest tryb prywatności). Żaden z nich nie widzi nazw plików, ich zawartości ani kluczy. Nasze serwery same nie prowadzą logów, ale obsługujący je Cloudflare przechowuje próbkę żądań z adresami IP przez co najmniej 31 dni. Pliki trafiają bezpośrednio między urządzeniami, gdy to możliwe, a w przeciwnym razie przez serwer pośredniczący; w obu przypadkach są szyfrowane end-to-end."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "O servidor de encontro, o servidor de retransmissão e o servidor STUN da Cloudflare veem seu endereço IP, e o outro dispositivo também vê quando vocês se conectam diretamente (a menos que o modo de privacidade esteja ativado). Nenhum deles vê nomes de arquivos, conteúdos ou chaves, e nossos servidores não guardam registros. Os arquivos vão diretamente entre os dispositivos quando possível; caso contrário, passam pelo servidor de retransmissão. Nos dois casos, têm criptografia de ponta a ponta."
+            "value": "O servidor de encontro, o servidor de retransmissão e o servidor STUN da Cloudflare veem seu endereço IP, e o outro dispositivo também vê quando vocês se conectam diretamente (a menos que o modo de privacidade esteja ativado). Nenhum deles vê nomes de arquivos, conteúdos ou chaves. Nossos servidores não guardam registros próprios, mas a Cloudflare, que os opera, guarda uma amostra das solicitações com endereços IP por pelo menos 31 dias. Os arquivos vão diretamente entre os dispositivos quando possível; caso contrário, passam pelo servidor de retransmissão. Nos dois casos, têm criptografia de ponta a ponta."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "O servidor de encontro, o servidor de retransmissão e o servidor STUN da Cloudflare veem o seu endereço IP, tal como o outro dispositivo quando há uma ligação direta (a não ser que o modo de privacidade esteja ativado). Nenhum deles vê nomes de ficheiros, conteúdos ou chaves, e os nossos servidores não guardam registos. Os ficheiros vão diretamente entre os dispositivos sempre que possível; caso contrário, passam pelo servidor de retransmissão. Em ambos os casos, têm encriptação ponto a ponto."
+            "value": "O servidor de encontro, o servidor de retransmissão e o servidor STUN da Cloudflare veem o seu endereço IP, tal como o outro dispositivo quando há uma ligação direta (a não ser que o modo de privacidade esteja ativado). Nenhum deles vê nomes de ficheiros, conteúdos ou chaves. Os nossos servidores não guardam registos próprios, mas a Cloudflare, que os opera, guarda uma amostra dos pedidos com endereços IP durante pelo menos 31 dias. Os ficheiros vão diretamente entre os dispositivos sempre que possível; caso contrário, passam pelo servidor de retransmissão. Em ambos os casos, têm encriptação ponto a ponto."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Serverul de întâlnire, serverul releu și serverul STUN al Cloudflare vă văd adresa IP, la fel și celălalt dispozitiv când vă conectați direct (dacă modul de confidențialitate nu este activat). Niciunul nu vede numele fișierelor, conținutul sau cheile, iar serverele noastre nu păstrează jurnale. Fișierele merg direct între dispozitive când se poate, altfel prin serverul releu; în ambele cazuri sunt criptate end-to-end."
+            "value": "Serverul de întâlnire, serverul releu și serverul STUN al Cloudflare vă văd adresa IP, la fel și celălalt dispozitiv când vă conectați direct (dacă modul de confidențialitate nu este activat). Niciunul nu vede numele fișierelor, conținutul sau cheile. Serverele noastre nu păstrează jurnale proprii, dar Cloudflare, care le operează, păstrează un eșantion al cererilor, cu adresele IP, timp de cel puțin 31 de zile. Fișierele merg direct între dispozitive când se poate, altfel prin serverul releu; în ambele cazuri sunt criptate end-to-end."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Сервер встречи, ретранслятор и STUN-сервер Cloudflare видят ваш IP-адрес, как и другое устройство при прямом подключении (если не включён режим конфиденциальности). Никто из них не видит имена файлов, их содержимое или ключи, а наши серверы не ведут журналов. Файлы идут напрямую между устройствами, когда это возможно, а иначе через ретранслятор; в обоих случаях они защищены сквозным шифрованием."
+            "value": "Сервер встречи, ретранслятор и STUN-сервер Cloudflare видят ваш IP-адрес, как и другое устройство при прямом подключении (если не включён режим конфиденциальности). Никто из них не видит имена файлов, их содержимое или ключи. Наши серверы не ведут собственных журналов, но Cloudflare, который их обслуживает, хранит выборку запросов с IP-адресами не менее 31 дня. Файлы идут напрямую между устройствами, когда это возможно, а иначе через ретранслятор; в обоих случаях они защищены сквозным шифрованием."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Mötesservern, reläservern och Cloudflares STUN-server ser din IP-adress, och det gör även den andra enheten när ni ansluter direkt (om inte integritetsläget är på). Ingen av dem ser filnamn, innehåll eller nycklar, och våra servrar sparar inga loggar. Filerna går direkt mellan enheterna när det går, annars via reläservern; de är end-to-end-krypterade i båda fallen."
+            "value": "Mötesservern, reläservern och Cloudflares STUN-server ser din IP-adress, och det gör även den andra enheten när ni ansluter direkt (om inte integritetsläget är på). Ingen av dem ser filnamn, innehåll eller nycklar. Våra servrar sparar inga egna loggar, men Cloudflare, som driver dem, sparar ett urval av förfrågningarna med IP-adresser i minst 31 dagar. Filerna går direkt mellan enheterna när det går, annars via reläservern; de är end-to-end-krypterade i båda fallen."
           }
         },
         "sw": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Seva ya kukutanisha, seva ya kati na seva ya STUN ya Cloudflare huona anwani yako ya IP, na kifaa kingine pia huiona mnapounganishwa moja kwa moja (isipokuwa hali ya faragha imewashwa). Hakuna kati yao anayeona majina ya faili, maudhui au funguo, na seva zetu hazihifadhi kumbukumbu. Faili husafiri moja kwa moja kati ya vifaa inapowezekana, vinginevyo kupitia seva ya kati; kwa njia zote mbili zimesimbwa fiche kutoka mwanzo hadi mwisho."
+            "value": "Seva ya kukutanisha, seva ya kati na seva ya STUN ya Cloudflare huona anwani yako ya IP, na kifaa kingine pia huiona mnapounganishwa moja kwa moja (isipokuwa hali ya faragha imewashwa). Hakuna kati yao anayeona majina ya faili, maudhui au funguo. Seva zetu hazihifadhi kumbukumbu zao zenyewe, lakini Cloudflare, inayoziendesha, huhifadhi sampuli ya maombi pamoja na anwani za IP kwa angalau siku 31. Faili husafiri moja kwa moja kati ya vifaa inapowezekana, vinginevyo kupitia seva ya kati; kwa njia zote mbili zimesimbwa fiche kutoka mwanzo hadi mwisho."
           }
         },
         "th": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "เซิร์ฟเวอร์นัดพบ เซิร์ฟเวอร์รีเลย์ และเซิร์ฟเวอร์ STUN ของ Cloudflare จะเห็นที่อยู่ IP ของคุณ และอุปกรณ์อีกเครื่องก็เห็นด้วยเมื่อเชื่อมต่อโดยตรง (เว้นแต่จะเปิดโหมดความเป็นส่วนตัว) ไม่มีฝ่ายใดเห็นชื่อไฟล์ เนื้อหา หรือคีย์ และเซิร์ฟเวอร์ของเราไม่เก็บบันทึก ไฟล์จะส่งระหว่างอุปกรณ์โดยตรงเมื่อทำได้ ไม่เช่นนั้นจะผ่านเซิร์ฟเวอร์รีเลย์ ไม่ว่าทางใดก็เข้ารหัสตั้งแต่ต้นทางถึงปลายทาง"
+            "value": "เซิร์ฟเวอร์นัดพบ เซิร์ฟเวอร์รีเลย์ และเซิร์ฟเวอร์ STUN ของ Cloudflare จะเห็นที่อยู่ IP ของคุณ และอุปกรณ์อีกเครื่องก็เห็นด้วยเมื่อเชื่อมต่อโดยตรง (เว้นแต่จะเปิดโหมดความเป็นส่วนตัว) ไม่มีฝ่ายใดเห็นชื่อไฟล์ เนื้อหา หรือคีย์ เซิร์ฟเวอร์ของเราไม่เก็บบันทึกของตัวเอง แต่ Cloudflare ซึ่งดำเนินการเซิร์ฟเวอร์เหล่านั้นเก็บตัวอย่างคำขอพร้อมที่อยู่ IP ไว้อย่างน้อย 31 วัน ไฟล์จะส่งระหว่างอุปกรณ์โดยตรงเมื่อทำได้ ไม่เช่นนั้นจะผ่านเซิร์ฟเวอร์รีเลย์ ไม่ว่าทางใดก็เข้ารหัสตั้งแต่ต้นทางถึงปลายทาง"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buluşma sunucusu, aktarma sunucusu ve Cloudflare'in STUN sunucusu IP adresinizi görür; doğrudan bağlandığınızda (gizlilik modu kapalıysa) karşı cihaz da görür. Hiçbiri dosya adlarını, içerikleri ya da anahtarları görmez ve sunucularımız kayıt tutmaz. Dosyalar mümkünse cihazlar arasında doğrudan, değilse aktarma sunucusu üzerinden gider; her iki durumda da uçtan uca şifrelidir."
+            "value": "Buluşma sunucusu, aktarma sunucusu ve Cloudflare'in STUN sunucusu IP adresinizi görür; doğrudan bağlandığınızda (gizlilik modu kapalıysa) karşı cihaz da görür. Hiçbiri dosya adlarını, içerikleri ya da anahtarları görmez. Sunucularımız kendileri kayıt tutmaz, ama onları çalıştıran Cloudflare, IP adresleriyle birlikte isteklerden bir örneklemi en az 31 gün saklar. Dosyalar mümkünse cihazlar arasında doğrudan, değilse aktarma sunucusu üzerinden gider; her iki durumda da uçtan uca şifrelidir."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Сервер зустрічі, ретранслятор і STUN-сервер Cloudflare бачать вашу IP-адресу, як і інший пристрій під час прямого з'єднання (якщо не ввімкнено режим конфіденційності). Ніхто з них не бачить назв файлів, їхнього вмісту чи ключів, а наші сервери не ведуть журналів. Файли йдуть напряму між пристроями, коли це можливо, а інакше через ретранслятор; в обох випадках вони наскрізно зашифровані."
+            "value": "Сервер зустрічі, ретранслятор і STUN-сервер Cloudflare бачать вашу IP-адресу, як і інший пристрій під час прямого з'єднання (якщо не ввімкнено режим конфіденційності). Ніхто з них не бачить назв файлів, їхнього вмісту чи ключів. Наші сервери не ведуть власних журналів, але Cloudflare, який їх обслуговує, зберігає вибірку запитів з IP-адресами щонайменше 31 день. Файли йдуть напряму між пристроями, коли це можливо, а інакше через ретранслятор; в обох випадках вони наскрізно зашифровані."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "رابطہ سرور، ریلے اور Cloudflare کا STUN سرور آپ کا IP پتہ دیکھتے ہیں، اور براہ راست منسلک ہونے پر دوسرا آلہ بھی دیکھتا ہے (جب تک رازداری موڈ آن نہ ہو)۔ ان میں سے کوئی بھی فائلوں کے نام، مواد یا کلیدیں نہیں دیکھتا، اور ہمارے سرور کوئی لاگ نہیں رکھتے۔ جب ممکن ہو فائلیں براہ راست آلات کے درمیان جاتی ہیں، ورنہ ریلے کے ذریعے؛ دونوں صورتوں میں وہ اینڈ ٹو اینڈ انکرپٹڈ ہوتی ہیں۔"
+            "value": "رابطہ سرور، ریلے اور Cloudflare کا STUN سرور آپ کا IP پتہ دیکھتے ہیں، اور براہ راست منسلک ہونے پر دوسرا آلہ بھی دیکھتا ہے (جب تک رازداری موڈ آن نہ ہو)۔ ان میں سے کوئی بھی فائلوں کے نام، مواد یا کلیدیں نہیں دیکھتا۔ ہمارے سرور اپنا کوئی لاگ نہیں رکھتے، لیکن انہیں چلانے والا Cloudflare IP پتوں کے ساتھ درخواستوں کا ایک نمونہ کم از کم 31 دن رکھتا ہے۔ جب ممکن ہو فائلیں براہ راست آلات کے درمیان جاتی ہیں، ورنہ ریلے کے ذریعے؛ دونوں صورتوں میں وہ اینڈ ٹو اینڈ انکرپٹڈ ہوتی ہیں۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Máy chủ điểm hẹn, máy chủ chuyển tiếp và máy chủ STUN của Cloudflare thấy địa chỉ IP của bạn, thiết bị kia cũng thấy khi kết nối trực tiếp (trừ khi bật chế độ riêng tư). Không ai trong số đó thấy tên tệp, nội dung hay khóa, và máy chủ của chúng tôi không lưu nhật ký. Tệp đi trực tiếp giữa các thiết bị khi có thể, nếu không thì qua máy chủ chuyển tiếp; dù cách nào cũng được mã hóa đầu cuối."
+            "value": "Máy chủ điểm hẹn, máy chủ chuyển tiếp và máy chủ STUN của Cloudflare thấy địa chỉ IP của bạn, thiết bị kia cũng thấy khi kết nối trực tiếp (trừ khi bật chế độ riêng tư). Không ai trong số đó thấy tên tệp, nội dung hay khóa. Bản thân máy chủ của chúng tôi không lưu nhật ký, nhưng Cloudflare, nơi vận hành các máy chủ này, lưu giữ một mẫu các yêu cầu kèm địa chỉ IP trong ít nhất 31 ngày. Tệp đi trực tiếp giữa các thiết bị khi có thể, nếu không thì qua máy chủ chuyển tiếp; dù cách nào cũng được mã hóa đầu cuối."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "中介服务器、中继服务器和 Cloudflare 的 STUN 服务器会看到你的 IP 地址；直接连接时，对方设备也会看到（除非开启了隐私模式）。它们都看不到文件名、文件内容或密钥，我们的服务器也不保留日志。文件尽可能在设备之间直接传输，否则经由中继服务器；无论哪种方式都是端到端加密的。"
+            "value": "中介服务器、中继服务器和 Cloudflare 的 STUN 服务器会看到你的 IP 地址；直接连接时，对方设备也会看到（除非开启了隐私模式）。它们都看不到文件名、文件内容或密钥。我们的服务器自身不保留日志，但运行这些服务器的 Cloudflare 会将带有 IP 地址的请求样本保留至少 31 天。文件尽可能在设备之间直接传输，否则经由中继服务器；无论哪种方式都是端到端加密的。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "中介伺服器、中繼伺服器和 Cloudflare 的 STUN 伺服器會看到你的 IP 位址；直接連線時，對方裝置也會看到（除非開啟了隱私模式）。它們都看不到檔案名稱、檔案內容或金鑰，我們的伺服器也不保留記錄。檔案會盡可能在裝置之間直接傳輸，否則經由中繼伺服器；無論哪種方式都是端對端加密。"
+            "value": "中介伺服器、中繼伺服器和 Cloudflare 的 STUN 伺服器會看到你的 IP 位址；直接連線時，對方裝置也會看到（除非開啟了隱私模式）。它們都看不到檔案名稱、檔案內容或金鑰。我們的伺服器自身不保留記錄，但執行這些伺服器的 Cloudflare 會將帶有 IP 位址的要求樣本保留至少 31 天。檔案會盡可能在裝置之間直接傳輸，否則經由中繼伺服器；無論哪種方式都是端對端加密。"
           }
         }
       }
@@ -34468,6 +36844,222 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "{count, plural, =1{有 1 個分享的項目無法讀取，已略過。} other{有 {count} 個分享的項目無法讀取，已略過。}}"
+          }
+        }
+      }
+    },
+    "shareText": {
+      "comment": "Receive result: button that shares the received text through the system share sheet (#53)",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مشاركة النص"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "লেখা শেয়ার করুন"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sdílet text"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Del tekst"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Text teilen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Κοινοποίηση κειμένου"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share text"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compartir texto"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "هم‌رسانی متن"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Jaa teksti"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Partager le texte"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "שיתוף טקסט"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "टेक्स्ट साझा करें"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Szöveg megosztása"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bagikan teks"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Condividi testo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "テキストを共有"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "텍스트 공유"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kongsi teks"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Del tekst"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tekst delen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Udostępnij tekst"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compartilhar texto"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Partilhar texto"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Partajează textul"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Поделиться текстом"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dela text"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Shiriki maandishi"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "แชร์ข้อความ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metni paylaş"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Поділитися текстом"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "متن شیئر کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Chia sẻ văn bản"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "分享文本"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "分享文字"
           }
         }
       }

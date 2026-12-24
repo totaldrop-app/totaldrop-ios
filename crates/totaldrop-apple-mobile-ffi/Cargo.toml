@@ -19,10 +19,10 @@ crate-type = ["staticlib", "rlib"]
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.157"
 tokio = { version = "1.54.1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
-totaldrop-apple-mobile-bridge = { version = "0.2.0-beta.5", path = "../totaldrop-apple-mobile-bridge" }
-totaldrop-core = { version = "0.2.0-beta.5", path = "../totaldrop-core" }
-totaldrop-l10n = { version = "0.2.0-beta.5", path = "../totaldrop-l10n" }
-totaldrop-proto = { version = "0.2.0-beta.5", path = "../totaldrop-proto" }
+totaldrop-apple-mobile-bridge = { version = "0.2.0-beta.6", path = "../totaldrop-apple-mobile-bridge" }
+totaldrop-core = { version = "0.2.0-beta.6", path = "../totaldrop-core" }
+totaldrop-l10n = { version = "0.2.0-beta.6", path = "../totaldrop-l10n" }
+totaldrop-proto = { version = "0.2.0-beta.6", path = "../totaldrop-proto" }
 
 [dev-dependencies]
 futures-util = { version = "0.3.34", default-features = false, features = ["sink", "std"] }

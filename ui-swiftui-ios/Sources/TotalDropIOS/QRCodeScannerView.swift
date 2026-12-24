@@ -39,6 +39,7 @@ public struct QRCodeScannerSheet: View {
     public let title: String
     public let cancelTitle: String
     public let hintText: String
+    public let deniedText: String
     public let unavailableText: String
     public let onScanned: @MainActor (String) -> Void
     public let onDismiss: @MainActor () -> Void
@@ -53,6 +54,7 @@ public struct QRCodeScannerSheet: View {
         title: String,
         cancelTitle: String,
         hintText: String,
+        deniedText: String? = nil,
         unavailableText: String,
         onScanned: @escaping @MainActor (String) -> Void,
         onDismiss: @escaping @MainActor () -> Void
@@ -60,6 +62,7 @@ public struct QRCodeScannerSheet: View {
         self.title = title
         self.cancelTitle = cancelTitle
         self.hintText = hintText
+        self.deniedText = deniedText ?? unavailableText
         self.unavailableText = unavailableText
         self.onScanned = onScanned
         self.onDismiss = onDismiss
@@ -93,21 +96,23 @@ public struct QRCodeScannerSheet: View {
                     case .notDetermined:
                         ProgressView()
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    default:
-                        cameraUnavailableView
+                    case .denied, .restricted:
+                        cameraStatusView(message: deniedText)
+                    @unknown default:
+                        cameraStatusView(message: unavailableText)
                     }
                 } else {
-                    cameraUnavailableView
+                    cameraStatusView(message: unavailableText)
                 }
                 #else
-                cameraUnavailableView
+                cameraStatusView(message: unavailableText)
                 #endif
             }
             .padding()
             .navigationTitle(title)
             #if canImport(AVFoundation) && canImport(UIKit) && !targetEnvironment(simulator)
             .task {
-                if authorizationStatus == .notDetermined {
+                if AVCaptureDevice.default(for: .video) != nil && authorizationStatus == .notDetermined {
                     let granted = await AVCaptureDevice.requestAccess(for: .video)
                     authorizationStatus = granted ? .authorized : .denied
                 }
@@ -122,13 +127,13 @@ public struct QRCodeScannerSheet: View {
         }
     }
 
-    private var cameraUnavailableView: some View {
+    private func cameraStatusView(message: String) -> some View {
         VStack(spacing: 14) {
             Image(systemName: "qrcode.viewfinder")
                 .font(.largeTitle)
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
-            Text(unavailableText)
+            Text(message)
                 .font(.body)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)

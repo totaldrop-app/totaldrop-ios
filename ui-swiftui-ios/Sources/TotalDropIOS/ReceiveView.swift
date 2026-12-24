@@ -96,10 +96,11 @@ public struct ReceiveView: View {
         .navigationTitle(model.l10n("receiveTitle"))
         .sheet(isPresented: $showingQRScanner) {
             QRCodeScannerSheet(
-                title: model.l10n("receiveTitle"),
+                title: model.l10n("receiveScanQr"),
                 cancelTitle: model.l10n("cancel"),
-                hintText: model.l10n("sendQrHint"),
-                unavailableText: model.l10n("receiveCodeHelp"),
+                hintText: model.l10n("receiveScanQrHint"),
+                deniedText: model.l10n("receiveCameraDenied"),
+                unavailableText: model.l10n("receiveCameraUnavailable"),
                 onScanned: { payload in
                     showingQRScanner = false
                     _ = model.applyScannedQRPayload(payload)
@@ -213,7 +214,7 @@ public struct ReceiveView: View {
                 Button {
                     showingQRScanner = true
                 } label: {
-                    Label(model.l10n("sendQrHint"), systemImage: "qrcode.viewfinder")
+                    Label(model.l10n("receiveScanQr"), systemImage: "qrcode.viewfinder")
                         .frame(maxWidth: .infinity, minHeight: tapHeight)
                 }
                 .buttonStyle(.bordered)
