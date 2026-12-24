@@ -598,6 +598,42 @@ pub fn parse_ios_share_manifest_json(
     })
 }
 
+/// Reveals hidden/Bidi control characters in a persisted checkpoint summary while
+/// preserving balanced Unicode isolate pairs (`U+2068`..`U+2069`) emitted by
+/// regional numeric formatting (`totaldrop_l10n`).
+fn reveal_checkpoint_summary(summary: &str) -> String {
+    use std::fmt::Write as _;
+
+    let chars: Vec<char> = summary.chars().collect();
+    let mut keep = vec![false; chars.len()];
+    let mut stack: Vec<usize> = Vec::new();
+    for (idx, &ch) in chars.iter().enumerate() {
+        if ch == '\u{2068}' {
+            stack.push(idx);
+        } else if ch == '\u{2069}'
+            && let Some(open_idx) = stack.pop()
+        {
+            if let Some(slot) = keep.get_mut(open_idx) {
+                *slot = true;
+            }
+            if let Some(slot) = keep.get_mut(idx) {
+                *slot = true;
+            }
+        }
+    }
+
+    let mut out = String::with_capacity(summary.len());
+    for (idx, &ch) in chars.iter().enumerate() {
+        let is_kept = keep.get(idx).copied().unwrap_or(false);
+        if is_kept || !totaldrop_l10n::is_hidden(ch) {
+            out.push(ch);
+        } else {
+            let _ = write!(out, "<U+{:04X}>", u32::from(ch));
+        }
+    }
+    out
+}
+
 /// Parses a persisted [`BackgroundTransferCheckpoint`] JSON written during
 /// `BGContinuedProcessingTask` execution or system expiration.
 ///
@@ -737,7 +773,7 @@ pub fn parse_background_checkpoint_json(
             field: "progressSummary",
         });
     }
-    let progress_summary = totaldrop_l10n::reveal_controls(progress_summary);
+    let progress_summary = reveal_checkpoint_summary(progress_summary);
     if progress_summary.len() > MAX_NOTICE_BYTES {
         return Err(HandoffError::InvalidFieldType {
             field: "progressSummary",
@@ -1415,5 +1451,39 @@ mod tests {
         )
         .expect_err("stopped scan must return Stopped before touching disk");
         assert!(matches!(err, CoreError::Stopped));
+    }
+
+    #[test]
+    fn parse_background_checkpoint_preserves_balanced_rtl_isolates_and_escapes_spoofs() {
+        let ar = AppleMobileL10n::from_apple_preferences(&["ar-SA".to_owned()], Some("ar_SA"));
+        let cp = BackgroundTransferCheckpoint::capture(
+            BackgroundDirection::Receiving,
+            1_500_000,
+            3_000_000,
+            false,
+            &ar,
+        );
+        let parsed = parse_background_checkpoint_json(&cp.to_json()).unwrap();
+        assert_eq!(parsed.progress_summary, cp.progress_summary);
+        assert!(!parsed.progress_summary.contains("<U+2068>"));
+        assert!(!parsed.progress_summary.contains("<U+2069>"));
+
+        let spoofed = json!({
+            "taskIdentifier": BG_TRANSFER_TASK_ID,
+            "direction": "receiving",
+            "doneBytes": 5,
+            "totalBytes": 10,
+            "percent": 50,
+            "notificationTitle": "Receiving",
+            "notificationSubtitle": "Keep app nearby",
+            "progressSummary": "\u{2068}5 B / 10 B\u{202E}lone\u{2068}",
+            "expiredBySystem": false,
+        })
+        .to_string();
+        let parsed_spoof = parse_background_checkpoint_json(&spoofed).unwrap();
+        assert_eq!(
+            parsed_spoof.progress_summary,
+            "<U+2068>5 B / 10 B<U+202E>lone<U+2068>"
+        );
     }
 }
