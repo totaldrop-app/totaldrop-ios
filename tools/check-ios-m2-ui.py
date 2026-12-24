@@ -207,6 +207,7 @@ def check_m2_flows() -> None:
                 "codeSuggestions",
                 "BeamDropMarkView",
                 "cancelTransferTitle",
+                "receiveFilenameHidden",
                 "receiveTextHidden",
                 ".environment(\\.layoutDirection, .leftToRight)",
             ),

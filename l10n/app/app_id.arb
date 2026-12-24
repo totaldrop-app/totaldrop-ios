@@ -196,5 +196,7 @@
   "openLinkTitle": "Buka tautan ini?",
   "openLinkBody": "Alamat di bawah ini akan dibuka di peramban Anda.",
   "openLinkConfirm": "Buka",
-  "openLinkFailed": "Tidak ada aplikasi di perangkat ini yang dapat membuka tautan."
+  "openLinkFailed": "Tidak ada aplikasi di perangkat ini yang dapat membuka tautan.",
+  "receiveFilenameHidden": "Nama file berisi karakter tersembunyi yang ditampilkan sebagai U+…. Periksa dengan cermat sebelum menerima.",
+  "shareOpenAppManually": "Buka TotalDrop untuk melanjutkan pengiriman item yang Anda bagikan."
 }

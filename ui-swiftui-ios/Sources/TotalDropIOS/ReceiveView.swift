@@ -284,7 +284,7 @@ public struct ReceiveView: View {
 
             if hasHiddenControls {
                 Label(
-                    model.l10n("receiveTextHidden"),
+                    model.l10n("receiveFilenameHidden"),
                     systemImage: "exclamationmark.shield.fill"
                 )
                 .font(.footnote)

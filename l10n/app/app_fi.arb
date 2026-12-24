@@ -196,5 +196,7 @@
   "openLinkTitle": "Avataanko tämä linkki?",
   "openLinkBody": "Alla oleva osoite avautuu selaimessasi.",
   "openLinkConfirm": "Avaa",
-  "openLinkFailed": "Mikään tämän laitteen sovellus ei voinut avata linkkiä."
+  "openLinkFailed": "Mikään tämän laitteen sovellus ei voinut avata linkkiä.",
+  "receiveFilenameHidden": "Tiedostonimessä on piilomerkkejä, jotka näytetään muodossa U+…. Tarkista se huolellisesti ennen hyväksymistä.",
+  "shareOpenAppManually": "Avaa TotalDrop jatkaaksesi jakamiesi kohteiden lähettämistä."
 }

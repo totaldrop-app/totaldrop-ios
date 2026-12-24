@@ -1882,4 +1882,60 @@ struct IOSAppModelStateMachineTests {
             Issue.record("expected startSendText to fail closed on embedded NUL, got \(model.phase)")
         }
     }
+
+    @Test("receiveFilenameHidden and shareOpenAppManually resolve in English and Turkish")
+    func offerFilenameHiddenAndShareManualOpenL10n() throws {
+        let bridge = LiveRustMobileBridge()
+        let fnEn = try #require(
+            bridge.formatMessage(
+                key: "receiveFilenameHidden",
+                args: [:],
+                preferredLanguages: ["en"],
+                numericLocale: "en_US"
+            )
+        )
+        #expect(fnEn.ok)
+        #expect(!fnEn.needsEnglishFallback)
+        #expect(fnEn.text.contains("U+…"))
+        #expect(fnEn.text.contains("file name"))
+        #expect(!fnEn.text.contains("Copying gives the text"))
+
+        let fnTr = try #require(
+            bridge.formatMessage(
+                key: "receiveFilenameHidden",
+                args: [:],
+                preferredLanguages: ["tr"],
+                numericLocale: "tr_TR"
+            )
+        )
+        #expect(fnTr.ok)
+        #expect(!fnTr.needsEnglishFallback)
+        #expect(fnTr.text.contains("U+…"))
+        #expect(fnTr.text != fnEn.text)
+
+        let shEn = try #require(
+            bridge.formatMessage(
+                key: "shareOpenAppManually",
+                args: [:],
+                preferredLanguages: ["en"],
+                numericLocale: "en_US"
+            )
+        )
+        #expect(shEn.ok)
+        #expect(!shEn.needsEnglishFallback)
+        #expect(shEn.text == "Open TotalDrop to continue sending your shared items.")
+
+        let shTr = try #require(
+            bridge.formatMessage(
+                key: "shareOpenAppManually",
+                args: [:],
+                preferredLanguages: ["tr"],
+                numericLocale: "tr_TR"
+            )
+        )
+        #expect(shTr.ok)
+        #expect(!shTr.needsEnglishFallback)
+        #expect(shTr.text.contains("TotalDrop"))
+        #expect(shTr.text != shEn.text)
+    }
 }
