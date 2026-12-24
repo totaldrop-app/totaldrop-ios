@@ -196,5 +196,7 @@
   "openLinkTitle": "Aprire questo link?",
   "openLinkBody": "L'indirizzo qui sotto si aprirà nel browser.",
   "openLinkConfirm": "Apri",
-  "openLinkFailed": "Nessuna app su questo dispositivo ha potuto aprire il link."
+  "openLinkFailed": "Nessuna app su questo dispositivo ha potuto aprire il link.",
+  "receiveFilenameHidden": "Un nome di file contiene caratteri nascosti, mostrati come U+…. Controllalo attentamente prima di accettare.",
+  "shareOpenAppManually": "Apri TotalDrop per continuare a inviare gli elementi condivisi."
 }

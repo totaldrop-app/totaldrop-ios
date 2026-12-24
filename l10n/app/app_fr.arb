@@ -196,5 +196,7 @@
   "openLinkTitle": "Ouvrir ce lien ?",
   "openLinkBody": "L'adresse ci-dessous s'ouvrira dans votre navigateur.",
   "openLinkConfirm": "Ouvrir",
-  "openLinkFailed": "Aucune application sur cet appareil n'a pu ouvrir le lien."
+  "openLinkFailed": "Aucune application sur cet appareil n'a pu ouvrir le lien.",
+  "receiveFilenameHidden": "Un nom de fichier contient des caractères cachés, affichés sous la forme U+…. Vérifiez-le attentivement avant d’accepter.",
+  "shareOpenAppManually": "Ouvrez TotalDrop pour continuer l’envoi de vos éléments partagés."
 }

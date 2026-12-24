@@ -196,5 +196,7 @@
   "openLinkTitle": "Diesen Link öffnen?",
   "openLinkBody": "Die Adresse unten wird in Ihrem Browser geöffnet.",
   "openLinkConfirm": "Öffnen",
-  "openLinkFailed": "Keine App auf diesem Gerät konnte den Link öffnen."
+  "openLinkFailed": "Keine App auf diesem Gerät konnte den Link öffnen.",
+  "receiveFilenameHidden": "Ein Dateiname enthält versteckte Zeichen, angezeigt als U+…. Prüfen Sie ihn sorgfältig, bevor Sie annehmen.",
+  "shareOpenAppManually": "Öffnen Sie TotalDrop, um das Senden Ihrer geteilten Elemente fortzusetzen."
 }

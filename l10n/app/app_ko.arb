@@ -196,5 +196,7 @@
   "openLinkTitle": "이 링크를 여시겠습니까?",
   "openLinkBody": "아래 주소가 브라우저에서 열립니다.",
   "openLinkConfirm": "열기",
-  "openLinkFailed": "이 기기에서 링크를 열 수 있는 앱이 없습니다."
+  "openLinkFailed": "이 기기에서 링크를 열 수 있는 앱이 없습니다.",
+  "receiveFilenameHidden": "파일 이름에 숨겨진 문자가 있어 U+… 형태로 표시합니다. 수락하기 전에 주의 깊게 확인하세요.",
+  "shareOpenAppManually": "공유한 항목을 계속 보내려면 TotalDrop을 여세요."
 }

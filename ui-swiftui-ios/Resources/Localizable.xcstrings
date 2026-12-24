@@ -19613,6 +19613,222 @@
         }
       }
     },
+    "receiveFilenameHidden": {
+      "comment": "Incoming file offer warning: a peer-supplied file name holds invisible control or direction characters, shown by their code as <U+202E>; keep U+… as it is",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يحتوي اسم ملف على أحرف مخفية تظهر على شكل U+…. تحقّق منه بعناية قبل القبول."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "একটি ফাইলের নামে লুকানো অক্ষর আছে, সেগুলো U+… হিসেবে দেখানো হচ্ছে। গ্রহণ করার আগে ভালোভাবে যাচাই করুন।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Název souboru obsahuje skryté znaky, zobrazené jako U+…. Před přijetím jej pečlivě zkontrolujte."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Et filnavn indeholder skjulte tegn, som vises som U+…. Kontrollér det omhyggeligt, før du accepterer."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ein Dateiname enthält versteckte Zeichen, angezeigt als U+…. Prüfen Sie ihn sorgfältig, bevor Sie annehmen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ένα όνομα αρχείου περιέχει κρυφούς χαρακτήρες, που εμφανίζονται ως U+…. Ελέγξτε το προσεκτικά πριν αποδεχτείτε."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A file name holds hidden characters, shown as U+…. Check it carefully before accepting."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Un nombre de archivo contiene caracteres ocultos, que se muestran como U+…. Revísalo con cuidado antes de aceptar."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "نام یک فایل نویسه‌های پنهان دارد که به‌صورت U+… نمایش داده می‌شوند. پیش از پذیرش، آن را با دقت بررسی کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tiedostonimessä on piilomerkkejä, jotka näytetään muodossa U+…. Tarkista se huolellisesti ennen hyväksymistä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Un nom de fichier contient des caractères cachés, affichés sous la forme U+…. Vérifiez-le attentivement avant d’accepter."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "שם קובץ מכיל תווים נסתרים, המוצגים כ־U+…. יש לבדוק אותו בקפידה לפני האישור."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "एक फ़ाइल नाम में छिपे हुए अक्षर हैं, जो U+… के रूप में दिखाए गए हैं। स्वीकार करने से पहले इसे ध्यान से जाँच लें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Egy fájlnév rejtett karaktereket tartalmaz, amelyek U+… alakban látszanak. Elfogadás előtt alaposan ellenőrizze."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nama file berisi karakter tersembunyi yang ditampilkan sebagai U+…. Periksa dengan cermat sebelum menerima."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Un nome di file contiene caratteri nascosti, mostrati come U+…. Controllalo attentamente prima di accettare."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ファイル名に見えない文字が含まれており、U+… の形で表示しています。受け取る前によく確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "파일 이름에 숨겨진 문자가 있어 U+… 형태로 표시합니다. 수락하기 전에 주의 깊게 확인하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nama fail mengandungi aksara tersembunyi yang dipaparkan sebagai U+…. Semak dengan teliti sebelum menerima."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Et filnavn inneholder skjulte tegn, som vises som U+…. Kontroller det nøye før du godtar."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Een bestandsnaam bevat verborgen tekens, getoond als U+…. Controleer de naam zorgvuldig voordat je accepteert."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nazwa pliku zawiera ukryte znaki, wyświetlane jako U+…. Sprawdź ją dokładnie przed zaakceptowaniem."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Um nome de arquivo contém caracteres ocultos, exibidos como U+…. Verifique-o com atenção antes de aceitar."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Um nome de ficheiro contém caracteres ocultos, mostrados como U+…. Verifique-o com atenção antes de aceitar."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Un nume de fișier conține caractere ascunse, afișate ca U+…. Verificați-l cu atenție înainte de a accepta."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Имя файла содержит скрытые символы, они показаны как U+…. Внимательно проверьте его перед принятием."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ett filnamn innehåller dolda tecken, som visas som U+…. Kontrollera det noggrant innan du accepterar."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Jina la faili lina herufi zilizofichwa, zinazoonyeshwa kama U+…. Likague kwa makini kabla ya kukubali."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ชื่อไฟล์มีอักขระที่ซ่อนอยู่ ซึ่งแสดงเป็น U+… โปรดตรวจสอบให้รอบคอบก่อนยอมรับ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir dosya adında gizli karakterler var, U+… olarak gösteriliyor. Kabul etmeden önce dikkatlice kontrol edin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ім’я файлу містить приховані символи, їх показано як U+…. Уважно перевірте його перед прийняттям."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ایک فائل کے نام میں چھپے ہوئے حروف ہیں جو U+… کی صورت میں دکھائے گئے ہیں۔ قبول کرنے سے پہلے اسے دھیان سے جانچ لیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tên tệp có ký tự ẩn, được hiển thị dưới dạng U+…. Hãy kiểm tra kỹ trước khi chấp nhận."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "文件名中含有隐藏字符，显示为 U+…。接受前请仔细检查。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "檔案名稱中含有隱藏字元，顯示為 U+…。接受前請仔細檢查。"
+          }
+        }
+      }
+    },
     "receiveFromImage": {
       "extractionState": "manual",
       "localizations": {
@@ -36628,6 +36844,222 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "仍有傳輸正在進行。請等待其完成或將其停止，然後再分享。"
+          }
+        }
+      }
+    },
+    "shareOpenAppManually": {
+      "comment": "iOS Share Extension fallback message shown after staging shared items when the main app cannot be opened automatically",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "افتح TotalDrop لمتابعة إرسال العناصر التي شاركتها."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "আপনার শেয়ার করা আইটেমগুলো পাঠানো চালিয়ে যেতে TotalDrop খুলুন।"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pro pokračování v odesílání sdílených položek otevřete TotalDrop."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Åbn TotalDrop for at fortsætte med at sende dine delte elementer."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Öffnen Sie TotalDrop, um das Senden Ihrer geteilten Elemente fortzusetzen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ανοίξτε το TotalDrop για να συνεχίσετε την αποστολή των κοινόχρηστων στοιχείων σας."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open TotalDrop to continue sending your shared items."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre TotalDrop para continuar enviando tus elementos compartidos."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "برای ادامه ارسال موارد هم‌رسانی‌شده، TotalDrop را باز کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Avaa TotalDrop jatkaaksesi jakamiesi kohteiden lähettämistä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ouvrez TotalDrop pour continuer l’envoi de vos éléments partagés."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "פתח את TotalDrop כדי להמשיך בשליחת הפריטים ששותפו."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "अपने शेयर किए गए आइटम भेजना जारी रखने के लिए TotalDrop खोलें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nyissa meg a TotalDropot a megosztott elemek küldésének folytatásához."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buka TotalDrop untuk melanjutkan pengiriman item yang Anda bagikan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apri TotalDrop per continuare a inviare gli elementi condivisi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "共有した項目の送信を続けるには、TotalDrop を開いてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "공유한 항목을 계속 보내려면 TotalDrop을 여세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buka TotalDrop untuk meneruskan penghantaran item yang dikongsi."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Åpne TotalDrop for å fortsette sendingen av de delte elementene dine."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open TotalDrop om door te gaan met het verzenden van je gedeelde items."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Otwórz TotalDrop, aby kontynuować wysyłanie udostępnionych elementów."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abra o TotalDrop para continuar enviando seus itens compartilhados."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abra o TotalDrop para continuar a enviar os seus itens partilhados."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Deschideți TotalDrop pentru a continua trimiterea elementelor partajate."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Откройте TotalDrop, чтобы продолжить отправку объектов, которыми вы поделились."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Öppna TotalDrop för att fortsätta skicka dina delade objekt."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fungua TotalDrop ili kuendelea kutuma vipengee ulivyoshiriki."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "เปิด TotalDrop เพื่อดำเนินการส่งรายการที่คุณแชร์ต่อ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaştığınız öğeleri göndermeye devam etmek için TotalDrop'u açın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Відкрийте TotalDrop, щоб продовжити надсилання елементів, якими ви поділилися."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اپنی شیئر کردہ اشیاء بھیجنا جاری رکھنے کے لیے TotalDrop کھولیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mở TotalDrop để tiếp tục gửi các mục bạn đã chia sẻ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "请打开 TotalDrop 以继续发送您分享的项目。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "請開啟 TotalDrop 以繼續傳送您分享的項目。"
           }
         }
       }

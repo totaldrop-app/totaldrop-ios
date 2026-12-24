@@ -299,5 +299,9 @@
   "openLinkConfirm": "Open",
   "@openLinkConfirm": {"description": "Confirmation dialog button that opens the shown URL in the browser (#53)"},
   "openLinkFailed": "No app on this device could open the link.",
-  "@openLinkFailed": {"description": "Shown when no browser or app handles opening the received web link (#53)"}
+  "@openLinkFailed": {"description": "Shown when no browser or app handles opening the received web link (#53)"},
+  "receiveFilenameHidden": "A file name holds hidden characters, shown as U+…. Check it carefully before accepting.",
+  "@receiveFilenameHidden": {"description": "Incoming file offer warning: a peer-supplied file name holds invisible control or direction characters, shown by their code as <U+202E>; keep U+… as it is"},
+  "shareOpenAppManually": "Open TotalDrop to continue sending your shared items.",
+  "@shareOpenAppManually": {"description": "iOS Share Extension fallback message shown after staging shared items when the main app cannot be opened automatically"}
 }
