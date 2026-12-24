@@ -15,6 +15,7 @@ target/
 
 # Swift Package Manager & Xcode user state
 .swiftpm/
+ui-swiftui-ios/TotalDropIOS.xcodeproj/
 *.xcodeproj/xcuserdata/
 *.xcworkspace/xcuserdata/
 
