@@ -196,5 +196,7 @@
   "openLinkTitle": "فتح هذا الرابط؟",
   "openLinkBody": "سيُفتح العنوان أدناه في المتصفح.",
   "openLinkConfirm": "فتح",
-  "openLinkFailed": "لم يتمكن أي تطبيق على هذا الجهاز من فتح الرابط."
+  "openLinkFailed": "لم يتمكن أي تطبيق على هذا الجهاز من فتح الرابط.",
+  "receiveFilenameHidden": "يحتوي اسم ملف على أحرف مخفية تظهر على شكل U+…. تحقّق منه بعناية قبل القبول.",
+  "shareOpenAppManually": "افتح TotalDrop لمتابعة إرسال العناصر التي شاركتها."
 }

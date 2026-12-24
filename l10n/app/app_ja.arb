@@ -196,5 +196,7 @@
   "openLinkTitle": "このリンクを開きますか？",
   "openLinkBody": "下のアドレスがブラウザーで開きます。",
   "openLinkConfirm": "開く",
-  "openLinkFailed": "この端末にはリンクを開けるアプリがありません。"
+  "openLinkFailed": "この端末にはリンクを開けるアプリがありません。",
+  "receiveFilenameHidden": "ファイル名に見えない文字が含まれており、U+… の形で表示しています。受け取る前によく確認してください。",
+  "shareOpenAppManually": "共有した項目の送信を続けるには、TotalDrop を開いてください。"
 }

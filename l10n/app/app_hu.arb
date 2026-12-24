@@ -196,5 +196,7 @@
   "openLinkTitle": "Megnyitja ezt a hivatkozást?",
   "openLinkBody": "Az alábbi cím a böngészőben nyílik meg.",
   "openLinkConfirm": "Megnyitás",
-  "openLinkFailed": "Egyetlen alkalmazás sem tudta megnyitni a hivatkozást ezen az eszközön."
+  "openLinkFailed": "Egyetlen alkalmazás sem tudta megnyitni a hivatkozást ezen az eszközön.",
+  "receiveFilenameHidden": "Egy fájlnév rejtett karaktereket tartalmaz, amelyek U+… alakban látszanak. Elfogadás előtt alaposan ellenőrizze.",
+  "shareOpenAppManually": "Nyissa meg a TotalDropot a megosztott elemek küldésének folytatásához."
 }
