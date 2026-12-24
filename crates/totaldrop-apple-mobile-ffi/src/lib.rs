@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 The TotalDrop Contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Thin audited C ABI FFI boundary for TotalDrop on iOS, iPadOS, and tvOS (ADR 0009).
+//! Thin audited C ABI FFI boundary for TotalDrop on iOS (ADR 0009).
 //!
 //! This crate isolates all `extern "C"` FFI exports into a minimal
 //! `staticlib` + `rlib` boundary (`libtotaldrop_apple_mobile_ffi.a`) so that
@@ -28,7 +28,7 @@ use totaldrop_proto::TransferCode;
 
 use crate::sessions::FfiMobileConfig;
 
-/// Independent SemVer of the TotalDrop iOS/iPadOS/tvOS application (`CFBundleShortVersionString`).
+/// Independent SemVer of the TotalDrop iOS application (`CFBundleShortVersionString`).
 pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// Version of the synced pure-Rust TotalDrop core workspace crates.
@@ -234,7 +234,15 @@ pub(crate) fn compute_progress_parts(done: u64, total: u64, strings: &Strings) -
             .min(100)
     };
     let percent_value = u8::try_from(percent_u64).unwrap_or(100);
-    let percent_text = strings.get("progressPercent", &[("percent", Arg::Count(percent_u64))]);
+    let percent_text = if total == 0 {
+        if done == 0 {
+            strings.percent(0, 0)
+        } else {
+            strings.percent(1, 1)
+        }
+    } else {
+        strings.percent(clamped_done, total)
+    };
     let done_bytes_text = strings.bytes(clamped_done);
     let total_bytes_text = strings.bytes(total);
     let fraction_text = format!("{done_bytes_text} / {total_bytes_text}");
@@ -556,7 +564,7 @@ pub unsafe extern "C" fn totaldrop_mobile_handle_url_json(
     })
 }
 
-/// Extracts a normalized transfer code from clipboard or QR text.
+/// Extracts a normalized transfer code from clipboard or pasted text.
 ///
 /// # Safety
 ///
@@ -594,6 +602,57 @@ pub unsafe extern "C" fn totaldrop_mobile_extract_clipboard_code_json(
                 "no_code_found",
                 Some("errorInvalidCode"),
                 "no valid TotalDrop transfer code found",
+            );
+        };
+        let display_code = code.to_english();
+        let dto = ExtractedCodeDto {
+            ok: true,
+            canonical_code: code.canonical(),
+            universal_link: format!("{UNIVERSAL_LINK_PREFIX}{display_code}"),
+            voiceover_spoken_code: format_voiceover_code(&display_code),
+            display_code,
+        };
+        serialize_or_error(&dto)
+    })
+}
+
+/// Parses a scanned QR code payload strictly via [`TransferCode::from_qr`].
+///
+/// Rejects bare transfer codes, `http://`, and unrelated QR text so random QR
+/// codes in camera view are never interpreted as transfer codes.
+///
+/// # Safety
+///
+/// `raw_text` must either be null or point to a valid NUL-terminated C string.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn totaldrop_mobile_parse_qr_code_json(
+    raw_text: *const c_char,
+) -> *mut c_char {
+    guard_ffi_json(|| {
+        // SAFETY: Forwarded from this function's safety contract.
+        let text_opt = match unsafe { read_optional_c_str(raw_text) } {
+            Ok(v) => v,
+            Err(msg) => return error_json("invalid_utf8", Some("receiveQrNotFound"), msg),
+        };
+        let Some(text) = text_opt else {
+            return error_json(
+                "null_pointer",
+                Some("receiveQrNotFound"),
+                "raw_text must not be null",
+            );
+        };
+        if text.len() > totaldrop_proto::MAX_LINK_BYTES {
+            return error_json(
+                "no_qr_code_found",
+                Some("receiveQrNotFound"),
+                "QR code payload exceeds maximum allowed length",
+            );
+        }
+        let Some(code) = TransferCode::from_qr(text) else {
+            return error_json(
+                "no_qr_code_found",
+                Some("receiveQrNotFound"),
+                "QR code does not contain a valid TotalDrop link",
             );
         };
         let display_code = code.to_english();
@@ -842,7 +901,7 @@ pub unsafe extern "C" fn totaldrop_mobile_sanitize_filename_json(
     })
 }
 
-/// Sanitizes received inline text for display on iOS/tvOS.
+/// Sanitizes received inline text for display on iOS.
 ///
 /// # Safety
 ///
@@ -905,7 +964,8 @@ pub unsafe extern "C" fn totaldrop_mobile_format_progress_json(
     })
 }
 
-/// Validates and normalizes a rendezvous or relay server URL (`wss://` or loopback `ws://`).
+/// Validates and normalizes a rendezvous server URL (`wss://` or loopback
+/// `ws://`, without query string or fragment).
 ///
 /// # Safety
 ///
@@ -928,6 +988,47 @@ pub unsafe extern "C" fn totaldrop_mobile_validate_server_url_json(
             );
         };
         let dto = match MobileTransferConfig::validate_server_url(url) {
+            Ok(normalized) => ValidateServerUrlDto {
+                ok: true,
+                valid: true,
+                normalized: Some(normalized),
+                reason: None,
+            },
+            Err(reason) => ValidateServerUrlDto {
+                ok: true,
+                valid: false,
+                normalized: None,
+                reason: Some(reason),
+            },
+        };
+        serialize_or_error(&dto)
+    })
+}
+
+/// Validates and normalizes a relay server URL (`wss://` or loopback `ws://`;
+/// query parameters are permitted, fragments are rejected).
+///
+/// # Safety
+///
+/// `raw_url` must either be null or point to a valid NUL-terminated C string.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn totaldrop_mobile_validate_relay_url_json(
+    raw_url: *const c_char,
+) -> *mut c_char {
+    guard_ffi_json(|| {
+        // SAFETY: Forwarded from this function's safety contract.
+        let url_opt = match unsafe { read_optional_c_str(raw_url) } {
+            Ok(v) => v,
+            Err(msg) => return error_json("invalid_utf8", Some("settingsServerInvalid"), msg),
+        };
+        let Some(url) = url_opt else {
+            return error_json(
+                "null_pointer",
+                Some("settingsServerInvalid"),
+                "raw_url must not be null",
+            );
+        };
+        let dto = match MobileTransferConfig::validate_relay_url(url) {
             Ok(normalized) => ValidateServerUrlDto {
                 ok: true,
                 valid: true,
@@ -1789,7 +1890,7 @@ mod tests {
         assert_eq!(totaldrop_mobile_session_destroy(recv_handle), FFI_OK);
 
         // Text E2E with Bidi check
-        let note = "iOS/tvOS note \u{202E}rtl";
+        let note = "iOS note \u{202E}rtl";
         let text_send = unsafe {
             totaldrop_mobile_session_start_send_text(
                 cstr(note).as_ptr(),
@@ -1826,7 +1927,7 @@ mod tests {
         });
         assert_eq!(
             text_done.last().unwrap()["sanitized_text"],
-            "iOS/tvOS note <U+202E>rtl"
+            "iOS note <U+202E>rtl"
         );
         assert_eq!(
             text_done.last().unwrap()["headline"],
@@ -2146,5 +2247,148 @@ mod tests {
         });
         assert_eq!(bad_dir["ok"], false);
         assert_eq!(bad_dir["error"]["kind"], "invalid_direction");
+    }
+
+    #[test]
+    fn qr_relay_url_and_cldr_percent_ffi_contracts() {
+        // Strict QR parsing: only canonical links accepted; bare codes & http:// rejected.
+        let qr_ok = take_json(unsafe {
+            totaldrop_mobile_parse_qr_code_json(
+                cstr("https://totaldrop.app/r#7-harbor-rocket").as_ptr(),
+            )
+        });
+        assert_eq!(qr_ok["ok"], true);
+        assert_eq!(qr_ok["display_code"], "7-harbor-rocket");
+
+        let qr_slash = take_json(unsafe {
+            totaldrop_mobile_parse_qr_code_json(
+                cstr("https://totaldrop.app/r/#7-harbor-rocket").as_ptr(),
+            )
+        });
+        assert_eq!(qr_slash["ok"], true);
+        assert_eq!(qr_slash["display_code"], "7-harbor-rocket");
+
+        let qr_scheme = take_json(unsafe {
+            totaldrop_mobile_parse_qr_code_json(cstr("totaldrop://r/7-harbor-rocket").as_ptr())
+        });
+        assert_eq!(qr_scheme["ok"], true);
+        assert_eq!(qr_scheme["display_code"], "7-harbor-rocket");
+
+        for rejected in [
+            "7-harbor-rocket",
+            "http://totaldrop.app/r#7-harbor-rocket",
+            "totaldrop:7-harbor-rocket",
+            "https://unrelated.example/r#7-harbor-rocket",
+            "",
+        ] {
+            let res =
+                take_json(unsafe { totaldrop_mobile_parse_qr_code_json(cstr(rejected).as_ptr()) });
+            assert_eq!(res["ok"], false, "expected QR rejection for {rejected:?}");
+            assert_eq!(res["error"]["l10n_key"], "receiveQrNotFound");
+        }
+        let qr_null = take_json(unsafe { totaldrop_mobile_parse_qr_code_json(ptr::null()) });
+        assert_eq!(qr_null["ok"], false);
+        assert_eq!(qr_null["error"]["kind"], "null_pointer");
+
+        // Relay URL allows query parameters while rendezvous URL rejects them.
+        let rv_query = take_json(unsafe {
+            totaldrop_mobile_validate_server_url_json(
+                cstr("wss://rendezvous.example/v0?region=us").as_ptr(),
+            )
+        });
+        assert_eq!(rv_query["ok"], true);
+        assert_eq!(rv_query["valid"], false);
+
+        let relay_query = take_json(unsafe {
+            totaldrop_mobile_validate_relay_url_json(
+                cstr("  wss://relay.example/v0/relay?region=us  ").as_ptr(),
+            )
+        });
+        assert_eq!(relay_query["ok"], true);
+        assert_eq!(relay_query["valid"], true);
+        assert_eq!(
+            relay_query["normalized"],
+            "wss://relay.example/v0/relay?region=us"
+        );
+
+        let relay_frag = take_json(unsafe {
+            totaldrop_mobile_validate_relay_url_json(
+                cstr("wss://relay.example/v0/relay#frag").as_ptr(),
+            )
+        });
+        assert_eq!(relay_frag["ok"], true);
+        assert_eq!(relay_frag["valid"], false);
+
+        let relay_null =
+            take_json(unsafe { totaldrop_mobile_validate_relay_url_json(ptr::null()) });
+        assert_eq!(relay_null["ok"], false);
+        assert_eq!(relay_null["error"]["kind"], "null_pointer");
+
+        // CLDR percent formatting via totaldrop_l10n::Strings::percent
+        let tr_prog = take_json(unsafe {
+            totaldrop_mobile_format_progress_json(
+                50,
+                100,
+                cstr("tr-TR").as_ptr(),
+                cstr("tr_TR").as_ptr(),
+            )
+        });
+        assert_eq!(tr_prog["percent_value"], 50);
+        assert_eq!(tr_prog["percent_text"], "%50");
+
+        let zero_zero = take_json(unsafe {
+            totaldrop_mobile_format_progress_json(
+                0,
+                0,
+                cstr("en-US").as_ptr(),
+                cstr("en_US").as_ptr(),
+            )
+        });
+        assert_eq!(zero_zero["percent_value"], 0);
+        assert_eq!(zero_zero["percent_text"], "0%");
+
+        let nonzero_zero = take_json(unsafe {
+            totaldrop_mobile_format_progress_json(
+                10,
+                0,
+                cstr("en-US").as_ptr(),
+                cstr("en_US").as_ptr(),
+            )
+        });
+        assert_eq!(nonzero_zero["percent_value"], 100);
+        assert_eq!(nonzero_zero["percent_text"], "100%");
+
+        let de_prog = take_json(unsafe {
+            totaldrop_mobile_format_progress_json(
+                50,
+                100,
+                cstr("de-DE").as_ptr(),
+                cstr("de_DE").as_ptr(),
+            )
+        });
+        assert_eq!(de_prog["percent_value"], 50);
+        assert_eq!(de_prog["percent_text"], "50\u{00A0}%");
+
+        let clamped = take_json(unsafe {
+            totaldrop_mobile_format_progress_json(
+                150,
+                100,
+                cstr("en-US").as_ptr(),
+                cstr("en_US").as_ptr(),
+            )
+        });
+        assert_eq!(clamped["percent_value"], 100);
+        assert_eq!(clamped["percent_text"], "100%");
+        assert_eq!(clamped["fraction_text"], "100 B / 100 B");
+
+        // Oversized whitespace-padded QR payload must be rejected before trimming.
+        let padded_qr = format!(
+            "{}https://totaldrop.app/r#7-harbor-rocket",
+            " ".repeat(2000)
+        );
+        let padded_res =
+            take_json(unsafe { totaldrop_mobile_parse_qr_code_json(cstr(&padded_qr).as_ptr()) });
+        assert_eq!(padded_res["ok"], false);
+        assert_eq!(padded_res["error"]["l10n_key"], "receiveQrNotFound");
     }
 }

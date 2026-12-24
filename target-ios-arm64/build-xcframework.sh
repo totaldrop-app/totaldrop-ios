@@ -4,7 +4,7 @@
 #
 # Assembles `TotalDropAppleMobileFFI.xcframework` with the canonical C11 ABI
 # header (`crates/totaldrop-apple-mobile-ffi/include/totaldrop_apple_mobile_ffi.h`),
-# `module.modulemap`, and reproducible `SHA256SUMS`:
+# `module.modulemap`, and reproducible `XCFramework.SHA256SUMS`:
 #   - iOS physical devices (`aarch64-apple-ios`)
 #   - iOS universal simulator (`aarch64-apple-ios-sim` + `x86_64-apple-ios` via `lipo`)
 #
@@ -83,7 +83,7 @@ xcodebuild -create-xcframework \
 
 (
   cd "${DIST_DIR}"
-  find TotalDropAppleMobileFFI.xcframework -type f | LC_ALL=C sort | xargs shasum -a 256 > SHA256SUMS
+  find TotalDropAppleMobileFFI.xcframework -type f | LC_ALL=C sort | xargs shasum -a 256 > XCFramework.SHA256SUMS
 )
 
-echo "==> Created ${XCFRAMEWORK_OUT} and ${DIST_DIR}/SHA256SUMS"
+echo "==> Created ${XCFRAMEWORK_OUT} and ${DIST_DIR}/XCFramework.SHA256SUMS"
