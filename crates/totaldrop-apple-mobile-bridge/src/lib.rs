@@ -1248,6 +1248,7 @@ impl MobileTransferConfig {
             } else {
                 totaldrop_core::portmap::Gateway::Auto
             },
+            network_change: None,
         }
     }
 }
@@ -1269,6 +1270,7 @@ pub fn localize_mobile_error(
         CoreError::Rendezvous(_) if is_sender && err.is_code_not_in_use() => "errorCodeExpired",
         CoreError::Rendezvous(_) if !is_sender && err.is_code_not_in_use() => "errorCodeNotInUse",
         CoreError::Rendezvous(_) if err.is_bad_server_address() => "errorBadServer",
+        CoreError::Rendezvous(_) if err.is_rate_limited() => "errorRateLimited",
         CoreError::Rendezvous(_) => "errorServer",
         CoreError::Connect(_) => "errorConnect",
         CoreError::InvalidOffer(_) => "errorInvalidOffer",
@@ -1687,6 +1689,11 @@ mod tests {
         let (headline, cause, _) = localize_mobile_error(&CoreError::PeerLeft, true, &l10n);
         assert!(headline.contains("left"));
         assert!(cause.is_none());
+
+        let rate_err = CoreError::Rendezvous("too many requests".to_owned());
+        assert!(rate_err.is_rate_limited());
+        let (rate_headline, _, _) = localize_mobile_error(&rate_err, true, &l10n);
+        assert_eq!(rate_headline, l10n.text("errorRateLimited"));
     }
 
     #[test]

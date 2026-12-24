@@ -85,8 +85,8 @@ See [`subplatforms/README.md`](subplatforms/README.md) for isolation rules (`SOU
 ## Roadmap & Active Milestones
 
 1. ~~Migrate iOS SwiftUI app, Share Extension, C ABI FFI XCFramework, XcodeGen IPA pipeline, 35-language `Localizable.xcstrings` / App Store listings, and M1–M5 E2E hardening from `totaldrop-ios-tvos`.~~
-2. Sync vendored `totaldrop-core` crates past `0.2.0-beta.5` and close remaining 35-language iOS l10n keys before `ios-v*` tags.
-3. Complete Apple Developer Program setup, EAR §742.15(b) notification, and TestFlight beta release (`docs/ios-testflight-release.md`).
+2. ~~Sync vendored `totaldrop-core` crates to `0.2.0-beta.6` and wire 35-language receiver QR/camera keys.~~
+3. Complete remaining share/offer l10n keys (`receiveFilenameHidden`, `shareOpenAppManually`), Apple Developer Program setup, EAR §742.15(b) notification, and TestFlight beta release (`docs/ios-testflight-release.md`).
 
 ## Contributing & Governance
 

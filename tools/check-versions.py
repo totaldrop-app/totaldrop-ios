@@ -36,7 +36,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 EXPECTED_APP_VERSION = "0.3.0-beta.6"
 EXPECTED_APPLE_SHORT_VERSION = "0.3.0"
 EXPECTED_BUILD_NUMBER = "6"
-EXPECTED_CORE_VERSION = "0.2.0-beta.5"
+EXPECTED_CORE_VERSION = "0.2.0-beta.6"
 EXPECTED_MACOS_RUNNER = "macos-15"
 EXPECTED_UPLOAD_ARTIFACT_PIN = "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
 EXPECTED_ATTEST_PIN = "actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8"
@@ -236,6 +236,11 @@ def main() -> int:
         ".github/workflows/ios-release.yml",
         EXPECTED_APPLE_SHORT_VERSION,
         f"release APPLE_SHORT_VERSION {EXPECTED_APPLE_SHORT_VERSION}",
+    )
+    check_contains(
+        ".github/workflows/ios-release.yml",
+        f'REQUIRED_CORE_VERSION: "{EXPECTED_CORE_VERSION}"',
+        f"release REQUIRED_CORE_VERSION {EXPECTED_CORE_VERSION}",
     )
     check_contains(
         ".github/workflows/ios-release.yml",
