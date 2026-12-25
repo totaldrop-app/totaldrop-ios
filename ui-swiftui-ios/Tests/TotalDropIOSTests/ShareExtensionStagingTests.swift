@@ -323,4 +323,51 @@ struct ShareExtensionStagingTests {
         #expect(fm.fileExists(atPath: symlinkEntry.path))
         #expect(fm.fileExists(atPath: targetMarker.path))
     }
+
+    @Test("refreshPreviewLease keeps unconfirmed preview batches alive across stale sweeps")
+    @MainActor
+    func previewLeaseProtectsUnconfirmedBatchFromStaleSweep() throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent("td-lease-\(UUID().uuidString)", isDirectory: true)
+        let sources = root.appendingPathComponent("sources", isDirectory: true)
+        let container = root.appendingPathComponent("container", isDirectory: true)
+        try fm.createDirectory(at: sources, withIntermediateDirectories: true)
+        try fm.createDirectory(at: container, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: root) }
+
+        let fileA = sources.appendingPathComponent("live-preview.txt")
+        let fileB = sources.appendingPathComponent("abandoned-preview.txt")
+        try Data("live".utf8).write(to: fileA)
+        try Data("stale".utf8).write(to: fileB)
+
+        let live = ShareExtensionManifestStaging.stageFiles([fileA], containerRoot: container, writeManifest: false)
+        let abandoned = ShareExtensionManifestStaging.stageFiles([fileB], containerRoot: container, writeManifest: false)
+        let liveID = try #require(live.batchID)
+        let abandonedID = try #require(abandoned.batchID)
+
+        let inbox = container.appendingPathComponent("SharedInbox", isDirectory: true)
+        let liveDir = inbox.appendingPathComponent(liveID, isDirectory: true)
+        let abandonedDir = inbox.appendingPathComponent(abandonedID, isDirectory: true)
+
+        let now = Date()
+        let elevenMinutesAgo = now.addingTimeInterval(-11 * 60)
+        try fm.setAttributes([.modificationDate: elevenMinutesAgo], ofItemAtPath: liveDir.path)
+        try fm.setAttributes([.modificationDate: elevenMinutesAgo], ofItemAtPath: abandonedDir.path)
+
+        // Refresh lease on the live preview batch only.
+        ShareExtensionManifestStaging.refreshPreviewLease(
+            batchID: liveID,
+            containerRoot: container,
+            now: now.addingTimeInterval(-60),
+            fileManager: fm
+        )
+
+        ShareExtensionManifestStaging.removeStaleShareDirectories(in: inbox, now: now, fileManager: fm)
+        #expect(fm.fileExists(atPath: liveDir.path))
+        #expect(!fm.fileExists(atPath: abandonedDir.path))
+
+        // Confirm host-app sweep also preserves the leased preview batch.
+        IOSAppModel.removeStaleShareDirectories(in: inbox, now: now, fileManager: fm)
+        #expect(fm.fileExists(atPath: liveDir.path))
+    }
 }

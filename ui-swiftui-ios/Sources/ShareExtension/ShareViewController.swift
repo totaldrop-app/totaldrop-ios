@@ -15,6 +15,7 @@ import UIKit
 public final class ShareViewController: UIViewController {
     private var hostingController: UIHostingController<ShareExtensionView>?
     private var stagingTask: Task<Void, Never>?
+    private var leaseTask: Task<Void, Never>?
     private var stagedNames: [String] = []
     private var skippedCount: Int = 0
     private var isLoading: Bool = true
@@ -32,6 +33,39 @@ public final class ShareViewController: UIViewController {
         view.backgroundColor = .systemBackground
         installHostView()
         beginExtractingAttachments()
+    }
+
+    public override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        if isBeingDismissed || isMovingFromParent {
+            stopPreviewLease()
+        }
+    }
+
+    private func startPreviewLease(batchID: String, containerRoot: URL) {
+        stopPreviewLease()
+        leaseTask = Task { @MainActor [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 120_000_000_000)
+                guard !Task.isCancelled,
+                      let self,
+                      !self.manifestCommitted,
+                      !self.didFinishExtension,
+                      self.currentBatchID == batchID
+                else {
+                    return
+                }
+                ShareExtensionManifestStaging.refreshPreviewLease(
+                    batchID: batchID,
+                    containerRoot: containerRoot
+                )
+            }
+        }
+    }
+
+    private func stopPreviewLease() {
+        leaseTask?.cancel()
+        leaseTask = nil
     }
 
     private func installHostView() {
@@ -193,7 +227,9 @@ public final class ShareViewController: UIViewController {
                 self.manifestCommitted = false
                 self.stagedNames = staged.names
                 self.statusMessage = nil
+                self.startPreviewLease(batchID: batchID, containerRoot: containerRoot)
             } else {
+                self.stopPreviewLease()
                 if let batchID = staged.batchID {
                     ShareExtensionManifestStaging.cleanupBatch(
                         batchID: batchID,
@@ -232,6 +268,7 @@ public final class ShareViewController: UIViewController {
             return
         }
         if !manifestCommitted {
+            stopPreviewLease()
             guard ShareExtensionManifestStaging.commitManifest(
                 data: manifestData,
                 batchID: batchID,
@@ -294,6 +331,7 @@ public final class ShareViewController: UIViewController {
         guard !isOpeningApp, !didFinishExtension else { return }
         didFinishExtension = true
         stagingTask?.cancel()
+        stopPreviewLease()
         if let containerRoot = appGroupContainerRoot() {
             ShareExtensionManifestStaging.cleanupBatch(
                 batchID: currentBatchID,
