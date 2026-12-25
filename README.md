@@ -38,13 +38,14 @@
 | --- | --- | --- |
 | Protocol, Crypto & Core (vendored) | `crates/totaldrop-{proto,crypto,core,l10n}` | CPace PAKE, QUIC + Noise `XXpsk3` + ML-KEM-768 hybrid handshake, STREAM AEAD chunk framing, BLAKE3 verification, and 35-language ICU localization (`MIT OR Apache-2.0`) |
 | Safe Apple Mobile Bridge | `crates/totaldrop-apple-mobile-bridge` | `#![forbid(unsafe_code)]` Rust bridge: Universal Links `/r#<code>` routing, Share Extension App Group manifests (`group.app.totaldrop.ios`), `BGContinuedProcessingTask` checkpoints, and Dynamic Type `accessibility5` strings |
-| iOS SwiftUI | `ui-swiftui-ios/` | Swift 6 `TotalDropIOS` (`SendView`, `ReceiveView`, background lifecycle, VoiceOver code cues) and `ShareExtension` |
-| Physical iOS Target | `target-ios-arm64/` | `aarch64-apple-ios` build script, `Info.plist`, Associated Domains / App Group `entitlements.plist`, and `build-xcframework.sh` |
+| Audited C ABI FFI | `crates/totaldrop-apple-mobile-ffi` | Thin C11 FFI staticlib boundary (24 `totaldrop_mobile_*` exports), async session runtime, and opaque-box E2E loopback & fault-injection suite (`e2e_loopback.rs`) |
+| iOS SwiftUI & XcodeGen | `ui-swiftui-ios/` | Swift 6 `TotalDropIOS` (`SendView`, `ReceiveView`, QR scanner, `SettingsStore`, `BackgroundTransferLifecycle`, `TransferNotificationService`, Beam Drop mark), `ShareExtension`, opaque RGB `Assets.xcassets`, and XcodeGen `project.yml` |
+| Physical iOS Target | `target-ios-arm64/` | `aarch64-apple-ios` build script, `Info.plist`, `ShareExtension-Info.plist`, `PrivacyInfo.xcprivacy`, entitlements, and `build-xcframework.sh` |
 | ARM64 iOS Simulator | `target-ios-sim-arm64/` | `aarch64-apple-ios-sim` build unit for GitHub `macos-15` Apple Silicon runners |
 | x86_64 iOS Simulator | `target-ios-sim-x86_64/` | `x86_64-apple-ios` simulator slice for Intel Macs and universal simulator binaries |
-| Packaging Units | `subplatforms/ios-ipa/{arm64,sim-arm64,sim-x86_64}` | Isolated `ADR 0020` recipes with `SHA256SUMS` and Sigstore provenance |
+| Packaging & Release Docs | `subplatforms/ios-ipa/*`, `packaging/`, `docs/` | Isolated `ADR 0020` recipes (`macos-15`), 35-language App Store Connect listings, TestFlight release runbook (`docs/ios-testflight-release.md`), and App Review notes (`docs/app-store-review-notes.md`) |
 
-The shared protocol crates are vendored from [`totaldrop-core`](https://github.com/totaldrop-app/totaldrop-core) exactly as in the former `totaldrop-ios-tvos` workspace, so this repository builds and passes CI on its own.
+The shared protocol crates are vendored from [`totaldrop-core`](https://github.com/totaldrop-app/totaldrop-core) so this repository builds and passes CI on its own.
 
 ## Verification
 
@@ -52,15 +53,25 @@ The shared protocol crates are vendored from [`totaldrop-core`](https://github.c
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
+cargo test --locked -p totaldrop-apple-mobile-ffi --test e2e_loopback
 cargo deny check
+python3 tools/check-versions.py
+python3 tools/render-apple-mobile-assets.py --check
+python3 tools/verify-xcframework.py --self-test
+python3 tools/verify-ipa-artifact.py --self-test
+python3 tools/generate-appstore-listings.py --check
+python3 tools/check-ios-m2-ui.py
+python3 tools/check-ios-m3-system.py
+python3 tools/check-ios-m5-hardening.py
 python3 tools/verify-subplatforms.py
 ./tools/check-spdx.sh
 ```
 
-Assemble `TotalDropAppleMobileBridge.xcframework` on macOS 15+:
+Assemble `TotalDropAppleMobileFFI.xcframework` and an unsigned deterministic `.ipa` on macOS 15+:
 
 ```bash
 ./target-ios-arm64/build-xcframework.sh
+./tools/build-ios-app.sh --device-unsigned
 ```
 
 ## Isolated Targets & Sub-Platforms
@@ -73,9 +84,9 @@ See [`subplatforms/README.md`](subplatforms/README.md) for isolation rules (`SOU
 
 ## Roadmap & Active Milestones
 
-1. ~~Migrate iOS SwiftUI app, Share Extension, XCFramework bridge, and 35-language `Localizable.xcstrings` from `totaldrop-ios-tvos`.~~ Done; pending `totaldrop-ios-tvos` PRs are re-targeted here.
-2. Pin immutable `core-vX.Y.Z` tag and verify 100% GREEN macOS-15 Simulator & XCFramework CI.
-3. Complete App Store Connect signing, TestFlight beta, and PrivacyInfo.xcprivacy verification.
+1. ~~Migrate iOS SwiftUI app, Share Extension, C ABI FFI XCFramework, XcodeGen IPA pipeline, 35-language `Localizable.xcstrings` / App Store listings, and M1–M5 E2E hardening from `totaldrop-ios-tvos`.~~
+2. Sync vendored `totaldrop-core` crates past `0.2.0-beta.5` and close remaining 35-language iOS l10n keys before `ios-v*` tags.
+3. Complete Apple Developer Program setup, EAR §742.15(b) notification, and TestFlight beta release (`docs/ios-testflight-release.md`).
 
 ## Contributing & Governance
 
