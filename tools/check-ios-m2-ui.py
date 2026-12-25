@@ -6,7 +6,9 @@
 
 Verifies:
   - Every `model.l10n("<key>")` and `model.formatMessage("<key>")` key in
-    `ui-swiftui-ios/Sources/TotalDropIOS/*.swift` exists in `l10n/app/app_en.arb`.
+    `ui-swiftui-ios/Sources/TotalDropIOS/*.swift`, and every
+    `NSLocalizedString("<key>")` key in `ui-swiftui-ios/Sources/ShareExtension/*.swift`
+    (minus `PENDING_CORE_KEYS`), exists in `l10n/app/app_en.arb`.
   - Zero hardcoded user-facing English literals in `SendView.swift`,
     `ReceiveView.swift`, and `TotalDropIOSApp.swift` SwiftUI controls.
   - Exact ADR 0030 Beam Drop / Beam Pulse constants and Reduced Motion / RTL
@@ -86,6 +88,11 @@ def extract_static_text_outside_interpolations(line: str, quote_pos: int) -> str
     return "".join(static_chunks)
 
 
+SHARE_EXT_SRC = REPO_ROOT / "ui-swiftui-ios" / "Sources" / "ShareExtension"
+NSLOCALIZED_KEY_RE = re.compile(r'\bNSLocalizedString\s*\(\s*"([A-Za-z0-9_]+)"')
+PENDING_CORE_KEYS = {"shareOpenAppManually"}
+
+
 def check_l10n_keys() -> int:
     arb = json.loads(ARB_EN.read_text(encoding="utf-8"))
     valid_keys = {k for k in arb if not k.startswith("@")}
@@ -99,7 +106,20 @@ def check_l10n_keys() -> int:
                 fail(f"{swift_file.relative_to(REPO_ROOT)}: unknown l10n key {key!r} not in l10n/app/app_en.arb")
     if checked < 40:
         fail(f"expected >= 40 l10n key references across TotalDropIOS, found only {checked}")
-    return checked
+    share_checked = 0
+    for swift_file in sorted(SHARE_EXT_SRC.glob("*.swift")):
+        text = swift_file.read_text(encoding="utf-8")
+        for match in NSLOCALIZED_KEY_RE.finditer(text):
+            key = match.group(1)
+            share_checked += 1
+            if key not in valid_keys and key not in PENDING_CORE_KEYS:
+                fail(
+                    f"{swift_file.relative_to(REPO_ROOT)}: unknown ShareExtension l10n key {key!r} "
+                    "not in l10n/app/app_en.arb"
+                )
+    if share_checked < 5:
+        fail(f"expected >= 5 NSLocalizedString key references across ShareExtension, found only {share_checked}")
+    return checked + share_checked
 
 
 def check_no_hardcoded_ui_strings() -> None:

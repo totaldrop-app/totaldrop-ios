@@ -21,6 +21,10 @@ public final class ShareViewController: UIViewController {
     private var statusMessage: String?
     private var awaitingManualOpen: Bool = false
     private var currentBatchID: String?
+    private var pendingManifestData: Data?
+    private var manifestCommitted: Bool = false
+    private var isOpeningApp: Bool = false
+    private var didFinishExtension: Bool = false
     private let copy = ShareExtensionCopy()
 
     public override func viewDidLoad() {
@@ -52,12 +56,16 @@ public final class ShareViewController: UIViewController {
             skippedCount: skippedCount,
             isLoading: isLoading,
             statusMessage: statusMessage,
+            awaitingManualOpen: awaitingManualOpen,
             copy: copy,
             onConfirm: { [weak self] in
                 self?.confirmHandoff()
             },
             onCancel: { [weak self] in
                 self?.cancelShare()
+            },
+            onDiscard: { [weak self] in
+                self?.discardShare()
             }
         )
     }
@@ -103,12 +111,19 @@ public final class ShareViewController: UIViewController {
 
             for provider in providers {
                 if Task.isCancelled { return }
-                // Match concrete file/media types first, then .plainText/.url before generic .data/.item
-                // so text and URL shares are never captured as opaque binary files.
-                if let fileURL = await Self.copyFileAttachment(
+                // Load `URL.self` first so `NSItemProvider(contentsOf:)` file shares preserve
+                // their real filename and full contents instead of returning a `.fileURL` stub.
+                // Then check concrete media types (without `.fileURL`), then text/URL, and
+                // finally generic `.data`/`.item`.
+                if let fileURL = await ShareExtensionManifestStaging.copyFileURLAttachment(
+                    from: provider,
+                    into: scratchDir
+                ) {
+                    collectedURLs.append(fileURL)
+                } else if let fileURL = await Self.copyFileAttachment(
                     from: provider,
                     into: scratchDir,
-                    candidateTypes: [.fileURL, .image, .movie, .pdf]
+                    candidateTypes: [.pdf, .image, .movie]
                 ) {
                     collectedURLs.append(fileURL)
                 } else if collectedText == nil,
@@ -154,7 +169,8 @@ public final class ShareViewController: UIViewController {
             if !urlsToStage.isEmpty {
                 staged = ShareExtensionManifestStaging.stageFiles(
                     urlsToStage,
-                    containerRoot: containerRoot
+                    containerRoot: containerRoot,
+                    writeManifest: false
                 )
             } else {
                 staged = ShareStagingResult(names: [], skipped: 0, totalBytes: 0, manifestURL: nil)
@@ -168,8 +184,13 @@ public final class ShareViewController: UIViewController {
                 return
             }
 
-            if staged.manifestURL != nil, !staged.names.isEmpty {
-                self.currentBatchID = staged.batchID
+            if let batchID = staged.batchID,
+               let manifestData = staged.manifestData,
+               !staged.names.isEmpty
+            {
+                self.currentBatchID = batchID
+                self.pendingManifestData = manifestData
+                self.manifestCommitted = false
                 self.stagedNames = staged.names
                 self.statusMessage = nil
             } else {
@@ -180,6 +201,8 @@ public final class ShareViewController: UIViewController {
                     )
                 }
                 self.currentBatchID = nil
+                self.pendingManifestData = nil
+                self.manifestCommitted = false
                 self.stagedNames = []
                 self.statusMessage = self.copy.stagingFailedMessage
             }
@@ -190,20 +213,61 @@ public final class ShareViewController: UIViewController {
     }
 
     private func confirmHandoff() {
-        guard currentBatchID != nil,
-              let url = URL(string: ShareExtensionManifestStaging.handoffURLString),
-              let context = extensionContext
+        guard !isOpeningApp, !didFinishExtension else { return }
+        guard let batchID = currentBatchID,
+              let manifestData = pendingManifestData
         else {
-            statusMessage = copy.openAppManuallyMessage
-            awaitingManualOpen = currentBatchID != nil
+            if awaitingManualOpen {
+                didFinishExtension = true
+                extensionContext?.completeRequest(returningItems: nil, completionHandler: nil)
+            } else {
+                statusMessage = copy.stagingFailedMessage
+                refreshView()
+            }
+            return
+        }
+        guard let containerRoot = appGroupContainerRoot() else {
+            statusMessage = copy.stagingFailedMessage
             refreshView()
             return
         }
+        if !manifestCommitted {
+            guard ShareExtensionManifestStaging.commitManifest(
+                data: manifestData,
+                batchID: batchID,
+                containerRoot: containerRoot
+            ) != nil else {
+                ShareExtensionManifestStaging.cleanupBatch(
+                    batchID: batchID,
+                    containerRoot: containerRoot
+                )
+                currentBatchID = nil
+                pendingManifestData = nil
+                stagedNames = []
+                statusMessage = copy.stagingFailedMessage
+                refreshView()
+                return
+            }
+            manifestCommitted = true
+        }
+        guard let url = URL(string: ShareExtensionManifestStaging.handoffURLString),
+              let context = extensionContext
+        else {
+            awaitingManualOpen = true
+            statusMessage = copy.openAppManuallyMessage
+            refreshView()
+            return
+        }
+        isOpeningApp = true
         context.open(url) { [weak self] success in
             Task { @MainActor in
-                guard let self else { return }
+                guard let self, !self.didFinishExtension else { return }
+                self.isOpeningApp = false
                 if success {
+                    self.didFinishExtension = true
                     self.currentBatchID = nil
+                    self.pendingManifestData = nil
+                    self.manifestCommitted = false
                     self.awaitingManualOpen = false
                     self.extensionContext?.completeRequest(returningItems: nil, completionHandler: nil)
                 } else {
@@ -216,18 +280,30 @@ public final class ShareViewController: UIViewController {
     }
 
     private func cancelShare() {
+        guard !isOpeningApp, !didFinishExtension else { return }
         stagingTask?.cancel()
         if awaitingManualOpen {
+            didFinishExtension = true
             extensionContext?.completeRequest(returningItems: nil, completionHandler: nil)
             return
         }
+        discardShare()
+    }
+
+    private func discardShare() {
+        guard !isOpeningApp, !didFinishExtension else { return }
+        didFinishExtension = true
+        stagingTask?.cancel()
         if let containerRoot = appGroupContainerRoot() {
             ShareExtensionManifestStaging.cleanupBatch(
                 batchID: currentBatchID,
                 containerRoot: containerRoot
             )
-            currentBatchID = nil
         }
+        currentBatchID = nil
+        pendingManifestData = nil
+        manifestCommitted = false
+        awaitingManualOpen = false
         let error = NSError(domain: NSCocoaErrorDomain, code: NSUserCancelledError)
         extensionContext?.cancelRequest(withError: error)
     }

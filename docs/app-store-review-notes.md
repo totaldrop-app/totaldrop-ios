@@ -14,9 +14,11 @@ and https://github.com/totaldrop-app/totaldrop-core).
 
 - **No account or sign-in required:** TotalDrop never asks for an email address,
   phone number, or account. Leave the Demo Account fields unchecked.
-- **Zero tracking / zero data collection:** TotalDrop collects no analytics,
-  crash telemetry, advertising IDs, or user data (`PrivacyInfo.xcprivacy` declares
-  `NSPrivacyTracking = false` and `NSPrivacyCollectedDataTypes = []`).
+- **No tracking / no application-level data collection:** TotalDrop collects no
+  analytics, crash telemetry, advertising IDs, or file metadata/contents
+  (`PrivacyInfo.xcprivacy` declares `NSPrivacyTracking = false` and
+  `NSPrivacyCollectedDataTypes = []`). See the App Privacy Nutrition Label
+  checklist below regarding Cloudflare's edge request sampling disclosure.
 
 ---
 
@@ -55,7 +57,7 @@ desktop, Android, or CLI device running TotalDrop (`https://totaldrop.app`):
 |---|---|
 | **Camera (`NSCameraUsageDescription`)** | Used exclusively on demand when the user taps the QR scanner button on the Receive tab to read another device's transfer QR code. Never accessed at launch or in the background. |
 | **Local Network (`NSLocalNetworkUsageDescription`)** | Used to establish fast direct encrypted transfers when both devices are on the same Wi-Fi/LAN before falling back to the encrypted relay. |
-| **Background Processing (`UIBackgroundModes: processing`, `app.totaldrop.ios.transfer`)** | Used solely to let an active user-initiated file transfer finish cleanly or save a resumable checkpoint when the user briefly switches apps or locks the screen. |
+| **Background Processing (`UIBackgroundModes: processing`, `app.totaldrop.ios.transfer`)** | Used solely to allow a short grace window for an active user-initiated transfer when the user switches apps or locks the screen, and to record an interrupted-transfer notice checkpoint if iOS terminates the task (interrupted transfers are not auto-resumed; `BGProcessingTaskRequest` runs only when scheduled later by iOS). |
 | **Local Notifications (`UNUserNotificationCenter`)** | Optional local completion/failure notification posted only when a transfer finishes while the app is backgrounded. Notification text never includes filenames or transfer codes. |
 | **Required Reason APIs (`PrivacyInfo.xcprivacy`)** | `UserDefaults` (`CA92.1` — user settings), `FileTimestamp` (`C617.1` — staged file metadata inside the app container), `DiskSpace` (`E174.1` — pre-receive free-space check), `SystemBootTime` (`35F9.1` — monotonic elapsed-time and transfer timeout measurement). |
 
@@ -63,7 +65,11 @@ desktop, Android, or CLI device running TotalDrop (`https://totaldrop.app`):
 
 ## App Store Privacy Nutrition Label Checklist
 
-Select **"No, we do not collect data from this app"** in App Store Connect App
-Privacy. TotalDrop's stateless rendezvous and relay servers see only transient
-network IP addresses required to route encrypted packets and retain zero logs,
-zero file names, zero file contents, and zero encryption keys.
+Review the App Store Connect **App Privacy** declaration against Cloudflare's
+request sampling disclosure before submission. TotalDrop's own stateless
+rendezvous and relay code stores no file names, no file contents, no encryption
+keys, and no application logs; however, as disclosed in the App Store listing
+and privacy policy, **Cloudflare may retain a sample of requests including IP
+addresses for at least 31 days** for `totaldrop.app` edge endpoints. Decide
+whether Diagnostics / IP-address network metadata must be declared in App
+Store Connect before submitting for review.

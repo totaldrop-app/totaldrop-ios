@@ -234,6 +234,11 @@ public final class IOSAppModel {
         self.appGroupContainerOverride = appGroupContainerURL
         self.notificationService = notificationService ?? LiveUserNotificationService()
 
+        if let container = self.resolvedAppGroupContainer {
+            let inbox = container.appendingPathComponent("SharedInbox", isDirectory: true)
+            Self.removeStaleShareDirectories(in: inbox)
+        }
+
         let bundle = bridge.loadUIBundle(preferredLanguages: langs, numericLocale: numericLocale)
         self.uiBundle = bundle
         self.versionInfo = bridge.versionInfo()
@@ -1094,6 +1099,68 @@ public final class IOSAppModel {
     }
 
     nonisolated static let ingestedDirectoryPrefix = ".ingested-"
+    nonisolated static let shareDirectoryPrefix = "share-"
+    nonisolated static let staleShareDirectoryAge: TimeInterval = 10 * 60
+
+    nonisolated static func referencedShareDirectories(in inbox: URL) -> Set<String> {
+        let fm = FileManager.default
+        let manifestURL = inbox.appendingPathComponent("manifest.json", isDirectory: false)
+        guard let attrs = try? fm.attributesOfItem(atPath: manifestURL.path),
+              (attrs[.type] as? FileAttributeType) == .typeRegular,
+              let size = (attrs[.size] as? NSNumber)?.uint64Value,
+              size <= UInt64(maxShareManifestBytes),
+              let data = try? Data(contentsOf: manifestURL),
+              data.count <= maxShareManifestBytes,
+              let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let entries = object["entries"] as? [[String: Any]]
+        else {
+            return []
+        }
+        let inboxPrefix = inbox.resolvingSymlinksInPath().standardizedFileURL.path + "/"
+        var kept = Set<String>()
+        for entry in entries {
+            guard let rawPath = entry["stagedPath"] as? String else { continue }
+            let path = URL(fileURLWithPath: rawPath).resolvingSymlinksInPath().standardizedFileURL.path
+            guard path.hasPrefix(inboxPrefix),
+                  let firstComponent = path.dropFirst(inboxPrefix.count).split(separator: "/", maxSplits: 1).first,
+                  firstComponent.hasPrefix(shareDirectoryPrefix)
+            else {
+                continue
+            }
+            kept.insert(String(firstComponent))
+        }
+        return kept
+    }
+
+    /// Sweeps expired unreferenced `share-*` directories inside the resolved App Group inbox.
+    func sweepStaleShareDirectories() {
+        guard let container = resolvedAppGroupContainer else { return }
+        let inbox = container.appendingPathComponent("SharedInbox", isDirectory: true)
+        Self.removeStaleShareDirectories(in: inbox)
+    }
+
+    /// Removes orphaned `share-*` staging directories older than `staleShareDirectoryAge`
+    /// that are not referenced by the current pending `manifest.json`.
+    nonisolated static func removeStaleShareDirectories(
+        in inbox: URL,
+        keeping retainedDirectories: Set<String> = [],
+        now: Date = Date(),
+        fileManager fm: FileManager = .default
+    ) {
+        let kept = retainedDirectories.union(referencedShareDirectories(in: inbox))
+        guard let names = try? fm.contentsOfDirectory(atPath: inbox.path) else { return }
+        for name in names where name.hasPrefix(shareDirectoryPrefix) && !kept.contains(name) {
+            let dir = inbox.appendingPathComponent(name, isDirectory: true)
+            guard let attrs = try? fm.attributesOfItem(atPath: dir.path),
+                  (attrs[.type] as? FileAttributeType) == .typeDirectory,
+                  let modified = attrs[.modificationDate] as? Date,
+                  now.timeIntervalSince(modified) > staleShareDirectoryAge
+            else {
+                continue
+            }
+            try? fm.removeItem(at: dir)
+        }
+    }
 
     /// Removes now-empty staging directories left behind after a move, walking up
     /// to (but never removing) `inbox`.
@@ -1267,6 +1334,9 @@ public final class IOSAppModel {
     }
 
     public func stopTransfer(expiredBySystem: Bool = false) {
+        if !expiredBySystem && !phase.isBusy && activeSessionHandle == 0 {
+            return
+        }
         if expiredBySystem && !phase.isBusy && activeSessionHandle == 0 {
             bgLifecycle.cancelPendingRequests(
                 taskSucceeded: false,
@@ -1305,7 +1375,7 @@ public final class IOSAppModel {
             phase = .failed(
                 headline: headline,
                 cause: cause,
-                technicalDetail: "BGContinuedProcessingTask expirationHandler invoked"
+                technicalDetail: "BGTask expirationHandler invoked"
             )
         } else {
             phase = .idle
@@ -1356,10 +1426,16 @@ public final class IOSAppModel {
             _,
             let totalBytes,
             _,
-            _,
+            let skipped,
             let isText
         ):
             activeTotalBytes = totalBytes
+            if skipped > 0 {
+                bannerMessage = formatMessage(
+                    "shareSkipped",
+                    args: ["count": .count(UInt64(skipped))]
+                )
+            }
             phase = .waitingForPeer(
                 code: displayCode,
                 universalLink: universalLink,
@@ -1546,6 +1622,7 @@ public struct TotalDropIOSApp: App {
                     model.isAppInForeground = (newPhase == .active)
                     if newPhase == .active {
                         _ = model.ingestShareExtensionManifest()
+                        model.sweepStaleShareDirectories()
                         _ = model.restoreInterruptedCheckpointIfPresent()
                     }
                 }

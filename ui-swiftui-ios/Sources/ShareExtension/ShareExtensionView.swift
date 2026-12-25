@@ -19,6 +19,7 @@ public struct ShareExtensionCopy: Equatable, Sendable {
     public let loadingMessage: String
     public let stagingFailedMessage: String
     public let openAppManuallyMessage: String
+    public let doneButton: String
 
     private let skippedMultipleTemplate: String?
     private let skippedPluralBranches: [String: String]
@@ -34,6 +35,7 @@ public struct ShareExtensionCopy: Equatable, Sendable {
         loadingMessage: String = NSLocalizedString("sendPreparing", comment: "Preparing files"),
         stagingFailedMessage: String = NSLocalizedString("sendAddFailed", comment: "Staging failed"),
         openAppManuallyMessage: String = NSLocalizedString("shareOpenAppManually", comment: "Open TotalDrop manually"),
+        doneButton: String = NSLocalizedString("done", comment: "Done button"),
         rawSkippedICU: String? = nil,
         locale: Locale = .current
     ) {
@@ -60,6 +62,7 @@ public struct ShareExtensionCopy: Equatable, Sendable {
         self.openAppManuallyMessage = openAppManuallyMessage == "shareOpenAppManually"
             ? "Open TotalDrop to continue sending your shared items."
             : openAppManuallyMessage
+        self.doneButton = doneButton == "done" ? "Done" : doneButton
     }
 
     public func skippedBanner(for count: Int) -> String {
@@ -190,26 +193,32 @@ public struct ShareExtensionView: View {
     public let skippedCount: Int
     public let isLoading: Bool
     public let statusMessage: String?
+    public let awaitingManualOpen: Bool
     public let copy: ShareExtensionCopy
     public let onConfirm: @MainActor () -> Void
     public let onCancel: @MainActor () -> Void
+    public let onDiscard: (@MainActor () -> Void)?
 
     public init(
         stagedItemNames: [String],
         skippedCount: Int,
         isLoading: Bool = false,
         statusMessage: String? = nil,
+        awaitingManualOpen: Bool = false,
         copy: ShareExtensionCopy = ShareExtensionCopy(),
         onConfirm: @escaping @MainActor () -> Void,
-        onCancel: @escaping @MainActor () -> Void
+        onCancel: @escaping @MainActor () -> Void,
+        onDiscard: (@MainActor () -> Void)? = nil
     ) {
         self.stagedItemNames = stagedItemNames
         self.skippedCount = skippedCount
         self.isLoading = isLoading
         self.statusMessage = statusMessage
+        self.awaitingManualOpen = awaitingManualOpen
         self.copy = copy
         self.onConfirm = onConfirm
         self.onCancel = onCancel
+        self.onDiscard = onDiscard
     }
 
     private var minTapHeight: CGFloat {
@@ -264,19 +273,36 @@ public struct ShareExtensionView: View {
                         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 10))
                     }
 
-                    Button(action: onConfirm) {
-                        Text(copy.createCodeButton)
-                            .font(.headline)
-                            .frame(maxWidth: .infinity, minHeight: minTapHeight)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .disabled(isLoading || stagedItemNames.isEmpty)
+                    if awaitingManualOpen {
+                        Button(action: onCancel) {
+                            Text(copy.doneButton)
+                                .font(.headline)
+                                .frame(maxWidth: .infinity, minHeight: minTapHeight)
+                        }
+                        .buttonStyle(.borderedProminent)
 
-                    Button(role: .cancel, action: onCancel) {
-                        Text(copy.cancelButton)
-                            .frame(maxWidth: .infinity, minHeight: minTapHeight)
+                        if let onDiscard {
+                            Button(role: .cancel, action: onDiscard) {
+                                Text(copy.cancelButton)
+                                    .frame(maxWidth: .infinity, minHeight: minTapHeight)
+                            }
+                            .buttonStyle(.bordered)
+                        }
+                    } else {
+                        Button(action: onConfirm) {
+                            Text(copy.createCodeButton)
+                                .font(.headline)
+                                .frame(maxWidth: .infinity, minHeight: minTapHeight)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(isLoading || stagedItemNames.isEmpty)
+
+                        Button(role: .cancel, action: onCancel) {
+                            Text(copy.cancelButton)
+                                .frame(maxWidth: .infinity, minHeight: minTapHeight)
+                        }
+                        .buttonStyle(.bordered)
                     }
-                    .buttonStyle(.bordered)
                 }
                 .padding()
             }
@@ -291,19 +317,22 @@ public struct ShareStagingResult: Equatable, Sendable {
     public let totalBytes: UInt64
     public let manifestURL: URL?
     public let batchID: String?
+    public let manifestData: Data?
 
     public init(
         names: [String],
         skipped: Int,
         totalBytes: UInt64,
         manifestURL: URL?,
-        batchID: String? = nil
+        batchID: String? = nil,
+        manifestData: Data? = nil
     ) {
         self.names = names
         self.skipped = skipped
         self.totalBytes = totalBytes
         self.manifestURL = manifestURL
         self.batchID = batchID
+        self.manifestData = manifestData
     }
 }
 
@@ -443,11 +472,19 @@ public enum ShareExtensionManifestStaging {
         return true
     }
 
+    private static let maxManifestBytes: UInt64 = 4 * 1024 * 1024
+
     /// Returns `share-*` directory names referenced by `manifest.json` so stale
     /// cleanup never deletes files belonging to a retained pending manifest.
     static func referencedShareDirectories(in inbox: URL) -> Set<String> {
+        let fm = FileManager.default
         let manifestURL = inbox.appendingPathComponent("manifest.json", isDirectory: false)
-        guard let data = try? Data(contentsOf: manifestURL),
+        guard let attrs = try? fm.attributesOfItem(atPath: manifestURL.path),
+              (attrs[.type] as? FileAttributeType) == .typeRegular,
+              let size = (attrs[.size] as? NSNumber)?.uint64Value,
+              size <= maxManifestBytes,
+              let data = try? Data(contentsOf: manifestURL),
+              UInt64(data.count) <= maxManifestBytes,
               let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let entries = object["entries"] as? [[String: Any]]
         else {
@@ -473,7 +510,7 @@ public enum ShareExtensionManifestStaging {
     /// overwritten before the app ingested it. Recent directories and any
     /// directories referenced by the retained `manifest.json` are kept so a
     /// pending or concurrent app-side ingestion is never disturbed.
-    static func removeStaleShareDirectories(
+    public static func removeStaleShareDirectories(
         in inbox: URL,
         keeping retainedDirectories: Set<String> = [],
         now: Date = Date(),
@@ -493,6 +530,97 @@ public enum ShareExtensionManifestStaging {
         }
     }
 
+    private static func copyRegularFileFromURL(_ sourceURL: URL, into destDirPath: String) -> URL? {
+        guard sourceURL.isFileURL else {
+            return nil
+        }
+        let accessed = sourceURL.startAccessingSecurityScopedResource()
+        defer {
+            if accessed {
+                sourceURL.stopAccessingSecurityScopedResource()
+            }
+        }
+        let fm = FileManager.default
+        // Reject symlinks and non-regular files.
+        guard let attrs = try? fm.attributesOfItem(atPath: sourceURL.path),
+              (attrs[.type] as? FileAttributeType) == .typeRegular
+        else {
+            return nil
+        }
+        let rawName = sourceURL.lastPathComponent
+        let normalized = rawName.precomposedStringWithCanonicalMapping
+        let filename = isSafeSingleFilename(normalized) ? normalized : "shared.bin"
+        let slot = URL(fileURLWithPath: destDirPath, isDirectory: true)
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let destURL = slot.appendingPathComponent(filename, isDirectory: false)
+        do {
+            try fm.createDirectory(at: slot, withIntermediateDirectories: true)
+            try fm.copyItem(at: sourceURL, to: destURL)
+            guard let copiedAttrs = try? fm.attributesOfItem(atPath: destURL.path),
+                  (copiedAttrs[.type] as? FileAttributeType) == .typeRegular
+            else {
+                try? fm.removeItem(at: slot)
+                return nil
+            }
+            return destURL
+        } catch {
+            try? fm.removeItem(at: slot)
+            return nil
+        }
+    }
+
+    /// Copies a file URL exposed via `NSItemProvider.loadObject(ofClass: URL.self)` inside
+    /// the completion handler so security-scoped access and file lifetime stay valid while
+    /// copying, preserving the original safe filename and full file contents.
+    /// Marked `@MainActor` so non-`Sendable` `NSItemProvider` is never sent across actors.
+    @MainActor
+    public static func copyFileURLAttachment(
+        from provider: NSItemProvider,
+        into scratchDir: URL
+    ) async -> URL? {
+        guard provider.canLoadObject(ofClass: URL.self) else {
+            return nil
+        }
+        let destDirPath = scratchDir.path
+        return await withCheckedContinuation { continuation in
+            _ = provider.loadObject(ofClass: URL.self) { url, _ in
+                guard let sourceURL = url else {
+                    continuation.resume(returning: nil)
+                    return
+                }
+                continuation.resume(returning: copyRegularFileFromURL(sourceURL, into: destDirPath))
+            }
+        }
+    }
+
+    /// Atomically writes a staged batch's `manifest.json` payload into `SharedInbox`
+    /// and sweeps stale unreferenced `share-*` directories.
+    public static func commitManifest(
+        data: Data,
+        batchID: String,
+        containerRoot: URL
+    ) -> URL? {
+        guard batchID.hasPrefix(shareDirectoryPrefix), isSafeSingleFilename(batchID) else {
+            return nil
+        }
+        let fm = FileManager.default
+        let inbox = containerRoot.appendingPathComponent(inboxDirectoryName, isDirectory: true)
+        let batchDir = inbox.appendingPathComponent(batchID, isDirectory: true)
+        guard let attrs = try? fm.attributesOfItem(atPath: batchDir.path),
+              (attrs[.type] as? FileAttributeType) == .typeDirectory
+        else {
+            return nil
+        }
+        let target = inbox.appendingPathComponent(manifestFileName, isDirectory: false)
+        guard (try? data.write(to: target, options: [.atomic])) != nil else {
+            return nil
+        }
+        var kept = referencedShareDirectories(in: inbox)
+        kept.insert(batchID)
+        removeStaleShareDirectories(in: inbox, keeping: kept, fileManager: fm)
+        return target
+    }
+
     /// Stages security-scoped file URLs into an isolated `SharedInbox/share-<UUID>/` batch and
     /// atomically writes `manifest.json` matching every invariant checked by Rust `handoff.rs`.
     public static func stageSecurityScopedURLs(
@@ -504,10 +632,12 @@ public enum ShareExtensionManifestStaging {
     }
 
     /// Full staging implementation returning names, skipped count, total bytes, manifest URL,
-    /// and isolated `batchID`.
+    /// isolated `batchID`, and serialized `manifestData` (written immediately only when
+    /// `writeManifest` is `true`, or deferred for `commitManifest(data:batchID:containerRoot:)`).
     public static func stageFiles(
         _ urls: [URL],
-        containerRoot: URL
+        containerRoot: URL,
+        writeManifest: Bool = true
     ) -> ShareStagingResult {
         let fm = FileManager.default
         let inbox = containerRoot.appendingPathComponent(inboxDirectoryName, isDirectory: true)
@@ -588,10 +718,11 @@ public enum ShareExtensionManifestStaging {
                 seenCollisionKeys.insert(collisionKey)
                 acceptedNames.append(safeName)
                 totalBytes = totalBytes > UInt64.max - size ? UInt64.max : totalBytes + size
+                // Omit `collisionKey` so Rust (`handoff.rs`) computes it authoritatively
+                // and avoids Unicode casing mismatches (e.g. Greek final sigma).
                 entries.append([
                     "stagedPath": dest.path,
                     "safeName": safeName,
-                    "collisionKey": collisionKey,
                     "byteSize": size,
                     "chunks": chunks,
                 ])
@@ -611,7 +742,8 @@ public enum ShareExtensionManifestStaging {
                 skipped: skippedRecords.count,
                 totalBytes: totalBytes,
                 manifestURL: nil,
-                batchID: nil
+                batchID: nil,
+                manifestData: nil
             )
         }
 
@@ -623,26 +755,32 @@ public enum ShareExtensionManifestStaging {
             "entries": entries,
             "skipped": skippedRecords,
         ]
+        guard let data = try? JSONSerialization.data(withJSONObject: manifest, options: [.sortedKeys]) else {
+            try? fm.removeItem(at: batchDir)
+            return ShareStagingResult(
+                names: [],
+                skipped: skippedRecords.count + entries.count,
+                totalBytes: 0,
+                manifestURL: nil,
+                batchID: nil,
+                manifestData: nil
+            )
+        }
         var manifestURL: URL?
-        if let data = try? JSONSerialization.data(withJSONObject: manifest, options: [.sortedKeys]) {
-            let target = inbox.appendingPathComponent(manifestFileName)
-            if (try? data.write(to: target, options: [.atomic])) != nil {
-                manifestURL = target
-                var kept = referencedShareDirectories(in: inbox)
-                kept.insert(batchID)
-                removeStaleShareDirectories(in: inbox, keeping: kept, fileManager: fm)
-            } else {
+        if writeManifest {
+            manifestURL = commitManifest(data: data, batchID: batchID, containerRoot: containerRoot)
+            if manifestURL == nil {
                 try? fm.removeItem(at: batchDir)
             }
-        } else {
-            try? fm.removeItem(at: batchDir)
         }
+        let succeeded = !writeManifest || manifestURL != nil
         return ShareStagingResult(
-            names: acceptedNames,
-            skipped: skippedRecords.count,
-            totalBytes: totalBytes,
+            names: succeeded ? acceptedNames : [],
+            skipped: succeeded ? skippedRecords.count : skippedRecords.count + entries.count,
+            totalBytes: succeeded ? totalBytes : 0,
             manifestURL: manifestURL,
-            batchID: entries.isEmpty || manifestURL == nil ? nil : batchID
+            batchID: succeeded ? batchID : nil,
+            manifestData: succeeded ? data : nil
         )
     }
 
