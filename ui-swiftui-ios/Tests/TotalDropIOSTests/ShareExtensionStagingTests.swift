@@ -124,6 +124,11 @@ struct ShareExtensionStagingTests {
 
         let explicit = ShareExtensionCopy(skippedSingle: "{count} item left out.")
         #expect(explicit.skippedBanner(for: 1) == "1 item left out.")
+
+        let romanianICU = "{count, plural, =1{Un element omis.} few{{count} elemente omise.} other{{count} de elemente omise.}}"
+        let roCopy = ShareExtensionCopy(rawSkippedICU: romanianICU, locale: Locale(identifier: "ro_RO"))
+        #expect(roCopy.skippedBanner(for: 2) == "2 elemente omise.")
+        #expect(roCopy.skippedBanner(for: 20) == "20 de elemente omise.")
     }
 
     @Test("cleanupBatch preserves an unread manifest when batchID is nil or targets another batch")

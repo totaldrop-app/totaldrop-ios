@@ -125,6 +125,10 @@ public struct ShareExtensionCopy: Equatable, Sendable {
             if n == 2 { return "two" }
             if n > 10 && mod10 == 0 { return "many" }
             return "other"
+        case "ro":
+            if n == 1 { return "one" }
+            if n == 0 || (1...19).contains(mod100) { return "few" }
+            return "other"
         case "ja", "ko", "zh", "vi", "th", "id", "ms":
             return "other"
         default:
@@ -415,9 +419,12 @@ public enum ShareExtensionManifestStaging {
         }
         let fm = FileManager.default
         let inbox = containerRoot.appendingPathComponent(inboxDirectoryName, isDirectory: true)
-        if referencedShareDirectories(in: inbox).contains(batchID) {
+        if referencedShareDirectories(in: inbox, includeClaimed: false).contains(batchID) {
             let manifestURL = inbox.appendingPathComponent(manifestFileName, isDirectory: false)
             try? fm.removeItem(at: manifestURL)
+        }
+        if referencedShareDirectories(in: inbox, includeClaimed: true).contains(batchID) {
+            return
         }
         let batchDir = inbox.appendingPathComponent(batchID, isDirectory: true)
         try? fm.removeItem(at: batchDir)
@@ -474,34 +481,43 @@ public enum ShareExtensionManifestStaging {
 
     private static let maxManifestBytes: UInt64 = 4 * 1024 * 1024
 
-    /// Returns `share-*` directory names referenced by `manifest.json` so stale
-    /// cleanup never deletes files belonging to a retained pending manifest.
-    static func referencedShareDirectories(in inbox: URL) -> Set<String> {
+    /// Returns `share-*` directory names referenced by `manifest.json` or any
+    /// in-flight `.manifest-consuming-*.json` claimed manifest so stale cleanup
+    /// never deletes files belonging to a pending or currently importing share.
+    static func referencedShareDirectories(in inbox: URL, includeClaimed: Bool = true) -> Set<String> {
         let fm = FileManager.default
-        let manifestURL = inbox.appendingPathComponent("manifest.json", isDirectory: false)
-        guard let attrs = try? fm.attributesOfItem(atPath: manifestURL.path),
-              (attrs[.type] as? FileAttributeType) == .typeRegular,
-              let size = (attrs[.size] as? NSNumber)?.uint64Value,
-              size <= maxManifestBytes,
-              let data = try? Data(contentsOf: manifestURL),
-              UInt64(data.count) <= maxManifestBytes,
-              let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let entries = object["entries"] as? [[String: Any]]
-        else {
-            return []
-        }
         let inboxPrefix = inbox.resolvingSymlinksInPath().standardizedFileURL.path + "/"
+        var candidates = [manifestFileName]
+        if includeClaimed, let names = try? fm.contentsOfDirectory(atPath: inbox.path) {
+            for name in names where name.hasPrefix(".manifest-consuming-") && name.hasSuffix(".json") {
+                candidates.append(name)
+            }
+        }
         var kept = Set<String>()
-        for entry in entries {
-            guard let rawPath = entry["stagedPath"] as? String else { continue }
-            let path = URL(fileURLWithPath: rawPath).resolvingSymlinksInPath().standardizedFileURL.path
-            guard path.hasPrefix(inboxPrefix),
-                  let firstComponent = path.dropFirst(inboxPrefix.count).split(separator: "/", maxSplits: 1).first,
-                  firstComponent.hasPrefix(shareDirectoryPrefix)
+        for filename in candidates {
+            let manifestURL = inbox.appendingPathComponent(filename, isDirectory: false)
+            guard let attrs = try? fm.attributesOfItem(atPath: manifestURL.path),
+                  (attrs[.type] as? FileAttributeType) == .typeRegular,
+                  let size = (attrs[.size] as? NSNumber)?.uint64Value,
+                  size <= maxManifestBytes,
+                  let data = try? Data(contentsOf: manifestURL),
+                  UInt64(data.count) <= maxManifestBytes,
+                  let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                  let entries = object["entries"] as? [[String: Any]]
             else {
                 continue
             }
-            kept.insert(String(firstComponent))
+            for entry in entries {
+                guard let rawPath = entry["stagedPath"] as? String else { continue }
+                let path = URL(fileURLWithPath: rawPath).resolvingSymlinksInPath().standardizedFileURL.path
+                guard path.hasPrefix(inboxPrefix),
+                      let firstComponent = path.dropFirst(inboxPrefix.count).split(separator: "/", maxSplits: 1).first,
+                      firstComponent.hasPrefix(shareDirectoryPrefix)
+                else {
+                    continue
+                }
+                kept.insert(String(firstComponent))
+            }
         }
         return kept
     }
@@ -755,7 +771,9 @@ public enum ShareExtensionManifestStaging {
             "entries": entries,
             "skipped": skippedRecords,
         ]
-        guard let data = try? JSONSerialization.data(withJSONObject: manifest, options: [.sortedKeys]) else {
+        guard let data = try? JSONSerialization.data(withJSONObject: manifest, options: [.sortedKeys]),
+              UInt64(data.count) <= maxManifestBytes
+        else {
             try? fm.removeItem(at: batchDir)
             return ShareStagingResult(
                 names: [],
