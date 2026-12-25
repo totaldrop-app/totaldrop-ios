@@ -1907,7 +1907,7 @@ struct IOSAppModelStateMachineTests {
 
     @Test("codeReady with skipped items surfaces localized shareSkipped banner")
     @MainActor
-    func codeReadyWithSkippedItemsSetsBanner() async {
+    func codeReadyWithSkippedItemsSetsBanner() async throws {
         let mock = MockSessionBridge()
         let model = IOSAppModel(
             bridge: mock,
