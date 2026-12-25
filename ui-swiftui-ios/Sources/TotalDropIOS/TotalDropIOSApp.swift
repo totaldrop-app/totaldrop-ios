@@ -234,11 +234,6 @@ public final class IOSAppModel {
         self.appGroupContainerOverride = appGroupContainerURL
         self.notificationService = notificationService ?? LiveUserNotificationService()
 
-        if let container = self.resolvedAppGroupContainer {
-            let inbox = container.appendingPathComponent("SharedInbox", isDirectory: true)
-            Self.removeStaleShareDirectories(in: inbox)
-        }
-
         let bundle = bridge.loadUIBundle(preferredLanguages: langs, numericLocale: numericLocale)
         self.uiBundle = bundle
         self.versionInfo = bridge.versionInfo()
@@ -257,6 +252,10 @@ public final class IOSAppModel {
             bgLifecycle.register { [weak self] in
                 self?.stopTransfer(expiredBySystem: true)
             }
+        }
+        if let container = self.resolvedAppGroupContainer {
+            let inbox = container.appendingPathComponent("SharedInbox", isDirectory: true)
+            Self.removeStaleShareDirectories(in: inbox)
         }
     }
 
@@ -1104,30 +1103,38 @@ public final class IOSAppModel {
 
     nonisolated static func referencedShareDirectories(in inbox: URL) -> Set<String> {
         let fm = FileManager.default
-        let manifestURL = inbox.appendingPathComponent("manifest.json", isDirectory: false)
-        guard let attrs = try? fm.attributesOfItem(atPath: manifestURL.path),
-              (attrs[.type] as? FileAttributeType) == .typeRegular,
-              let size = (attrs[.size] as? NSNumber)?.uint64Value,
-              size <= UInt64(maxShareManifestBytes),
-              let data = try? Data(contentsOf: manifestURL),
-              data.count <= maxShareManifestBytes,
-              let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let entries = object["entries"] as? [[String: Any]]
-        else {
-            return []
-        }
         let inboxPrefix = inbox.resolvingSymlinksInPath().standardizedFileURL.path + "/"
+        var candidates = ["manifest.json"]
+        if let names = try? fm.contentsOfDirectory(atPath: inbox.path) {
+            for name in names where name.hasPrefix(".manifest-consuming-") && name.hasSuffix(".json") {
+                candidates.append(name)
+            }
+        }
         var kept = Set<String>()
-        for entry in entries {
-            guard let rawPath = entry["stagedPath"] as? String else { continue }
-            let path = URL(fileURLWithPath: rawPath).resolvingSymlinksInPath().standardizedFileURL.path
-            guard path.hasPrefix(inboxPrefix),
-                  let firstComponent = path.dropFirst(inboxPrefix.count).split(separator: "/", maxSplits: 1).first,
-                  firstComponent.hasPrefix(shareDirectoryPrefix)
+        for filename in candidates {
+            let manifestURL = inbox.appendingPathComponent(filename, isDirectory: false)
+            guard let attrs = try? fm.attributesOfItem(atPath: manifestURL.path),
+                  (attrs[.type] as? FileAttributeType) == .typeRegular,
+                  let size = (attrs[.size] as? NSNumber)?.uint64Value,
+                  size <= UInt64(maxShareManifestBytes),
+                  let data = try? Data(contentsOf: manifestURL),
+                  data.count <= maxShareManifestBytes,
+                  let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                  let entries = object["entries"] as? [[String: Any]]
             else {
                 continue
             }
-            kept.insert(String(firstComponent))
+            for entry in entries {
+                guard let rawPath = entry["stagedPath"] as? String else { continue }
+                let path = URL(fileURLWithPath: rawPath).resolvingSymlinksInPath().standardizedFileURL.path
+                guard path.hasPrefix(inboxPrefix),
+                      let firstComponent = path.dropFirst(inboxPrefix.count).split(separator: "/", maxSplits: 1).first,
+                      firstComponent.hasPrefix(shareDirectoryPrefix)
+                else {
+                    continue
+                }
+                kept.insert(String(firstComponent))
+            }
         }
         return kept
     }

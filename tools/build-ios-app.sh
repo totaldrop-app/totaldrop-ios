@@ -233,6 +233,7 @@ case "${MODE}" in
       exit 1
     fi
     OUT_IPA="${OUT_IPA:-${DIST_DIR}/TotalDrop-iOS-${APP_VERSION}-arm64.ipa}"
+    mkdir -p "$(dirname "${OUT_IPA}")"
     cp "${EXPORTED_IPA}" "${OUT_IPA}"
     write_sha256 "$(dirname "${OUT_IPA}")" "$(basename "${OUT_IPA}")" "SHA256SUMS"
     echo "==> Signed IPA ready at ${OUT_IPA}"

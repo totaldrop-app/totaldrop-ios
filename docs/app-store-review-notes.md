@@ -46,8 +46,10 @@ desktop, Android, or CLI device running TotalDrop (`https://totaldrop.app`):
 3. **Share Extension (`ShareExtension.appex`):**
    - Open **Photos** or **Files**, select an item, tap the iOS **Share** sheet,
      and pick **TotalDrop**.
-   - The extension stages the shared payload into the shared App Group container
-     (`group.app.totaldrop.ios`) and opens the host app ready to send.
+   - The extension previews the staged items inside the shared App Group
+     container (`group.app.totaldrop.ios`). Tap **Create code** to commit the
+     manifest and open the host app ready to send (if iOS blocks automatic app
+     opening, tap **Done** and open TotalDrop manually to continue).
 
 ---
 
@@ -68,8 +70,8 @@ desktop, Android, or CLI device running TotalDrop (`https://totaldrop.app`):
 Review the App Store Connect **App Privacy** declaration against Cloudflare's
 request sampling disclosure before submission. TotalDrop's own stateless
 rendezvous and relay code stores no file names, no file contents, no encryption
-keys, and no application logs; however, as disclosed in the App Store listing
-and privacy policy, **Cloudflare may retain a sample of requests including IP
-addresses for at least 31 days** for `totaldrop.app` edge endpoints. Decide
-whether Diagnostics / IP-address network metadata must be declared in App
-Store Connect before submitting for review.
+keys, and no application logs; however, as disclosed in the privacy policy,
+**Cloudflare may retain a sample of requests including IP addresses for at least
+31 days** for `totaldrop.app` edge endpoints. Decide whether Diagnostics /
+IP-address network metadata must be declared in App Store Connect before
+submitting for review (and align the App Store listing copy accordingly).
