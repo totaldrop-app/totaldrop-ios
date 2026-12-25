@@ -143,6 +143,11 @@ public struct SendView: View {
         } message: {
             Text(model.l10n("cancelTransferBody"))
         }
+        .onChange(of: model.phase.isBusy) { _, isBusy in
+            if !isBusy {
+                showingStopConfirm = false
+            }
+        }
     }
 
     private var selectionSection: some View {

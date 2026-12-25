@@ -31,8 +31,9 @@ const MAX_QUEUED_EVENTS: usize = 256;
 const MAX_OFFER_PREVIEW_NAMES: usize = 10;
 
 /// Bounded grace period given to a session worker on `destroy` so pending
-/// Decline or Stop control frames can flush before the task is aborted.
-const DESTROY_GRACE_PERIOD: Duration = Duration::from_millis(300);
+/// Decline or Stop control frames can flush before the task is aborted
+/// (exceeds core's 2 s `decline()` close wait).
+const DESTROY_GRACE_PERIOD: Duration = Duration::from_millis(2500);
 
 /// Static 2-thread Tokio runtime driving all async QUIC, crypto, and disk I/O
 /// off SwiftUI `@MainActor` threads (ADR 0009).

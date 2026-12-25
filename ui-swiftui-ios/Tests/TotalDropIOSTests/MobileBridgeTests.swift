@@ -1161,6 +1161,7 @@ struct BackgroundTransferLifecycleTests {
         let mockTask = MockBackgroundTask()
         var capturedExpiration: (@Sendable () -> Void)?
 
+        model.bgLifecycle.setTransferActiveForTesting(true)
         model.bgLifecycle.handleTaskLaunch(mockTask) { onExpire in
             capturedExpiration = onExpire
         }
@@ -1192,6 +1193,7 @@ struct BackgroundTransferLifecycleTests {
         let mockTask = MockBackgroundTask()
         var capturedExpiration: (@Sendable () -> Void)?
 
+        model.bgLifecycle.setTransferActiveForTesting(true)
         model.bgLifecycle.handleTaskLaunch(mockTask) { onExpire in
             capturedExpiration = onExpire
         }
@@ -1210,6 +1212,7 @@ struct BackgroundTransferLifecycleTests {
         let firstTask = MockBackgroundTask()
         let secondTask = MockBackgroundTask()
 
+        lifecycle.setTransferActiveForTesting(true)
         lifecycle.handleTaskLaunch(firstTask) { _ in }
         lifecycle.handleTaskLaunch(secondTask) { _ in }
         #expect(firstTask.recordedCompletions == [false])
@@ -1230,6 +1233,7 @@ struct BackgroundTransferLifecycleTests {
             notificationService: RecordingNotificationService()
         )
         let replacement = MockBackgroundTask()
+        lifecycle.setTransferActiveForTesting(true)
         lifecycle.handleTaskLaunch(replacement) { _ in }
         model.startSendText("hello")
         #expect(model.phase.isBusy)
@@ -1246,6 +1250,7 @@ struct BackgroundTransferLifecycleTests {
     func launchHandlerRunsOffMainQueue() async {
         let model = IOSAppModel(notificationService: RecordingNotificationService())
         model.attachBackgroundExpirationHandler()
+        model.bgLifecycle.setTransferActiveForTesting(true)
         let mockTask = MockBackgroundTask()
         let handler = BackgroundTransferLifecycle.makeLaunchHandler(for: model.bgLifecycle) { (task: MockBackgroundTask, onExpire: @escaping @Sendable () -> Void) in
             onExpire()
@@ -1267,7 +1272,7 @@ struct BackgroundTransferLifecycleTests {
         #expect(mockTask.recordedCompletions == [false])
     }
 
-    @Test("Idle BGProcessingTask expiration does not write a checkpoint or flip phase to failed")
+    @Test("Idle BGProcessingTask completes immediately with success=true and writes no checkpoint")
     @MainActor
     func idleExpirationDoesNotFlipPhaseOrWriteCheckpoint() throws {
         let fm = FileManager.default
@@ -1285,7 +1290,10 @@ struct BackgroundTransferLifecycleTests {
             notificationService: recorder
         )
         let idleTask = MockBackgroundTask()
-        lifecycle.handleTaskLaunch(idleTask) { _ in }
+        lifecycle.handleTaskLaunch(idleTask) { _ in
+            Issue.record("expiration handler should not be installed when no transfer is active")
+        }
+        #expect(idleTask.recordedCompletions == [true])
 
         model.stopTransfer(expiredBySystem: true)
         #expect(model.phase == .idle)
@@ -1833,5 +1841,110 @@ struct IOSAppModelStateMachineTests {
         } else {
             Issue.record("expected startSendText to fail closed on embedded NUL, got \(model.phase)")
         }
+    }
+
+    @Test("Greek final sigma filename passes live Rust parseShareManifest and ingest when collisionKey is omitted")
+    @MainActor
+    func greekFinalSigmaManifestRoundTrip() throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent("td-greek-\(UUID().uuidString)", isDirectory: true)
+        let sourceDir = root.appendingPathComponent("src", isDirectory: true)
+        let groupDir = root.appendingPathComponent("AppGroup", isDirectory: true)
+        try fm.createDirectory(at: sourceDir, withIntermediateDirectories: true)
+        try fm.createDirectory(at: groupDir, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: root) }
+
+        let greek = sourceDir.appendingPathComponent("ΟΔΟΣ 2.pdf")
+        let ok = sourceDir.appendingPathComponent("ok.txt")
+        try Data("greek-pdf".utf8).write(to: greek)
+        try Data("ok-text".utf8).write(to: ok)
+
+        let staged = ShareExtensionManifestStaging.stageFiles([greek, ok], containerRoot: groupDir)
+        let manifestURL = try #require(staged.manifestURL)
+        let manifestJSON = try String(contentsOf: manifestURL, encoding: .utf8)
+
+        let parsed = try #require(
+            LiveRustMobileBridge().parseShareManifest(manifestJSON: manifestJSON, appGroupRoot: groupDir.path)
+        )
+        #expect(parsed.ok)
+        #expect(parsed.entries?.count == 2)
+
+        let model = IOSAppModel(
+            bridge: LiveRustMobileBridge(),
+            preferredLanguages: ["en-US"],
+            numericLocale: "en_US",
+            registerBackgroundTasks: false,
+            appGroupContainerURL: groupDir
+        )
+        #expect(model.ingestShareExtensionManifest())
+        #expect(model.selectedURLs.count == 2)
+    }
+
+    @Test("stopTransfer preserves finished received text when called without system expiration")
+    @MainActor
+    func stopTransferPreservesFinishedPhase() {
+        let model = IOSAppModel(
+            bridge: MockSessionBridge(),
+            registerBackgroundTasks: false,
+            notificationService: RecordingNotificationService()
+        )
+        let finishedPhase = IOSTransferPhase.finished(
+            isSending: false,
+            isText: true,
+            headline: "Text received and verified",
+            message: "11 B",
+            rawText: "secret note",
+            sanitizedText: "secret note",
+            textShortened: false,
+            textHadHiddenControls: false,
+            filesFailed: 0,
+            savedPaths: []
+        )
+        model.phase = finishedPhase
+        model.stopTransfer(expiredBySystem: false)
+        #expect(model.phase == finishedPhase)
+    }
+
+    @Test("codeReady with skipped items surfaces localized shareSkipped banner")
+    @MainActor
+    func codeReadyWithSkippedItemsSetsBanner() async {
+        let mock = MockSessionBridge()
+        let model = IOSAppModel(
+            bridge: mock,
+            preferredLanguages: ["en-US"],
+            numericLocale: "en_US",
+            registerBackgroundTasks: false,
+            notificationService: RecordingNotificationService()
+        )
+        model.selectedURLs = [URL(fileURLWithPath: "/tmp/file.bin")]
+        model.startSend()
+        mock.enqueue(
+            .codeReady(
+                displayCode: "7-harbor-rocket",
+                canonicalCode: "7-harbor-rocket",
+                universalLink: "https://totaldrop.app/r#7-harbor-rocket",
+                voiceoverSpokenCode: "7, harbor, rocket",
+                shareMessage: "Get my files",
+                entries: 1,
+                totalBytes: 12,
+                formattedTotal: "12 B",
+                skipped: 2,
+                isText: false
+            ),
+            for: 100
+        )
+        for _ in 0..<100 {
+            if case .waitingForPeer = model.phase { break }
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        guard case .waitingForPeer = model.phase else {
+            Issue.record("Expected .waitingForPeer, got \(model.phase)")
+            return
+        }
+        let banner = try #require(model.bannerMessage)
+        #expect(banner != "shareSkipped")
+        #expect(banner.contains("2"))
+        #expect(banner == model.formatMessage("shareSkipped", args: ["count": .count(2)]))
+        model.stopTransfer()
     }
 }
