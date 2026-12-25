@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "bundleIdentifier": "app.totaldrop.ios",
   "localeCount": 35,
-  "appStoreConnectLocaleCount": 31,
+  "appStoreConnectLocaleCount": 33,
   "limits": {
     "name": 30,
     "subtitle": 30,
@@ -28,8 +28,8 @@
     },
     {
       "locale": "bn",
-      "appStoreConnectLocale": null,
-      "appStoreConnectSupported": false,
+      "appStoreConnectLocale": "bn-BD",
+      "appStoreConnectSupported": true,
       "rtl": false,
       "reviewed": false,
       "name": "TotalDrop",
@@ -478,8 +478,8 @@
     },
     {
       "locale": "ur",
-      "appStoreConnectLocale": null,
-      "appStoreConnectSupported": false,
+      "appStoreConnectLocale": "ur-PK",
+      "appStoreConnectSupported": true,
       "rtl": true,
       "reviewed": false,
       "name": "TotalDrop",

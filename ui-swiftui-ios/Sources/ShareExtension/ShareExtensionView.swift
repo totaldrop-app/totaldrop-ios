@@ -546,6 +546,28 @@ public enum ShareExtensionManifestStaging {
         }
     }
 
+    /// Touches an unconfirmed `share-*` batch directory's modification date so
+    /// stale-directory sweeps in either process leave a live Share Extension
+    /// preview intact without holding POSIX locks (`0xdead10cc` safe).
+    public static func refreshPreviewLease(
+        batchID: String?,
+        containerRoot: URL,
+        now: Date = Date(),
+        fileManager fm: FileManager = .default
+    ) {
+        guard let batchID, batchID.hasPrefix(shareDirectoryPrefix), isSafeSingleFilename(batchID) else {
+            return
+        }
+        let inbox = containerRoot.appendingPathComponent(inboxDirectoryName, isDirectory: true)
+        let batchDir = inbox.appendingPathComponent(batchID, isDirectory: true)
+        guard let attrs = try? fm.attributesOfItem(atPath: batchDir.path),
+              (attrs[.type] as? FileAttributeType) == .typeDirectory
+        else {
+            return
+        }
+        try? fm.setAttributes([.modificationDate: now], ofItemAtPath: batchDir.path)
+    }
+
     private static func copyRegularFileFromURL(_ sourceURL: URL, into destDirPath: String) -> URL? {
         guard sourceURL.isFileURL else {
             return nil

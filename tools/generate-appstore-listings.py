@@ -51,7 +51,7 @@ RTL_LOCALES: frozenset[str] = frozenset({"ar", "fa", "he", "ur"})
 # that Apple App Store Connect does not yet expose as dedicated storefront listings.
 CANONICAL_LOCALE_MAP: list[tuple[str, str | None]] = [
     ("ar", "ar-SA"),
-    ("bn", None),
+    ("bn", "bn-BD"),
     ("cs", "cs"),
     ("da", "da"),
     ("de", "de-DE"),
@@ -81,7 +81,7 @@ CANONICAL_LOCALE_MAP: list[tuple[str, str | None]] = [
     ("th", "th"),
     ("tr", "tr"),
     ("uk", "uk"),
-    ("ur", None),
+    ("ur", "ur-PK"),
     ("vi", "vi"),
     ("zh-Hans", "zh-Hans"),
     ("zh-Hant", "zh-Hant"),
