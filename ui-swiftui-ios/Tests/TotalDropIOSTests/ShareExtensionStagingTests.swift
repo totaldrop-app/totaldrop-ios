@@ -370,4 +370,66 @@ struct ShareExtensionStagingTests {
         IOSAppModel.removeStaleShareDirectories(in: inbox, now: now, fileManager: fm)
         #expect(fm.fileExists(atPath: liveDir.path))
     }
+
+    @Test("Rejected file URL (folder) stops the provider chain before text or generic data fallbacks")
+    @MainActor
+    func rejectedFileURLDoesNotFallThroughToTextOrData() async {
+        // Folder: conforms to fileURL, both file/media loaders return nil -> must reject
+        // without invoking extractText or copyGenericData.
+        var textCalledForFolder = false
+        var dataCalledForFolder = false
+        let folderResult = await ShareExtensionManifestStaging.resolveAttachment(
+            conformsToFileURL: true,
+            copyFileURL: { nil },
+            copyMedia: { nil },
+            extractText: {
+                textCalledForFolder = true
+                return "file:///Users/example/Documents/Holiday/"
+            },
+            copyGenericData: {
+                dataCalledForFolder = true
+                return URL(fileURLWithPath: "/tmp/file-url-stub")
+            }
+        )
+        #expect(folderResult == .rejected)
+        #expect(!textCalledForFolder)
+        #expect(!dataCalledForFolder)
+
+        // Regular file: returns staged file immediately without hitting fallbacks.
+        let pdfURL = URL(fileURLWithPath: "/tmp/report.pdf")
+        var mediaCalledForPDF = false
+        let pdfResult = await ShareExtensionManifestStaging.resolveAttachment(
+            conformsToFileURL: true,
+            copyFileURL: { pdfURL },
+            copyMedia: {
+                mediaCalledForPDF = true
+                return nil
+            },
+            extractText: { "should-not-run" },
+            copyGenericData: { nil }
+        )
+        #expect(pdfResult == .file(pdfURL))
+        #expect(!mediaCalledForPDF)
+
+        // Web link: does not conform to fileURL -> falls through to text loader.
+        let linkResult = await ShareExtensionManifestStaging.resolveAttachment(
+            conformsToFileURL: false,
+            copyFileURL: { nil },
+            copyMedia: { nil },
+            extractText: { "https://totaldrop.app" },
+            copyGenericData: { nil }
+        )
+        #expect(linkResult == .text("https://totaldrop.app"))
+
+        // Generic non-fileURL data: reaches copyGenericData when text returns nil.
+        let blobURL = URL(fileURLWithPath: "/tmp/shared.bin")
+        let dataResult = await ShareExtensionManifestStaging.resolveAttachment(
+            conformsToFileURL: false,
+            copyFileURL: { nil },
+            copyMedia: { nil },
+            extractText: { nil },
+            copyGenericData: { blobURL }
+        )
+        #expect(dataResult == .file(blobURL))
+    }
 }
