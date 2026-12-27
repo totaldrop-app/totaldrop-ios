@@ -147,30 +147,43 @@ public final class ShareViewController: UIViewController {
                 if Task.isCancelled { return }
                 // Load `URL.self` first so `NSItemProvider(contentsOf:)` file shares preserve
                 // their real filename and full contents instead of returning a `.fileURL` stub.
-                // Then check concrete media types (without `.fileURL`), then text/URL, and
-                // finally generic `.data`/`.item`.
-                if let fileURL = await ShareExtensionManifestStaging.copyFileURLAttachment(
-                    from: provider,
-                    into: scratchDir
-                ) {
+                // Then check concrete media types (without `.fileURL`), stop if the provider
+                // conforms to `.fileURL` (so folders never leak their path as text/data), then
+                // try text/URL, and finally generic `.data`/`.item`.
+                let wantsText = (collectedText == nil)
+                let resolved = await ShareExtensionManifestStaging.resolveAttachment(
+                    conformsToFileURL: provider.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier),
+                    copyFileURL: {
+                        await ShareExtensionManifestStaging.copyFileURLAttachment(
+                            from: provider,
+                            into: scratchDir
+                        )
+                    },
+                    copyMedia: {
+                        await Self.copyFileAttachment(
+                            from: provider,
+                            into: scratchDir,
+                            candidateTypes: [.pdf, .image, .movie]
+                        )
+                    },
+                    extractText: {
+                        guard wantsText else { return nil }
+                        return await Self.extractTextAttachment(from: provider)
+                    },
+                    copyGenericData: {
+                        await Self.copyFileAttachment(
+                            from: provider,
+                            into: scratchDir,
+                            candidateTypes: [.data, .item]
+                        )
+                    }
+                )
+                switch resolved {
+                case .file(let fileURL):
                     collectedURLs.append(fileURL)
-                } else if let fileURL = await Self.copyFileAttachment(
-                    from: provider,
-                    into: scratchDir,
-                    candidateTypes: [.pdf, .image, .movie]
-                ) {
-                    collectedURLs.append(fileURL)
-                } else if collectedText == nil,
-                          let sharedText = await Self.extractTextAttachment(from: provider)
-                {
+                case .text(let sharedText):
                     collectedText = sharedText
-                } else if let fallbackURL = await Self.copyFileAttachment(
-                    from: provider,
-                    into: scratchDir,
-                    candidateTypes: [.data, .item]
-                ) {
-                    collectedURLs.append(fallbackURL)
-                } else {
+                case .rejected:
                     failedLoads += 1
                 }
             }

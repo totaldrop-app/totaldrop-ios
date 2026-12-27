@@ -631,6 +631,42 @@ public enum ShareExtensionManifestStaging {
         }
     }
 
+    /// Outcome of evaluating the Share Extension provider fallback chain in order.
+    public enum ResolvedAttachment: Equatable, Sendable {
+        case file(URL)
+        case text(String)
+        case rejected
+    }
+
+    /// Runs the Share Extension provider fallback chain while ensuring a rejected
+    /// `public.file-url` attachment (for example, a folder) never falls through to
+    /// text/URL or generic `.data`/`.item` loaders that would stage the local path.
+    @MainActor
+    public static func resolveAttachment(
+        conformsToFileURL: Bool,
+        copyFileURL: @MainActor () async -> URL?,
+        copyMedia: @MainActor () async -> URL?,
+        extractText: @MainActor () async -> String?,
+        copyGenericData: @MainActor () async -> URL?
+    ) async -> ResolvedAttachment {
+        if let fileURL = await copyFileURL() {
+            return .file(fileURL)
+        }
+        if let mediaURL = await copyMedia() {
+            return .file(mediaURL)
+        }
+        if conformsToFileURL {
+            return .rejected
+        }
+        if let sharedText = await extractText() {
+            return .text(sharedText)
+        }
+        if let fallbackURL = await copyGenericData() {
+            return .file(fallbackURL)
+        }
+        return .rejected
+    }
+
     /// Atomically writes a staged batch's `manifest.json` payload into `SharedInbox`
     /// and sweeps stale unreferenced `share-*` directories.
     public static func commitManifest(
