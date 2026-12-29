@@ -409,10 +409,14 @@ struct MobileBridgeTests {
         #expect(rvQuery.ok)
         #expect(!rvQuery.valid)
 
+        let relayTrimmed = try #require(bridge.validateRelayURL("  wss://relay.example/v0/relay  "))
+        #expect(relayTrimmed.ok)
+        #expect(relayTrimmed.valid)
+        #expect(relayTrimmed.normalized == "wss://relay.example/v0/relay")
+
         let relayQuery = try #require(bridge.validateRelayURL("  wss://relay.example/v0/relay?region=us  "))
         #expect(relayQuery.ok)
-        #expect(relayQuery.valid)
-        #expect(relayQuery.normalized == "wss://relay.example/v0/relay?region=us")
+        #expect(!relayQuery.valid)
 
         let relayFragment = try #require(bridge.validateRelayURL("wss://relay.example/v0/relay#frag"))
         #expect(relayFragment.ok)
@@ -558,12 +562,8 @@ struct MobileBridgeTests {
         let badRelayFrag = model.saveSettings(relay: "wss://custom-relay.example/v0/relay#frag")
         #expect(badRelayFrag == .invalidRelayURL)
 
-        let relayQuerySaved = model.saveSettings(relay: "wss://custom-relay.example/v0/relay?region=us")
-        if case .saved(let normalized) = relayQuerySaved {
-            #expect(normalized.relayServer == "wss://custom-relay.example/v0/relay?region=us")
-        } else {
-            Issue.record("Expected relay URL with query parameter to save")
-        }
+        let badRelayQuery = model.saveSettings(relay: "wss://custom-relay.example/v0/relay?region=us")
+        #expect(badRelayQuery == .invalidRelayURL)
 
         let reloaded = IOSAppModel(
             bridge: bridge,
@@ -573,7 +573,7 @@ struct MobileBridgeTests {
             settingsSuiteName: suite
         )
         #expect(reloaded.rendezvousServer == "wss://custom-rv.example/v0")
-        #expect(reloaded.relayServer == "wss://custom-relay.example/v0/relay?region=us")
+        #expect(reloaded.relayServer == "wss://custom-relay.example/v0/relay")
         #expect(reloaded.privacyMode)
         #expect(reloaded.strongerCode)
 

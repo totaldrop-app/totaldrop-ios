@@ -137,8 +137,8 @@ char *totaldrop_mobile_format_progress_json(
 char *totaldrop_mobile_validate_server_url_json(const char *raw_url);
 
 /**
- * Validates and normalizes a relay server URL (`wss://` or loopback `ws://`;
- * query parameters are permitted, fragments are rejected).
+ * Validates and normalizes a relay server URL (`wss://` or loopback `ws://`,
+ * without query string or fragment).
  * Caller must free the returned pointer with `totaldrop_mobile_string_free`.
  */
 char *totaldrop_mobile_validate_relay_url_json(const char *raw_url);
