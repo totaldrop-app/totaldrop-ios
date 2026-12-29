@@ -605,7 +605,7 @@ public final class IOSAppModel {
         bridge.validateServerURL(rawURL)
     }
 
-    /// Validates a relay server URL strictly through Rust (`wss://` or loopback `ws://`, query permitted).
+    /// Validates a relay server URL strictly through Rust (`wss://` or loopback `ws://`, no query/fragment).
     public func validateRelayURL(_ rawURL: String) -> RustMobileServerURLValidation? {
         bridge.validateRelayURL(rawURL)
     }

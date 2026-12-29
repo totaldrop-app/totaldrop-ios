@@ -1005,8 +1005,8 @@ pub unsafe extern "C" fn totaldrop_mobile_validate_server_url_json(
     })
 }
 
-/// Validates and normalizes a relay server URL (`wss://` or loopback `ws://`;
-/// query parameters are permitted, fragments are rejected).
+/// Validates and normalizes a relay server URL (`wss://` or loopback `ws://`,
+/// without query string or fragment).
 ///
 /// # Safety
 ///
@@ -2290,7 +2290,7 @@ mod tests {
         assert_eq!(qr_null["ok"], false);
         assert_eq!(qr_null["error"]["kind"], "null_pointer");
 
-        // Relay URL allows query parameters while rendezvous URL rejects them.
+        // Both rendezvous and relay URLs reject query strings and fragments.
         let rv_query = take_json(unsafe {
             totaldrop_mobile_validate_server_url_json(
                 cstr("wss://rendezvous.example/v0?region=us").as_ptr(),
@@ -2299,17 +2299,22 @@ mod tests {
         assert_eq!(rv_query["ok"], true);
         assert_eq!(rv_query["valid"], false);
 
+        let relay_trimmed = take_json(unsafe {
+            totaldrop_mobile_validate_relay_url_json(
+                cstr("  wss://relay.example/v0/relay  ").as_ptr(),
+            )
+        });
+        assert_eq!(relay_trimmed["ok"], true);
+        assert_eq!(relay_trimmed["valid"], true);
+        assert_eq!(relay_trimmed["normalized"], "wss://relay.example/v0/relay");
+
         let relay_query = take_json(unsafe {
             totaldrop_mobile_validate_relay_url_json(
                 cstr("  wss://relay.example/v0/relay?region=us  ").as_ptr(),
             )
         });
         assert_eq!(relay_query["ok"], true);
-        assert_eq!(relay_query["valid"], true);
-        assert_eq!(
-            relay_query["normalized"],
-            "wss://relay.example/v0/relay?region=us"
-        );
+        assert_eq!(relay_query["valid"], false);
 
         let relay_frag = take_json(unsafe {
             totaldrop_mobile_validate_relay_url_json(

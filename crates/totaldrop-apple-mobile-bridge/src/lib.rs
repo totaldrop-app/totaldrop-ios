@@ -1145,13 +1145,17 @@ fn validate_explicit_port(url: &str) -> Result<(), &'static str> {
 impl MobileTransferConfig {
     /// Validates and normalizes a relay WebSocket URL through
     /// [`totaldrop_core::relay::check_url`] (`wss://`, or loopback `ws://` for
-    /// tests), rejecting non-printable ASCII, control characters, and URI
-    /// fragments (`#`).
+    /// tests).
+    ///
+    /// Because `totaldrop_core::relay::run` appends `/{pair_name}` directly to
+    /// the URL string, query strings (`?`) and URI fragments (`#`) are rejected
+    /// alongside non-printable ASCII and control characters.
     ///
     /// # Errors
     ///
     /// Returns a static error reason when `raw` is empty, contains disallowed
-    /// characters or a fragment (`#`), or fails `totaldrop_core::relay::check_url`.
+    /// characters, a query string (`?`), or a fragment (`#`), or fails
+    /// `totaldrop_core::relay::check_url`.
     pub fn validate_relay_url(raw: &str) -> Result<String, &'static str> {
         let trimmed = raw.trim();
         if trimmed.is_empty() {
@@ -1160,8 +1164,8 @@ impl MobileTransferConfig {
         if !trimmed.bytes().all(|b| (0x21..=0x7E).contains(&b)) {
             return Err("server URL must contain only printable ASCII characters");
         }
-        if trimmed.contains('#') {
-            return Err("server URL must not contain a fragment");
+        if trimmed.contains('?') || trimmed.contains('#') {
+            return Err("server URL must not contain query parameters or a fragment");
         }
         totaldrop_core::relay::check_url(trimmed)
             .map_err(|_| "server URL must start with wss://")?;
@@ -1180,18 +1184,15 @@ impl MobileTransferConfig {
     ///
     /// Because `totaldrop_core::rendezvous` appends `/v0/allocate` and
     /// `/v0/mailbox/<n>` directly to the base URL string, queries (`?`) and
-    /// fragments (`#`) are rejected so endpoint suffixes always land in the
-    /// URI path.
+    /// fragments (`#`) are rejected (via [`Self::validate_relay_url`]) so
+    /// endpoint suffixes always land in the URI path.
     ///
     /// # Errors
     ///
     /// Returns a static error reason when `raw` fails [`Self::validate_relay_url`]
-    /// or contains a query string or fragment.
+    /// or produces an invalid allocate endpoint.
     pub fn validate_rendezvous_url(raw: &str) -> Result<String, &'static str> {
         let normalized = Self::validate_relay_url(raw)?;
-        if normalized.contains('?') || normalized.contains('#') {
-            return Err("rendezvous base URL must not contain a query or fragment");
-        }
         let endpoint = format!(
             "{}{}",
             normalized.trim_end_matches('/'),
@@ -1715,9 +1716,12 @@ mod tests {
         assert!(!MobileTransferConfig::is_valid_rendezvous_url(
             "wss://example.com/base#frag"
         ));
-        // Relay URLs do not append mailbox path segments, so query strings remain permitted,
-        // while fragments (`#`) remain forbidden by RFC 6455.
+        // relay::run appends /{pair_name} to the URL path, so query strings and
+        // fragments are both forbidden on relay URLs.
         assert!(MobileTransferConfig::is_valid_relay_url(
+            "wss://relay.example/v0/relay"
+        ));
+        assert!(!MobileTransferConfig::is_valid_relay_url(
             "wss://relay.example/v0/relay?region=us"
         ));
         assert!(!MobileTransferConfig::is_valid_relay_url(
