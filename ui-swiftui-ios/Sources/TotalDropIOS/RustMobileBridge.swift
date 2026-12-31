@@ -62,7 +62,7 @@ public struct RustMobileHandleURLResult: Codable, Equatable, Sendable {
     }
 }
 
-/// Normalized transfer code extracted from clipboard or QR text by Rust.
+/// Normalized transfer code extracted from clipboard/pasted text or scanned QR code by Rust.
 public struct RustMobileExtractedCode: Codable, Equatable, Sendable {
     public let ok: Bool
     public let displayCode: String?
@@ -208,7 +208,7 @@ public struct RustMobileFormattedProgress: Codable, Equatable, Sendable {
     }
 }
 
-/// Server URL validation result from `totaldrop_mobile_validate_server_url_json`.
+/// Server URL validation result from `totaldrop_mobile_validate_server_url_json` or `totaldrop_mobile_validate_relay_url_json`.
 public struct RustMobileServerURLValidation: Codable, Equatable, Sendable {
     public let ok: Bool
     public let valid: Bool
@@ -605,6 +605,7 @@ public protocol MobileBridgeProtocol: Sendable {
         numericLocale: String?
     ) -> RustMobileHandleURLResult?
     func extractClipboardCode(_ rawText: String) -> RustMobileExtractedCode?
+    func parseQRCode(_ rawText: String) -> RustMobileExtractedCode?
     func voiceoverCode(_ displayCode: String) -> RustMobileVoiceOverCode?
     func parseShareManifest(manifestJSON: String, appGroupRoot: String) -> RustMobileShareManifest?
     func parseCheckpoint(checkpointJSON: String) -> RustMobileCheckpoint?
@@ -625,6 +626,7 @@ public protocol MobileBridgeProtocol: Sendable {
         numericLocale: String?
     ) -> RustMobileFormattedProgress?
     func validateServerURL(_ rawURL: String) -> RustMobileServerURLValidation?
+    func validateRelayURL(_ rawURL: String) -> RustMobileServerURLValidation?
     func codeSuggestions(partialInput: String, maxResults: UInt32) -> RustMobileCodeSuggestions?
     func formatMessage(
         key: String,
@@ -737,6 +739,14 @@ public struct LiveRustMobileBridge: MobileBridgeProtocol, Sendable {
         return decodeJSON(raw)
     }
 
+    public func parseQRCode(_ rawText: String) -> RustMobileExtractedCode? {
+        guard !containsNUL(rawText) else { return nil }
+        let raw = rawText.withCString { ptr in
+            takeRustString(totaldrop_mobile_parse_qr_code_json(ptr))
+        }
+        return decodeJSON(raw)
+    }
+
     public func voiceoverCode(_ displayCode: String) -> RustMobileVoiceOverCode? {
         guard !containsNUL(displayCode) else { return nil }
         let raw = displayCode.withCString { ptr in
@@ -837,6 +847,14 @@ public struct LiveRustMobileBridge: MobileBridgeProtocol, Sendable {
         guard !containsNUL(rawURL) else { return nil }
         let raw = rawURL.withCString { ptr in
             takeRustString(totaldrop_mobile_validate_server_url_json(ptr))
+        }
+        return decodeJSON(raw)
+    }
+
+    public func validateRelayURL(_ rawURL: String) -> RustMobileServerURLValidation? {
+        guard !containsNUL(rawURL) else { return nil }
+        let raw = rawURL.withCString { ptr in
+            takeRustString(totaldrop_mobile_validate_relay_url_json(ptr))
         }
         return decodeJSON(raw)
     }

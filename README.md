@@ -38,7 +38,7 @@
 | --- | --- | --- |
 | Protocol, Crypto & Core (vendored) | `crates/totaldrop-{proto,crypto,core,l10n}` | CPace PAKE, QUIC + Noise `XXpsk3` + ML-KEM-768 hybrid handshake, STREAM AEAD chunk framing, BLAKE3 verification, and 35-language ICU localization (`MIT OR Apache-2.0`) |
 | Safe Apple Mobile Bridge | `crates/totaldrop-apple-mobile-bridge` | `#![forbid(unsafe_code)]` Rust bridge: Universal Links `/r#<code>` routing, Share Extension App Group manifests (`group.app.totaldrop.ios`), `BGContinuedProcessingTask` checkpoints, and Dynamic Type `accessibility5` strings |
-| Audited C ABI FFI | `crates/totaldrop-apple-mobile-ffi` | Thin C11 FFI staticlib boundary (24 `totaldrop_mobile_*` exports), async session runtime, and opaque-box E2E loopback & fault-injection suite (`e2e_loopback.rs`) |
+| Audited C ABI FFI | `crates/totaldrop-apple-mobile-ffi` | Thin C11 FFI staticlib boundary (26 `totaldrop_mobile_*` exports), async session runtime, and opaque-box E2E loopback & fault-injection suite (`e2e_loopback.rs`) |
 | iOS SwiftUI & XcodeGen | `ui-swiftui-ios/` | Swift 6 `TotalDropIOS` (`SendView`, `ReceiveView`, QR scanner, `SettingsStore`, `BackgroundTransferLifecycle`, `TransferNotificationService`, Beam Drop mark), `ShareExtension`, opaque RGB `Assets.xcassets`, and XcodeGen `project.yml` |
 | Physical iOS Target | `target-ios-arm64/` | `aarch64-apple-ios` build script, `Info.plist`, `ShareExtension-Info.plist`, `PrivacyInfo.xcprivacy`, entitlements, and `build-xcframework.sh` |
 | ARM64 iOS Simulator | `target-ios-sim-arm64/` | `aarch64-apple-ios-sim` build unit for GitHub `macos-15` Apple Silicon runners |
@@ -85,8 +85,8 @@ See [`subplatforms/README.md`](subplatforms/README.md) for isolation rules (`SOU
 ## Roadmap & Active Milestones
 
 1. ~~Migrate iOS SwiftUI app, Share Extension, C ABI FFI XCFramework, XcodeGen IPA pipeline, 35-language `Localizable.xcstrings` / App Store listings, and M1–M5 E2E hardening from `totaldrop-ios-tvos`.~~
-2. Sync vendored `totaldrop-core` crates past `0.2.0-beta.5` and close remaining 35-language iOS l10n keys before `ios-v*` tags.
-3. Complete Apple Developer Program setup, EAR §742.15(b) notification, and TestFlight beta release (`docs/ios-testflight-release.md`).
+2. ~~Sync vendored `totaldrop-core` crates to `0.2.0-beta.6` and wire 35-language receiver QR/camera keys.~~
+3. Complete remaining share/offer l10n keys (`receiveFilenameHidden`, `shareOpenAppManually`), Apple Developer Program setup, EAR §742.15(b) notification, and TestFlight beta release (`docs/ios-testflight-release.md`).
 
 ## Contributing & Governance
 

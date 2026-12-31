@@ -27,7 +27,7 @@ use crate::{
 /// Maximum queued events per session before oldest progress ticks are coalesced.
 const MAX_QUEUED_EVENTS: usize = 256;
 
-/// Maximum top-level names rendered inline on iOS/tvOS offer previews.
+/// Maximum top-level names rendered inline on iOS offer previews.
 const MAX_OFFER_PREVIEW_NAMES: usize = 10;
 
 /// Bounded grace period given to a session worker on `destroy` so pending
