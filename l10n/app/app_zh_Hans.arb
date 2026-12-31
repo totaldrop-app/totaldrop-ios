@@ -196,5 +196,7 @@
   "openLinkTitle": "打开此链接？",
   "openLinkBody": "下方地址将在浏览器中打开。",
   "openLinkConfirm": "打开",
-  "openLinkFailed": "此设备上没有应用可以打开该链接。"
+  "openLinkFailed": "此设备上没有应用可以打开该链接。",
+  "receiveFilenameHidden": "文件名中含有隐藏字符，显示为 U+…。接受前请仔细检查。",
+  "shareOpenAppManually": "请打开 TotalDrop 以继续发送您分享的项目。"
 }

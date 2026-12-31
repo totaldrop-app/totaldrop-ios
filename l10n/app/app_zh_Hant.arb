@@ -196,5 +196,7 @@
   "openLinkTitle": "要開啟此連結嗎？",
   "openLinkBody": "下方網址將在瀏覽器中開啟。",
   "openLinkConfirm": "開啟",
-  "openLinkFailed": "此裝置上沒有應用程式可開啟該連結。"
+  "openLinkFailed": "此裝置上沒有應用程式可開啟該連結。",
+  "receiveFilenameHidden": "檔案名稱中含有隱藏字元，顯示為 U+…。接受前請仔細檢查。",
+  "shareOpenAppManually": "請開啟 TotalDrop 以繼續傳送您分享的項目。"
 }
